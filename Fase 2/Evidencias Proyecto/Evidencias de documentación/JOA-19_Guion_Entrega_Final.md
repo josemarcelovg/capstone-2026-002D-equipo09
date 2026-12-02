@@ -210,7 +210,7 @@ Estado al 15-11-2026. Todos los criterios que muestra el guion tienen su caso de
 | JOA-10 · 11 y 12 (renovar y cambiar de dueño) | ✅ Aprobado | CP-FUN-25 (SIM-12) | 15 |
 | JOA-10 · 13 y 14 (separación entre empresas) | ✅ Aprobado | SIM-12, sección 4, también con solicitudes alteradas | 25, 26 |
 | JOA-10 · 15 (celular) | ✅ Aprobado | SIM-12, a 360 px | 27 |
-| PB-24 · 1 a 5 | ✅ Aprobado | CP-FUN-33 (SIM-12); 2 pruebas de integración en `tests/integracion/base-de-datos.test.ts` | 4 a 7, 21 a 23 |
+| PB-24 · 1 a 5 | ✅ Aprobado | CP-FUN-33 (SIM-12); 2 pruebas de integración en `tests/integracion/base-de-datos.integration.test.ts` | 4 a 7, 21 a 23 |
 | PB-14 · 1 y 2 | ✅ Aprobado | CP-FUN-26 (SIM-12); `tests/empresa.test.ts` | 16 a 18 |
 | PB-14 · 3 | ✅ Aprobado | CP-INT-24 y el envío real del 15-11-2026: el correo llegó al correo de contacto ([SIM-11](SIM-11_Alertas_por_Correo.md), sección 5) | 18, 19 |
 | JOA-13 · 1 a 11 | ✅ Aprobado | CP-FUN-27 y CP-FUN-28 con un envío real (SIM-11, sección 5); CP-INT-24 a CP-INT-34 | 19, 20 |

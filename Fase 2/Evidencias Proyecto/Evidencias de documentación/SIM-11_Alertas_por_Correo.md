@@ -83,10 +83,10 @@ Rama `sim-11-alertas-correo`, desde el PR #53 (tabla `documento`), el 04-11-2026
 | Prueba | Resultado |
 |---|---|
 | `npm test` | ✅ 109 de 109. Incluye 19 pruebas nuevas de las reglas (`tests/avisos.test.ts`), 4 del envío (`tests/correo.test.ts`) y 1 del proxy (`tests/acceso.test.ts`). |
-| CP-INT-23 · la ruta sin clave responde 401 | ✅ Con la aplicación levantada: sin clave, con una clave inventada y con una vacía, responde 401 y no redirige al inicio de sesión. `aplicacion.test.ts`: 9 de 9. |
+| CP-INT-23 · la ruta sin clave responde 401 | ✅ Con la aplicación levantada: sin clave, con una clave inventada y con una vacía, responde 401 y no redirige al inicio de sesión. `aplicacion.integration.test.ts`: 9 de 9. |
 | `npx tsc --noEmit`, `npm run lint` y `npm run build` | ✅ Sin errores; el build incluye la ruta `/api/avisos`. |
 
-**Pruebas con la base de datos (10-11-2026).** Rama `sim-11-pruebas-integracion`, contra el proyecto `micrologist-dev` con las cinco migraciones aplicadas. Están en `tests/integracion/avisos.test.ts`: cada caso crea sus datos dentro de una transacción que se deshace y reemplaza el envío por una función que solo guarda los correos, así que no deja datos ni manda correos reales.
+**Pruebas con la base de datos (10-11-2026).** Rama `sim-11-pruebas-integracion`, contra el proyecto `micrologist-dev` con las cinco migraciones aplicadas. Están en `tests/integracion/avisos.integration.test.ts`: cada caso crea sus datos dentro de una transacción que se deshace y reemplaza el envío por una función que solo guarda los correos, así que no deja datos ni manda correos reales.
 
 | Prueba | Resultado |
 |---|---|

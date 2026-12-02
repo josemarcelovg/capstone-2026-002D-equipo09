@@ -5,8 +5,8 @@
 | **Tarea** | [JOS-06] Redactar manual técnico |
 | **Responsable** | José Vargas (Developer). Aportan Simón Jofré y Joaquín Orellana. |
 | **Revisión** | Simón Jofré y Joaquín Orellana |
-| **Versión** | 0.3 |
-| **Fecha** | 16-10-2026 (actualizado el 22-11-2026) |
+| **Versión** | 0.3.1 |
+| **Fecha** | 16-10-2026 (actualizado el 02-12-2026) |
 
 Este manual explica **cómo está construido MicroLogist y cómo se instala, configura, despliega y mantiene**. Está pensado para quien desarrolla o administra el sistema: el equipo, la profesora o quien continúe el proyecto. No es el manual de usuario: no explica cómo usar las pantallas.
 
@@ -332,6 +332,8 @@ Implementados en [SIM-11](SIM-11_Alertas_por_Correo.md) (PB-15 y PB-16):
 
 **Vulnerabilidades del 20-11-2026 (ERR-03, JOA-55):** Next.js y `eslint-config-next` pasan de 16.4.4 a 16.4.6. Prisma 7.10.1, la última versión publicada, trae `effect` 3.20.0, vulnerable hasta la 3.22.0; como todavía no hay una versión de Prisma que lo corrija, `package.json` fuerza `effect` 3.22.5 con `"overrides": { "effect": "3.22.5" }`, sin bajar Prisma a la versión 6. Se comprobó con `prisma validate`, `prisma generate`, lint, tipos, las 130 pruebas unitarias y el build. **Hay que quitar el `overrides`** cuando Prisma publique una versión que traiga `effect` 3.22.1 o superior.
 
+**Vulnerabilidad del 02-12-2026 (ERR-04):** `cross-spawn` pasa de 7.0.6 a 7.1.2 en `package-lock.json` por un aviso crítico ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)). Llega con `foreground-child` y la versión nueva tiene las mismas dependencias. Se comprobó con `npm audit --omit=dev`, lint, tipos y las 148 pruebas unitarias.
+
 ---
 
 ## 10. Mejoras técnicas pendientes
@@ -376,6 +378,7 @@ Implementados en [SIM-11](SIM-11_Alertas_por_Correo.md) (PB-15 y PB-16):
 | 0.2.2 | 16-11-2026 | Sección 2: tipo de arquitectura (monolito modular en capas, cliente-servidor, multiempresa con base compartida y servicios administrados) y por qué se eligió cada característica. |
 | 0.2.3 | 20-11-2026 | ERR-03 (JOA-55): Next.js 16.4.6 y `effect` 3.22.5 forzado con `overrides`, porque Prisma 7.10.1 trae una versión vulnerable (secciones 3 y 9). |
 | 0.3 | 22-11-2026 | JOS-22: turnos (JOS-19, JOA-51, JOS-20 y JOA-52) y resumen de la flota en Inicio (JOS-21) en las secciones 1, 2, 4, 7 y 9. Acceso a datos que recibe la base y `contextoDeLaSesion()` (sección 2.2). Docker es solo para desarrollo y el despliegue es con GitHub Actions y Vercel (secciones 3 y 8). Pruebas de rendimiento en la sección 7 y el `overrides` de `effect` en las mejoras pendientes. |
+| 0.3.1 | 02-12-2026 | ERR-04: `cross-spawn` 7.1.2 por un aviso crítico (sección 9). |
 
 En cada entrega se actualizan las secciones 1, 5.1, 8 y 9, y se agrega una fila a esta tabla.
 
