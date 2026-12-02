@@ -47,7 +47,7 @@ Rama `sim-10-despliegue-vercel` desde `main` (`0057c51`), Node.js 24.20, el 03-1
 | `npm ci` (instala exactamente lo de `package-lock.json`, como Vercel) | ✅ Sin errores; ejecuta `prisma generate`. |
 | `npm audit --omit=dev` | ✅ 0 vulnerabilidades (CP-SEG-13). |
 | `npm run build` | ✅ Compila las 10 rutas y el proxy. |
-| `npm start` (modo producción) y `tests/integracion/aplicacion.test.ts` contra `http://localhost:3000` | ✅ 8 de 8: inicio de sesión, redirecciones sin sesión (vehículos y conductores), sesión falsificada, archivos públicos, encabezados de seguridad y API pública de Supabase cerrada. |
+| `npm start` (modo producción) y `tests/integracion/aplicacion.integration.test.ts` contra `http://localhost:3000` | ✅ 8 de 8: inicio de sesión, redirecciones sin sesión (vehículos y conductores), sesión falsificada, archivos públicos, encabezados de seguridad y API pública de Supabase cerrada. |
 | `X-Powered-By` en las respuestas | ✅ No se envía. |
 
 ---
@@ -140,7 +140,7 @@ Se registran en esta sección y en el plan de pruebas ([SIM-04](SIM-04_Plan_de_P
 | Caso | Qué se hace | Resultado esperado | Estado |
 |---|---|---|---|
 | CP-SEG-11 | Entrar con `http://` y recorrer las páginas. | Redirige a `https://` y todas usan HTTPS. | ✅ 09-11-2026: `http://…/login` responde 308 hacia `https://…/login`, y las respuestas llevan HSTS (`max-age=63072000; includeSubDomains`) |
-| CP-INT-11 a 16 y 21 a 23 | Ejecutar `tests/integracion/aplicacion.test.ts` contra la dirección de Vercel (comando abajo). | 9 de 9 aprobadas. | ✅ 09-11-2026: 9 de 9. CP-INT-13, CP-INT-15 y CP-INT-22 se ejecutaron con la clave pública de desarrollo; falta repetirlos con la de producción |
+| CP-INT-11 a 16 y 21 a 23 | Ejecutar `tests/integracion/aplicacion.integration.test.ts` contra la dirección de Vercel (comando abajo). | 9 de 9 aprobadas. | ✅ 09-11-2026: 9 de 9. CP-INT-13, CP-INT-15 y CP-INT-22 se ejecutaron con la clave pública de desarrollo; falta repetirlos con la de producción |
 | CP-SEG-03 y CP-SEG-04 | Iniciar sesión con la cuenta A y con la B. | Cada una ve solo lo suyo; un registro de la otra responde "No encontrado". | ⏳ |
 | CP-FUN-13 | Registrar un vehículo de prueba, volver a desplegar y revisarlo. | El vehículo sigue ahí. | ⏳ |
 | CP-REN-01 a CP-REN-03 | Lighthouse en modo móvil, 3 mediciones por pantalla. | Contenido principal en 2,5 s o menos (RNF-REN-01). | ⏳ |
@@ -151,7 +151,7 @@ Comando para las pruebas de integración contra producción, desde `Aplicación`
 $env:URL_APLICACION = "https://micrologist-equipo09.vercel.app"
 $env:NEXT_PUBLIC_SUPABASE_URL = "<Project URL de producción>"
 $env:NEXT_PUBLIC_SUPABASE_ANON_KEY = "<clave pública de producción>"
-node --experimental-strip-types --test "tests/integracion/aplicacion.test.ts"
+node --experimental-strip-types --test "tests/integracion/aplicacion.integration.test.ts"
 ```
 
 ---
