@@ -261,7 +261,7 @@ El módulo de conductores, que era el objetivo principal de la iteración, qued�
 | [JOS-07] Cerrar ERR-01 | José | ✅ PR #51, unido el 02-11: Next.js 16.4.4 y `npm audit --omit=dev` sin vulnerabilidades. |
 | [JOS-09], [JOS-10], [JOA-11] y [JOA-12] Conductores | Simón y Joaquín | ✅ PR #41 a #43, unidos el 28-10. |
 | [SIM-08] Pruebas de conductores | Simón | ✅ PR #47, unido el 02-11: 14 de 14 criterios. |
-| [SIM-10] Desplegar en Vercel | Simón, con José y Joaquín | En curso. Publicada en `https://micrologist-equipo09.vercel.app` con la GitHub Action (PR #54, #60, #62 y #65). Sin sesión pasan CP-SEG-11 y 9 de 9 pruebas de `aplicacion.test.ts` (09-11). Faltan las comprobaciones con sesión y Lighthouse ([SIM-10](SIM-10_Despliegue_Vercel.md), sección 5). |
+| [SIM-10] Desplegar en Vercel | Simón, con José y Joaquín | En curso. Publicada en `https://micrologist-equipo09.vercel.app` con la GitHub Action (PR #54, #60, #62 y #65). Sin sesión pasan CP-SEG-11 y 9 de 9 pruebas de `aplicacion.integration.test.ts` (09-11). Faltan las comprobaciones con sesión y Lighthouse ([SIM-10](SIM-10_Despliegue_Vercel.md), sección 5). |
 | [SIM-06] Sprint Backlog | Simón | Este avance; la retrospectiva de la iteración se hace al cierre, el 15-11. |
 
 Además se terminaron tareas del alcance aprobado que no estaban en el plan del 27-10:
