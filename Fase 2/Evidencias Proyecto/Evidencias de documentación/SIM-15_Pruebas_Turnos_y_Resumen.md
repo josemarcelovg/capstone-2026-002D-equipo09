@@ -130,3 +130,67 @@ Las solicitudes alteradas de los criterios 2 y 13 se hicieron desde el navegador
 |---|---|---|---|---|
 | **JOA-14, 14** Turnos | Emulando un celular de 360 × 620 px: abrir la vista del 04-12, los filtros con SIMT-03, el formulario y la confirmación para anular (cerrada con "Volver"). Asignar FGHJ-34 con María Muñoz el 04-12 en la tarde. | Se usan sin desplazamiento horizontal, con las jornadas una debajo de la otra. | En las cuatro pantallas el ancho del documento es 360 px, igual al de la ventana. Los bloques Mañana, Tarde y Noche quedan uno debajo del otro, los filtros y los turnos filtrados caben, y la confirmación ocupa el ancho de la pantalla con sus botones uno debajo del otro. El turno se guardó desde el celular: "Turno asignado correctamente." ([captura 25](<../Evidencias de sistema/Aplicación/Capturas/25-turnos-dia-celular-360.png>) y [captura 26](<../Evidencias de sistema/Aplicación/Capturas/26-turno-formulario-celular-360.png>)) | ✅ |
 | **JOA-50, 11** Resumen | Abrir "Inicio" a 360 px. | Sin desplazamiento horizontal; los bloques de vehículos y documentos, uno debajo del otro. | El ancho del documento es 360 px y todas las tarjetas del resumen quedan en la misma columna, una debajo de la otra. ([captura 27](<../Evidencias de sistema/Aplicación/Capturas/27-resumen-celular-360.png>)) | ✅ |
+
+---
+
+## 5. Verificación en la base de datos
+
+Consultas de solo lectura antes y después de los casos manuales, y otra vez después de las pruebas de integración. No se modificaron datos a mano.
+
+| Momento | Resultado |
+|---|---|
+| Antes de las pruebas | A: 11 vehículos (8 activos, 1 en mantención y 2 inactivos), 9 conductores (4 activos), 9 documentos y 8 turnos pasados, 1 de ellos anulado. B: 4 vehículos (3 activos y 1 en mantención), 3 conductores (2 activos), 0 documentos y 3 turnos pasados. Migraciones: las seis aplicadas. |
+| Al terminar | A: 16 turnos, 3 de ellos anulados (los 8 nuevos están en la tabla de abajo), y 10 documentos. Sus vehículos y conductores quedaron con el estado del inicio, con SIMT-03 y Prueba SIM-12 Dos activos otra vez. B: 4 turnos, con el de KLPR-56 del 05-12, y 1 documento, el SOAP "Prueba SIM-15 B". Ningún registro de los intentos rechazados: repetidos, con vehículos o conductores inactivos o de la otra empresa, ni con fechas fuera del rango. Las pruebas de integración tampoco dejaron datos. |
+
+Turnos nuevos de la Empresa A:
+
+| Fecha | Jornada | Vehículo y conductor | Estado |
+|---|---|---|---|
+| 03-12-2026 | Noche | SIMF-12 · María Muñoz | Anulado, sin motivo |
+| 04-12-2026 | Mañana | SIMD-12 · Prueba SIM-12 Uno | Anulado: "Prueba SIM-15: SIMD-12 pasa a revisión." |
+| 04-12-2026 | Mañana | SIMD-12 · Prueba SIM-12 Uno | Asignado después de anular el anterior |
+| 04-12-2026 | Mañana | SIME-03 · Prueba SIM-12 Dos | Activo |
+| 04-12-2026 | Tarde | FGHJ-34 · María Muñoz | Activo, asignado desde el celular |
+| 04-12-2026 | Noche | SIMD-12 · Prueba SIM-12 Uno | Activo, editado desde la tarde |
+| 05-12-2026 | Mañana | SIMT-03 · Pedro Soto | Activo |
+| 01-02-2027 | Mañana | SIMT-03 · Pedro Soto | Activo, el último día permitido |
+
+Los datos de prueba quedaron en la base de desarrollo, igual que los de SIM-12.
+
+---
+
+## 6. Relación con los requisitos
+
+| Criterios | Casos de SIM-04 | Requisitos |
+|---|---|---|
+| JOA-14, 1 a 4 | CP-FUN-29 | PB-17 |
+| JOA-14, 5 a 8 | CP-FUN-30 | PB-18 |
+| JOA-14, 9 a 11 | CP-FUN-31 | PB-19 |
+| JOA-50, 1 a 9 | CP-FUN-32 | PB-20 |
+| JOA-14, 12 y 13; JOA-50, 10 | CP-SEG-15 | RNF-SEG-01, RNF-SEG-02, RNF-SEG-03 |
+| JOA-14, 14; JOA-50, 11 | CP-COM-06 | RNF-COM-01 |
+
+---
+
+## 7. Errores y observaciones
+
+No se encontraron errores. Quedó una observación menor, que no bloquea ningún criterio:
+
+| ID | Dónde | Observación | Qué se propone |
+|---|---|---|---|
+| OBS-01 | Formulario de turno | Mientras se guarda ("Guardando…"), sigue a la vista el error del intento anterior hasta que llega la respuesta. No cambia el resultado, pero por un momento parece que el error es del envío nuevo. | Borrar los errores al enviar. Prioridad baja; lo decide Joaquín como PO. |
+
+**Validaciones que se vieron en el navegador.** Las fechas fuera del rango y la jornada "madrugada" las detuvo el formulario antes de enviarlas, con las mismas reglas que usa el servidor. Que el servidor también las rechaza lo prueban `tests/turnos.test.ts` («una fecha pasada o a más de 60 días muestra su error (criterio 4)» y «rechaza una fecha que no existe y una jornada inventada») y las pruebas de integración de turnos. El motivo de 201 caracteres sí llegó al servidor, porque antes se quitó el límite del campo.
+
+---
+
+## 8. Checklist de SIM-15
+
+- [x] Casos detallados en SIM-04: CP-FUN-29 a 32, CP-SEG-15 y CP-COM-06 (SIM-14).
+- [x] Pruebas automáticas completas: 148 unitarias y 72 de integración (sección 3).
+- [x] Casos manuales ejecutados con las dos empresas: 14 de 14 criterios de JOA-14 y 11 de 11 de JOA-50 (sección 4).
+- [x] Capturas 16 a 27 en `Evidencias de sistema/Aplicación/Capturas`.
+- [x] Resultados confirmados en la base con consultas de solo lectura (sección 5).
+- [x] Estados de los casos actualizados en SIM-04.
+- [ ] Tarjeta [SIM-15] en el tablero.
+- [ ] Revisión de José o Joaquín en el PR.
