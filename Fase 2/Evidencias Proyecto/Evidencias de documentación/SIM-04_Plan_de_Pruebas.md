@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-04] Definir el plan de pruebas |
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | Joaquín Orellana (requisitos y backlog) y José Vargas (rendimiento y datos) |
-| **Estado** | Aprobado por el equipo; en ejecución: 76 de 96 casos aprobados y ninguno rechazado (sección 9) |
-| **Fecha** | 21-10-2026 · actualizado el 22-10-2026 (pruebas de integración), el 27-10-2026 (encabezados de seguridad), el 28-10-2026 (decisiones de la reunión del 27-10), el 29-10-2026 (casos de conductores), el 02-11-2026 (resultados de SIM-08, entrega final en la semana 15, y CP-SEG-13 y ERR-01 con JOS-07), el 04-11-2026 (avisos por correo), el 09-11-2026 (versión publicada) y el 10-11-2026 (avisos con la base de datos, pruebas de rendimiento y resultados de SIM-12), el 11-11-2026 (estado de todos los casos, sección 9, y casos pendientes de la primera entrega en SIM-13), el 15-11-2026 (CP-FUN-27 y 28 con un envío real) , el 20-11-2026 (ERR-03, dependencias vulnerables), el 02-12-2026 (tipo de prueba en el nombre de los archivos y ERR-04) y el 03-12-2026 (casos de turnos y del resumen de la flota, detallados en SIM-14 y aprobados en SIM-15) |
+| **Estado** | Aprobado por el equipo; en ejecución: 77 de 96 casos aprobados y ninguno rechazado (sección 9) |
+| **Fecha** | 21-10-2026 · actualizado el 22-10-2026 (pruebas de integración), el 27-10-2026 (encabezados de seguridad), el 28-10-2026 (decisiones de la reunión del 27-10), el 29-10-2026 (casos de conductores), el 02-11-2026 (resultados de SIM-08, entrega final en la semana 15, y CP-SEG-13 y ERR-01 con JOS-07), el 04-11-2026 (avisos por correo), el 09-11-2026 (versión publicada) y el 10-11-2026 (avisos con la base de datos, pruebas de rendimiento y resultados de SIM-12), el 11-11-2026 (estado de todos los casos, sección 9, y casos pendientes de la primera entrega en SIM-13), el 15-11-2026 (CP-FUN-27 y 28 con un envío real) , el 20-11-2026 (ERR-03, dependencias vulnerables), el 02-12-2026 (tipo de prueba en el nombre de los archivos y ERR-04) y el 03-12-2026 (casos de turnos y del resumen de la flota, detallados en SIM-14 y aprobados en SIM-15, y tiempo de guardar y teclado en la versión publicada, en SIM-17) |
 
 Este plan define cómo se prueba MicroLogist: qué tipos de prueba hay, con qué técnicas se ejecutan, en qué entorno y con qué datos, cuándo se hacen y cómo se registran los resultados y los errores. Cada caso de prueba tiene un identificador que no cambia, y cada requisito de [JOA-05](JOA-05_Requisitos_No_Funcionales.md) queda cubierto por al menos un caso (sección 10). Los casos de la primera entrega ya tienen un estado, gracias a la ejecución de [SIM-03](SIM-03_Pruebas_Primera_Entrega.md). Lo marcado como **[POR CONFIRMAR]** todavía no es una decisión del equipo.
 
@@ -201,7 +201,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 |---|---|---|---|---|
 | CP-USA-01 | Un usuario nuevo registra un vehículo, sin ayuda y con cronómetro. | Lo logra en menos de 2 minutos **[POR CONFIRMAR]**. | RNF-USA-01 | ⏳ Pendiente |
 | CP-USA-02 | Pregunta al final de la prueba con usuarios: "¿lo usaría?". | Al menos 3 de 4 dicen que sí **[POR CONFIRMAR]**. | RNF-USA-02 | ⏳ Pendiente (MVP) |
-| CP-USA-03 | Recorrer cada pantalla solo con el teclado, revisar etiquetas y contraste, y pasar la auditoría de accesibilidad de Lighthouse. | Todo se usa con el teclado, el foco siempre se ve, cada campo tiene etiqueta y Lighthouse da 90 o más **[POR CONFIRMAR]**. | RNF-USA-06 | 🟡 Teclado, foco, etiquetas y contraste aprobados en SIM-13; falta Lighthouse en la versión publicada |
+| CP-USA-03 | Recorrer cada pantalla solo con el teclado, revisar etiquetas y contraste, y pasar la auditoría de accesibilidad de Lighthouse. | Todo se usa con el teclado, el foco siempre se ve, cada campo tiene etiqueta y Lighthouse da 90 o más **[POR CONFIRMAR]**. | RNF-USA-06 | 🟡 Teclado, foco, etiquetas y contraste aprobados en SIM-13, y el teclado en Inicio y Turnos en la versión publicada el 03-12-2026 (SIM-17); falta Lighthouse en la versión publicada |
 
 **Cómo se hace la prueba con usuarios:** 4 personas que no conozcan la aplicación, idealmente del rubro del transporte **[POR CONFIRMAR]**. A cada una se le entrega la misma tarea escrita, se cronometra y no se le dan indicaciones; al terminar se le hace la pregunta de CP-USA-02. En el registro se las nombra como "Usuario 1" a "Usuario 4", sin datos personales.
 
@@ -224,7 +224,7 @@ Los documentos hacen 3 consultas porque traen también el vehículo o el conduct
 | ID | Qué se comprueba | Resultado esperado | Origen | Estado |
 |---|---|---|---|---|
 | CP-REN-01 | Carga del inicio de sesión, el listado y el formulario en un celular simulado con 4G (Lighthouse, 3 mediciones). | Contenido principal en 2,5 s o menos **[POR CONFIRMAR]**. | RNF-REN-01 | ⏳ Pendiente (despliegue) |
-| CP-REN-02 | Tiempo de guardar al registrar y al editar (pestaña "Red", 5 repeticiones). | 2 s o menos **[POR CONFIRMAR]**. | RNF-REN-02 | ⏳ Pendiente (despliegue) |
+| CP-REN-02 | Tiempo de guardar al registrar y al editar (pestaña "Red", 5 repeticiones). | 2 s o menos **[POR CONFIRMAR]**. | RNF-REN-02 | ✅ SIM-17: 1,16 s como máximo al registrar y 0,84 s al editar, en la versión publicada |
 | CP-REN-03 | Listado, búsqueda y filtros con 100 vehículos en una empresa **[POR CONFIRMAR]**. | Cumple CP-REN-01; búsqueda y filtros en 1 s o menos. | RNF-REN-03 | 🟡 Consultas de la base aprobadas el 10-11-2026 con `npm run test:rendimiento` (0 a 578 ms sin la latencia de red). Falta medir la pantalla con 100 vehículos en la versión publicada (CP-REN-01) |
 | CP-REN-04 | Duración del proceso diario de avisos. | Menos de 5 minutos **[POR CONFIRMAR]**. | RNF-REN-04 | 🟡 Aprobado en desarrollo el 10-11-2026: 33,5 s con 300 documentos y 137 avisos (`npm run test:rendimiento`). Falta revisar la duración en producción, en el registro de la función de Vercel, con el primer envío real (SIM-11) |
 | CP-REN-05 | Disponibilidad de la versión desplegada durante un mes. | 99 % o más **[POR CONFIRMAR]**. | RNF-DIS-01 | ⏳ Pendiente (MVP) |
@@ -323,19 +323,19 @@ Conteo de las tablas de la sección 6: **96 casos**.
 
 | Estado | Cantidad | Casos |
 |---|---|---|
-| ✅ Aprobado | 76 | CP-FUN-01 a 12 y 20 a 33; CP-SEG-01 a 08, 10, 11 y 13 a 15; CP-COM-02, 03 y 06; CP-INT-01 a 34 |
+| ✅ Aprobado | 77 | CP-FUN-01 a 12 y 20 a 33; CP-SEG-01 a 08, 10, 11 y 13 a 15; CP-COM-02, 03 y 06; CP-REN-02; CP-INT-01 a 34 |
 | 🟡 Parcial | 9 | CP-FUN-13; CP-SEG-09 y 12; CP-COM-01, 04 y 05; CP-USA-03; CP-REN-03 y 04 |
 | ❌ No aprobado | 0 | — |
-| ⏳ Pendiente | 8 | CP-FUN-14; CP-USA-01 y 02; CP-REN-01, 02 y 05 a 07 |
+| ⏳ Pendiente | 7 | CP-FUN-14; CP-USA-01 y 02; CP-REN-01 y 05 a 07 |
 | 📝 Por detallar | 3 | CP-FUN-40 a 42 |
 
-El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde entonces se aprobaron los de conductores (SIM-08), la versión publicada sin sesión (SIM-10), los avisos con la base de datos (SIM-11), los de documentos, la empresa y el conductor asignado (SIM-12), y la parte de la base de las pruebas de rendimiento (sección 6.5). El mismo 11-11-2026 se ejecutaron en local los casos de la primera entrega que necesitaban una sesión iniciada ([SIM-13](SIM-13_Casos_Pendientes_Primera_Entrega.md)). El 15-11-2026 se aprobaron CP-FUN-27 y 28 con un envío real en producción, y CP-COM-05 quedó parcial: el correo se revisó en Gmail, en computador y en celular, pero no en Outlook (SIM-11). El 03-12-2026 se detallaron los casos de turnos y del resumen de la flota, que ya están construidos (JOS-19 a JOS-21 y JOA-52): CP-FUN-29 a 32, más CP-SEG-15 para la separación entre empresas y CP-COM-06 para el celular (SIM-14). Ese mismo día se ejecutaron con las dos empresas y se aprobaron los seis, con los 25 criterios de JOA-14 y JOA-50 y sin errores ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)).
+El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde entonces se aprobaron los de conductores (SIM-08), la versión publicada sin sesión (SIM-10), los avisos con la base de datos (SIM-11), los de documentos, la empresa y el conductor asignado (SIM-12), y la parte de la base de las pruebas de rendimiento (sección 6.5). El mismo 11-11-2026 se ejecutaron en local los casos de la primera entrega que necesitaban una sesión iniciada ([SIM-13](SIM-13_Casos_Pendientes_Primera_Entrega.md)). El 15-11-2026 se aprobaron CP-FUN-27 y 28 con un envío real en producción, y CP-COM-05 quedó parcial: el correo se revisó en Gmail, en computador y en celular, pero no en Outlook (SIM-11). El 03-12-2026 se detallaron los casos de turnos y del resumen de la flota, que ya están construidos (JOS-19 a JOS-21 y JOA-52): CP-FUN-29 a 32, más CP-SEG-15 para la separación entre empresas y CP-COM-06 para el celular (SIM-14). Ese mismo día se ejecutaron con las dos empresas y se aprobaron los seis, con los 25 criterios de JOA-14 y JOA-50 y sin errores ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)). También el 03-12-2026, en la versión publicada, se aprobó CP-REN-02 (1,16 s como máximo para guardar) y se recorrieron Inicio y Turnos solo con el teclado; CP-USA-03 sigue parcial porque falta Lighthouse ([SIM-17](SIM-17_Pruebas_en_Produccion.md)).
 
 **Qué falta para cada uno de los casos que no están aprobados:**
 
 | Qué se necesita | Casos |
 |---|---|
-| La versión publicada, con sesión | CP-FUN-13 (volver a desplegar), CP-REN-01 y 02 (Lighthouse y tiempo de guardar), la pantalla de CP-REN-03, la duración en producción de CP-REN-04 y la auditoría de accesibilidad de Lighthouse de CP-USA-03 (SIM-10) |
+| La versión publicada, con sesión | CP-FUN-13 (volver a desplegar), CP-REN-01 (Lighthouse), la pantalla de CP-REN-03, la duración en producción de CP-REN-04 y la auditoría de accesibilidad de Lighthouse de CP-USA-03 (SIM-10) |
 | Abrir el correo en Outlook (Gmail en computador y en celular ya se vio en SIM-11) | CP-COM-05 |
 | Personas que no conozcan la aplicación | CP-USA-01 y 02 (sección 6.4) |
 | Otros recursos o decisiones | CP-COM-01 (un teléfono real), CP-COM-04 (otros navegadores), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (un mes publicado), CP-REN-06 (respaldo y restauración) y CP-REN-07 (otro integrante levanta el proyecto) |
@@ -396,7 +396,7 @@ Con esta tabla se completa la sección 7 de JOA-05: cada requisito tiene al meno
 
 - **Confirmar con el equipo** los umbrales **[POR CONFIRMAR]** que quedan en JOA-05 (sección 8). El quinto tipo de prueba (sección 2) se acordó el 27-10-2026.
 - **Proponer agregar `npm run test:integracion`** a la sección 3.1 de la Definition of Done (SIM-05), junto a `npm test`.
-- **Pruebas de rendimiento en la versión publicada:** las consultas de la base y el proceso de avisos ya tienen pruebas automáticas (sección 6.5). Faltan Lighthouse (CP-REN-01 y la pantalla de CP-REN-03) y el tiempo de guardar (CP-REN-02) en `https://micrologist-equipo09.vercel.app`.
+- **Pruebas de rendimiento en la versión publicada:** las consultas de la base y el proceso de avisos ya tienen pruebas automáticas (sección 6.5). Falta Lighthouse (CP-REN-01 y la pantalla de CP-REN-03) en `https://micrologist-equipo09.vercel.app`. El tiempo de guardar (CP-REN-02) se aprobó allí el 03-12-2026 (SIM-17).
 - **Política de contenido con nonce:** la CSP de CP-SEG-14 todavía no restringe los scripts, para no interferir con Next.js. Restringirlos requiere generar un nonce en el proxy en cada solicitud.
 - **Casos de la primera entrega:** los que se podían probar en local ya están (SIM-13, 11-11-2026), y ERR-02 y la observación de SIM-13 se corrigieron el mismo día. Los que quedan necesitan la versión publicada, usuarios u otros recursos (sección 9). ERR-01 se cerró el 02-11-2026 (JOS-07).
 - **Agregar los ID de la sección 10** a la sección 7 de JOA-05 (a cargo de Joaquín).
@@ -422,4 +422,5 @@ Con esta tabla se completa la sección 7 de JOA-05: cada requisito tiene al meno
 - [x] Casos pendientes de la primera entrega que se podían probar en local: CP-FUN-06, 08, 11 y 12 y CP-COM-02 y 03 aprobados, y CP-USA-03 parcial, el 11-11-2026 en SIM-13; ERR-02 registrado y cerrado el mismo día (secciones 6 y 9).
 - [x] Casos de turnos y del resumen de la flota: CP-FUN-29 a 32, CP-SEG-15 y CP-COM-06, detallados el 03-12-2026 en SIM-14 con los criterios de JOA-14 y JOA-50 (secciones 6.1 a 6.3).
 - [x] Ejecución de esos casos con las dos empresas: aprobados el 03-12-2026 en SIM-15, con 25 de 25 criterios.
+- [x] Tiempo de guardar en la versión publicada: CP-REN-02 aprobado el 03-12-2026 en SIM-17, junto con el teclado de Inicio y Turnos para CP-USA-03 (secciones 6 y 9).
 - [x] Revisión de Joaquín y José en el PR.
