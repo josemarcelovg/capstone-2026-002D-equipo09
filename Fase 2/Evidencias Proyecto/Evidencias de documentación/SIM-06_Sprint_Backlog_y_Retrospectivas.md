@@ -226,7 +226,7 @@ La tabla es una propuesta hecha con los datos; el equipo la confirma o la corrig
 
 ## 5. Acciones de mejora
 
-Las acciones nacen de los temas de la sección 4. Las acciones 1 a 7 se acordaron en la retrospectiva del 27-10-2026, y las 8 a 10 en la del 16-11-2026. Las acciones propuestas "regularizar los PR unidos sin *Approve*" y "avisar antes de mover carpetas" se descartaron.
+Las acciones nacen de los temas de la sección 4. Las acciones 1 a 7 se acordaron en la retrospectiva del 27-10-2026, y las 8 a 10 en la del 16-11-2026. Las 11 a 13 salen de los datos de la Iteración 5 (sección 4.5) y quedan como propuestas hasta que el equipo las acepte. Las acciones propuestas "regularizar los PR unidos sin *Approve*" y "avisar antes de mover carpetas" se descartaron.
 
 | # | Acción | Origen | Responsable | Fecha | Estado |
 |---|---|---|---|---|---|
@@ -240,6 +240,9 @@ Las acciones nacen de los temas de la sección 4. Las acciones 1 a 7 se acordaro
 | 8 | Crear la tarjeta antes de abrir el PR y vincular el PR a la tarjeta, para que pase a *Done* al unirlo. | Iteración 4 | Quien abre el PR | Desde la siguiente iteración | Aceptada |
 | 9 | Configurar las cuentas y los servicios externos que necesite una tarea en la primera semana de la iteración, con responsable. | Iteración 4 | Joaquín (Product Owner), al planificar | En cada planificación | Aceptada |
 | 10 | Revisar los PR cada día y comprobar que la regla de aprobación de `main` (acción 1) esté activa. | Iteración 4 | Simón (Scrum Master) y José, como dueño del repositorio | Desde la siguiente iteración | Aceptada |
+| 11 | Escribir en SIM-04 los casos de prueba de cada tarea antes de unir su PR, para que las pruebas no queden atrás del desarrollo. | Iteración 5 | Simón (Scrum Master), con quien construye la tarea | Desde la Iteración 6 | Propuesta |
+| 12 | Agendar la prueba con usuarios (SIM-16) con fecha y las 4 personas confirmadas. | Iteración 5 | Simón, con Joaquín | 10-12 **[POR CONFIRMAR]** | Propuesta |
+| 13 | En la reunión semanal, revisar las tarjetas P0 sin avance y repartir la carga si alguien no alcanza. | Iteración 5 | Simón (Scrum Master) | Desde la Iteración 6 | Propuesta |
 
 ---
 
