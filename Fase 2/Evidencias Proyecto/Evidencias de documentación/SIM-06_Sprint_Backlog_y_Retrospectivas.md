@@ -6,7 +6,7 @@
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | Joaquín Orellana (Product Owner) y José Vargas |
 | **Estado** | En curso: se actualiza al inicio y al cierre de cada iteración |
-| **Fecha** | 21-10-2026 (actualizado el 20-11-2026) |
+| **Fecha** | 21-10-2026 (actualizado el 03-12-2026) |
 
 Este documento registra qué tareas entraron en cada iteración (Sprint Backlog), cómo terminaron y qué aprendió el equipo en cada retrospectiva. Los datos salen del tablero del Project del equipo ("@josemarcelovg's Micrologist"), del historial de pull requests de GitHub y de los documentos [JOA-03](JOA-03_Validacion_Primera_Entrega.md) y [JOA-08](JOA-08_Product_Backlog.md). Los ítems del backlog se citan con su identificador `PB-xx`.
 
@@ -18,14 +18,14 @@ Las retrospectivas no se inventan: cada una trae los datos medibles de la iterac
 
 **Iteraciones del tablero** (campo *Iteration* del Project):
 
-| Iteración | Fechas | Duración | Estado al 20-11-2026 |
+| Iteración | Fechas | Duración | Estado al 03-12-2026 |
 |---|---|---|---|
 | 1 | 21-09 al 04-10 | 2 semanas | Completada |
 | 2 | 05-10 al 18-10 | 2 semanas | Completada |
 | 3 | 19-10 al 01-11 | 2 semanas | Completada; retrospectiva hecha el 27-10 |
 | 4 | 02-11 al 15-11 | 2 semanas | Completada; retrospectiva hecha el 16-11 (sección 6) |
-| 5 | 16-11 al 29-11 | 2 semanas | En curso (sección 7) |
-| 6 | 30-11 al 13-12 | 2 semanas | Planificada (sección 8) |
+| 5 | 16-11 al 29-11 | 2 semanas | Completada; datos y propuesta de retrospectiva en la sección 4.5 (sección 7) |
+| 6 | 30-11 al 13-12 | 2 semanas | En curso (sección 8) |
 
 Los sprints duran 2 semanas, igual que estas iteraciones (acordado en la retrospectiva del 27-10-2026).
 
@@ -47,7 +47,7 @@ Los sprints duran 2 semanas, igual que estas iteraciones (acordado en la retrosp
 | 2 | 8 | 8 | 16 (#5 a #20) | 6 |
 | 3 (al 21-10) | 6, más 2 sin iteración | 3 | 3 (#21 a #23) | 3 |
 | 4 (al 15-11) | 8, más 11 sin iteración | 17 (SIM-06 y SIM-10 siguen en curso) | 50 (#45 a #95, salvo el #59) | 45 |
-| 5 (al 20-11) | 9 | 0 | 16 (#96 a #112, salvo el #108), de la Evaluación Final | 12 |
+| 5 (al 29-11) | 9, más 3 adelantadas de la Iteración 6 y JOA-55 | 5 del plan, más las 3 adelantadas y JOA-55; SIM-14, SIM-16 y SIM-17 pasan a la Iteración 6 | 29 (#96 a #125, salvo el #108); 16 de ellos (#96 a #112) para la Evaluación Final | 22 |
 
 En la Iteración 4, unas 21 tareas con su PR unido no tenían tarjeta en el tablero al 11-11 (sección 4.4). El 16-11 se crearon las 9 que tienen identificador en los documentos (JOS-13 a JOS-17, JOA-19, JOA-32, SIM-12 y SIM-13), y JOA-15 y SIM-11 pasaron a *Done*.
 
@@ -196,11 +196,37 @@ Cada retrospectiva responde tres preguntas: **qué funcionó**, **qué no funcio
 |---|---|---|
 | Se terminó todo el alcance de la entrega final, incluido el conductor asignado que pidió la profesora, y los avisos llegaron en un envío real. Los casos aprobados pasaron de 35 a 70, sin ninguno rechazado, y las pruebas automáticas de cada PR detectaron errores antes de llegar a producción. Cuando una tarea se atrasó, como los avisos, los tres la tomaron. | Lo que dependía de servicios externos (la cuenta de Resend, los secretos de Vercel e iniciar sesión en producción) se atrasó hasta el final, y SIM-10 todavía tiene comprobaciones pendientes. Se acumularon muchos PR el mismo día (16 el 10-11) y 5 de 50 se unieron sin *Approve*. El tablero no reflejó el trabajo: unas 20 tareas no tuvieron tarjeta hasta el 16-11. | Crear la tarjeta antes de abrir el PR y vincularla. Configurar las cuentas y los servicios externos en la primera semana de cada iteración, con responsable. Revisar los PR cada día en vez de acumularlos, y comprobar que la regla de aprobación de `main` esté activa. |
 
+### 4.5 Iteración 5
+
+**Datos** (16-11 al 29-11-2026, tomados de GitHub y del historial de `main` el 03-12-2026):
+
+- **Evaluación Final de la Fase 2 (17-11):** 16 PR (#96 a #112, salvo el #108) fueron para esa entrega: informe final, presentación, guion de la demostración (JOA-19) y documentos al día. 13 de ellos se unieron el mismo 16-11.
+- **Tarjetas del plan (sección 7):** de las 9, se terminaron 5: JOS-19 (#119), JOA-50 (#117), JOA-51 (#118), JOS-20 (#121) y JOS-21 (#122). SIM-18 avanzó con la planificación de las iteraciones 5 y 6 (#113). SIM-14, SIM-16 y SIM-17 no se terminaron y pasan a la Iteración 6. De las 5 tarjetas P0, se terminaron 3; faltaron SIM-14 y SIM-16.
+- **Se adelantaron 3 tarjetas de la Iteración 6:** JOA-52, pantallas de turnos (#123, 22-11); JOS-22, documentación técnica (#124, 23-11), y JOA-53, producto al día (#120 y #125). Con eso, turnos y el resumen de la flota quedaron construidos el 23-11, una iteración antes de lo planificado.
+- **Fuera del plan:** JOA-55 cerró ERR-03 el mismo 20-11 en que apareció (#114), porque la GitHub Action fallaba en todos los PR ([SIM-04](SIM-04_Plan_de_Pruebas.md), sección 9).
+- **29 PR unidos** (#96 a #125, salvo el #108), todos con *Merge commit*. **22 con *Approve***; los 7 sin aprobación son #101, #110, #111, #112, #116, #118 y #125. En la Iteración 4 fueron 45 de 50.
+- **Ritmo:** el código de turnos y del resumen se unió en tres días, del 21 al 23-11 (#117 a #125). Del 24-11 al 01-12 no se unió ningún PR.
+- **46 commits** sin contar los merges: Joaquín 38, José 7 y Simón 1. En la Iteración 4 fueron 101: Simón 46, Joaquín 37 y José 18.
+- **Pruebas automáticas:** las unitarias pasaron de 130 a 148 (14 de turnos y 4 del resumen) y se agregaron 17 de integración (11 de turnos y 6 del resumen). Los casos manuales de turnos y del resumen se detallaron recién el 03-12, en la Iteración 6 (SIM-14).
+
+**Temas propuestos a partir de los datos:**
+
+- **Las pruebas quedaron atrás del desarrollo.** El código de turnos se terminó antes de lo planificado, pero las tres tarjetas de pruebas (SIM-14, SIM-16 y SIM-17) no avanzaron. Por ejemplo, escribir los casos de una tarea antes de unir su PR.
+- **La prueba con usuarios depende de personas externas**, igual que lo externo de la Iteración 4 (acción 9). Agendarla con fecha y personas confirmadas.
+- **La carga quedó desigual:** 38 de los 46 commits son de una persona. Revisar en la reunión semanal quién tiene tarjetas sin avance.
+- **7 PR sin *Approve***, entre ellos el #118, con la validación de turnos. La acción 10 pedía comprobar la regla de aprobación de `main`.
+
+La tabla es una propuesta hecha con los datos; el equipo la confirma o la corrige en la reunión de retrospectiva y en la revisión del PR **[POR CONFIRMAR]**.
+
+| Qué funcionó | Qué no funcionó | Qué vamos a cambiar |
+|---|---|---|
+| Turnos y el resumen de la flota quedaron construidos el 23-11, una iteración antes de lo planificado, con sus pruebas unitarias y de integración. La Evaluación Final de la Fase 2 se entregó el 17-11. ERR-03 se cerró el mismo día en que frenó la GitHub Action. | Las tarjetas de pruebas (SIM-14, SIM-16 y SIM-17), dos de ellas P0, no avanzaron y pasan a la Iteración 6. La carga quedó desigual: Joaquín hizo 38 de los 46 commits. 7 de 29 PR se unieron sin *Approve*. Después del 23-11 no se unió nada en nueve días. | Escribir los casos de prueba de cada tarea antes de unir su PR. Agendar la prueba con usuarios con fecha y personas confirmadas. Revisar en la reunión semanal las tarjetas P0 sin avance y repartir la carga. |
+
 ---
 
 ## 5. Acciones de mejora
 
-Las acciones nacen de los temas de la sección 4. Las acciones 1 a 7 se acordaron en la retrospectiva del 27-10-2026, y las 8 a 10 en la del 16-11-2026. Las acciones propuestas "regularizar los PR unidos sin *Approve*" y "avisar antes de mover carpetas" se descartaron.
+Las acciones nacen de los temas de la sección 4. Las acciones 1 a 7 se acordaron en la retrospectiva del 27-10-2026, y las 8 a 10 en la del 16-11-2026. Las 11 a 13 salen de los datos de la Iteración 5 (sección 4.5) y quedan como propuestas hasta que el equipo las acepte. Las acciones propuestas "regularizar los PR unidos sin *Approve*" y "avisar antes de mover carpetas" se descartaron.
 
 | # | Acción | Origen | Responsable | Fecha | Estado |
 |---|---|---|---|---|---|
@@ -214,6 +240,9 @@ Las acciones nacen de los temas de la sección 4. Las acciones 1 a 7 se acordaro
 | 8 | Crear la tarjeta antes de abrir el PR y vincular el PR a la tarjeta, para que pase a *Done* al unirlo. | Iteración 4 | Quien abre el PR | Desde la siguiente iteración | Aceptada |
 | 9 | Configurar las cuentas y los servicios externos que necesite una tarea en la primera semana de la iteración, con responsable. | Iteración 4 | Joaquín (Product Owner), al planificar | En cada planificación | Aceptada |
 | 10 | Revisar los PR cada día y comprobar que la regla de aprobación de `main` (acción 1) esté activa. | Iteración 4 | Simón (Scrum Master) y José, como dueño del repositorio | Desde la siguiente iteración | Aceptada |
+| 11 | Escribir en SIM-04 los casos de prueba de cada tarea antes de unir su PR, para que las pruebas no queden atrás del desarrollo. | Iteración 5 | Simón (Scrum Master), con quien construye la tarea | Desde la Iteración 6 | Propuesta |
+| 12 | Agendar la prueba con usuarios (SIM-16) con fecha y las 4 personas confirmadas. | Iteración 5 | Simón, con Joaquín | 10-12 **[POR CONFIRMAR]** | Propuesta |
+| 13 | En la reunión semanal, revisar las tarjetas P0 sin avance y repartir la carga si alguien no alcanza. | Iteración 5 | Simón (Scrum Master) | Desde la Iteración 6 | Propuesta |
 
 ---
 
@@ -355,17 +384,21 @@ La primera semana incluye la Evaluación Final de la Fase 2 (17-11-2026): los PR
 
 | Orden | Tarea | Responsable | Prioridad | Talla | Depende de |
 |---|---|---|---|---|---|
-| 1 | [JOS-19] Tabla de turnos: migración con índices y RLS, y turnos de ejemplo en el seed | José | P0 | **[POR CONFIRMAR]** | — |
-| 2 | [JOA-50] Reglas del resumen de la flota (PB-20) | Joaquín | P1 | **[POR CONFIRMAR]** | — |
-| 3 | [SIM-14] Casos de prueba de turnos y del resumen en SIM-04 (CP-FUN-29 a 32) | Simón | P0 | **[POR CONFIRMAR]** | JOA-50, para el resumen |
-| 4 | [SIM-16] Prueba con usuarios (CP-USA-01 y 02) | Simón, con Joaquín | P0 | **[POR CONFIRMAR]** | — |
-| 5 | [JOA-51] Validación de turnos (Zod y pruebas unitarias) | Joaquín | P0 | **[POR CONFIRMAR]** | — |
-| 6 | [JOS-20] Acceso a datos de turnos y pruebas de integración | José | P0 | **[POR CONFIRMAR]** | JOS-19 |
-| 7 | [JOS-21] Resumen de la flota (pantalla de inicio) | José | P1 | **[POR CONFIRMAR]** | JOA-50 |
-| 8 | [SIM-17] Pruebas pendientes en producción: con sesión, Lighthouse, Outlook, otros navegadores y un teléfono real | Simón | P1 | **[POR CONFIRMAR]** | — |
-| — | [SIM-18] Planificación de las iteraciones 5 y 6, y sus retrospectivas | Simón | P1 | **[POR CONFIRMAR]** | — |
+| 1 | [JOS-19] Tabla de turnos: migración con índices y RLS, y turnos de ejemplo en el seed | José | P0 | M | — |
+| 2 | [JOA-50] Reglas del resumen de la flota (PB-20) | Joaquín | P1 | S | — |
+| 3 | [SIM-14] Casos de prueba de turnos y del resumen en SIM-04 (CP-FUN-29 a 32) | Simón | P0 | S | JOA-50, para el resumen |
+| 4 | [SIM-16] Prueba con usuarios (CP-USA-01 y 02) | Simón, con Joaquín | P0 | M | — |
+| 5 | [JOA-51] Validación de turnos (Zod y pruebas unitarias) | Joaquín | P0 | M | — |
+| 6 | [JOS-20] Acceso a datos de turnos y pruebas de integración | José | P0 | L | JOS-19 |
+| 7 | [JOS-21] Resumen de la flota (pantalla de inicio) | José | P1 | L | JOA-50 |
+| 8 | [SIM-17] Pruebas pendientes en producción: con sesión, Lighthouse, Outlook, otros navegadores y un teléfono real | Simón | P1 | L | — |
+| — | [SIM-18] Planificación de las iteraciones 5 y 6, y sus retrospectivas | Simón | P1 | S | — |
 
-Las tallas (XS a XL) se estiman con el equipo, como pide la sección 1. Se aplican las acciones de mejora 8 a 10 (sección 5): crear la tarjeta antes de abrir el PR, configurar lo externo en la primera semana y revisar los PR cada día.
+Se aplican las acciones de mejora 8 a 10 (sección 5): crear la tarjeta antes de abrir el PR, configurar lo externo en la primera semana y revisar los PR cada día.
+
+**Tallas.** No se estimaron al planificar, el 19-11. Se completaron el 03-12 con este criterio: **XS**, un cambio menor en un documento; **S**, hasta unas 200 líneas o un documento; **M**, hasta unas 500 líneas o un trabajo de varias sesiones; **L**, hasta unas 1.000 líneas o más de 8 archivos; **XL**, más que eso. Las tarjetas terminadas se midieron por su PR (por ejemplo, JOS-20: 8 archivos y 780 líneas; JOA-50: 167 líneas); las que siguen abiertas se estimaron con el mismo criterio. El equipo las revisa en el PR **[POR CONFIRMAR]**.
+
+**Al cierre (29-11):** terminadas JOS-19 (#119), JOA-50 (#117), JOA-51 (#118), JOS-20 (#121) y JOS-21 (#122). SIM-18 avanzó con la planificación (#113), y la retrospectiva quedó en la sección 4.5. SIM-14, SIM-16 y SIM-17 pasan a la Iteración 6 (sección 8). Además se adelantaron JOA-52, JOS-22 y JOA-53, y JOA-55 cerró ERR-03.
 
 ---
 
@@ -375,11 +408,27 @@ Las tallas (XS a XL) se estiman con el equipo, como pide la sección 1. Se aplic
 
 | Orden | Tarea | Responsable | Prioridad | Talla | Depende de |
 |---|---|---|---|---|---|
-| 1 | [JOA-52] Pantallas de turnos: vista del día, crear, editar y anular, filtros y avisos | Joaquín | P0 | **[POR CONFIRMAR]** | JOA-51 y JOS-20 |
-| 2 | [SIM-15] Probar turnos y el resumen con las dos empresas ficticias | Simón | P0 | **[POR CONFIRMAR]** | JOA-52 y JOS-21 |
-| 3 | [JOS-22] Documentación técnica al día (JOS-05 y JOS-06), con Docker como entorno de desarrollo | José | P1 | **[POR CONFIRMAR]** | JOS-19 a JOS-21 |
-| 4 | [JOA-53] Producto al día: retroalimentación de la comisión en JOA-08, pregunta de Docker en JOA-19, y JOA-04 y JOA-08 actualizados | Joaquín | P1 | **[POR CONFIRMAR]** | SIM-16 |
-| 5 | [JOA-54] Guion y presentación de la defensa, con ensayo de los tres | Joaquín, con los tres | P0 | **[POR CONFIRMAR]** | Todo lo anterior |
+| 1 | [JOA-52] Pantallas de turnos: vista del día, crear, editar y anular, filtros y avisos | Joaquín | P0 | L | JOA-51 y JOS-20 |
+| 2 | [SIM-15] Probar turnos y el resumen con las dos empresas ficticias | Simón | P0 | M | JOA-52, JOS-21 y SIM-14 |
+| 3 | [JOS-22] Documentación técnica al día (JOS-05 y JOS-06), con Docker como entorno de desarrollo | José | P1 | S | JOS-19 a JOS-21 |
+| 4 | [JOA-53] Producto al día: retroalimentación de la comisión en JOA-08, pregunta de Docker en JOA-19, y JOA-04 y JOA-08 actualizados | Joaquín | P1 | S | SIM-16 |
+| 5 | [JOA-54] Guion y presentación de la defensa, con ensayo de los tres | Joaquín, con los tres | P0 | M | Todo lo anterior |
+| — | [SIM-14] Casos de prueba de turnos y del resumen (viene de la Iteración 5) | Simón | P0 | S | JOA-50 |
+| — | [SIM-16] Prueba con usuarios (viene de la Iteración 5) | Simón, con Joaquín | P0 | M | — |
+| — | [SIM-17] Pruebas pendientes en producción (viene de la Iteración 5) | Simón | P1 | L | — |
+| — | [SIM-18] Retrospectivas de las iteraciones 5 y 6 | Simón | P1 | S | — |
+
+Las tallas siguen el criterio de la sección 7.
+
+**Estado al 03-12-2026:**
+
+| Tarea | Estado |
+|---|---|
+| [JOA-52], [JOS-22] y [JOA-53] | ✅ Adelantadas en la Iteración 5 (#123, #124, #120 y #125). JOA-53 sumó el tipo de prueba en el nombre de los archivos (#126, 02-12). |
+| [JOS-23] Metodología de la Guía 1.5 (fuera del plan) | ✅ #127, 02-12. |
+| [SIM-14] Casos de prueba de turnos y del resumen | Detallados el 03-12 en SIM-04: CP-FUN-29 a 32, CP-SEG-15 y CP-COM-06. En revisión. |
+| [SIM-18] Retrospectiva de la Iteración 5 | Datos, temas y propuesta en la sección 4.5. Falta confirmarla con el equipo. |
+| [SIM-15], [SIM-16], [SIM-17] y [JOA-54] | Pendientes. SIM-15 necesita los casos de SIM-14. |
 
 **Si falta tiempo** (la fecha de la defensa está **[POR CONFIRMAR]** con la profesora): primero se sacan los filtros por vehículo y por conductor de turnos; después, el resumen de la flota (JOS-21). Turnos y la prueba con usuarios no se recortan, porque son lo comprometido para la defensa de título (JOA-08, sección 2). Ingresos (PB-21 a PB-23) queda fuera, salvo que la comisión lo pida.
 
@@ -404,6 +453,7 @@ Las tallas (XS a XL) se estiman con el equipo, como pide la sección 1. Se aplic
 | 15-11-2026 | Avance de la Iteración 4 al 15-11 (PR #86 a #95): avisos por correo terminados con un envío real y guion de la demostración del 17-11. |
 | 16-11-2026 | Cierre de la Iteración 4: datos al 15-11, retrospectiva (sección 4.4) y acciones de mejora 8 a 10. |
 | 20-11-2026 | Planificación de las iteraciones 5 (16-11 al 29-11) y 6 (30-11 al 13-12) para la defensa de título, con las 14 tarjetas del tablero (secciones 7 y 8); iteraciones 5 y 6 en el resumen y en la sección 1. |
+| 03-12-2026 | Cierre de la Iteración 5: datos, temas y propuesta de retrospectiva (sección 4.5), acciones 11 a 13 propuestas (sección 5), tallas de las iteraciones 5 y 6, y SIM-14, SIM-16 y SIM-17 pasan a la Iteración 6 (secciones 7 y 8). |
 
 ---
 
@@ -421,6 +471,8 @@ Las tallas (XS a XL) se estiman con el equipo, como pide la sección 1. Se aplic
 - [x] Datos medibles y temas propuestos para la retrospectiva de la Iteración 4 (sección 4.4).
 - [x] Retrospectiva de la Iteración 4 al cierre, hecha el 16-11.
 - [x] Planificación de las iteraciones 5 y 6 (secciones 7 y 8), con sus tarjetas en el tablero.
-- [ ] Tallas de las tarjetas de las iteraciones 5 y 6, estimadas con el equipo.
-- [ ] Retrospectivas de las iteraciones 5 y 6 al cierre.
+- [x] Tallas de las tarjetas de las iteraciones 5 y 6 (secciones 7 y 8).
+- [x] Datos, temas y propuesta de retrospectiva de la Iteración 5 (sección 4.5).
+- [ ] Tallas y retrospectiva de la Iteración 5 confirmadas por el equipo.
+- [ ] Retrospectiva de la Iteración 6 al cierre, el 13-12.
 - [x] Revisión de Joaquín y José en el PR.
