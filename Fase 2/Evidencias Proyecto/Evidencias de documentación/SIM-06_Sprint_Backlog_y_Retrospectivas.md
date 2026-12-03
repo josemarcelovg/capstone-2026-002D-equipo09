@@ -453,6 +453,7 @@ Las tallas siguen el criterio de la sección 7.
 | 15-11-2026 | Avance de la Iteración 4 al 15-11 (PR #86 a #95): avisos por correo terminados con un envío real y guion de la demostración del 17-11. |
 | 16-11-2026 | Cierre de la Iteración 4: datos al 15-11, retrospectiva (sección 4.4) y acciones de mejora 8 a 10. |
 | 20-11-2026 | Planificación de las iteraciones 5 (16-11 al 29-11) y 6 (30-11 al 13-12) para la defensa de título, con las 14 tarjetas del tablero (secciones 7 y 8); iteraciones 5 y 6 en el resumen y en la sección 1. |
+| 03-12-2026 | Cierre de la Iteración 5: datos, temas y propuesta de retrospectiva (sección 4.5), acciones 11 a 13 propuestas (sección 5), tallas de las iteraciones 5 y 6, y SIM-14, SIM-16 y SIM-17 pasan a la Iteración 6 (secciones 7 y 8). |
 
 ---
 
@@ -470,6 +471,8 @@ Las tallas siguen el criterio de la sección 7.
 - [x] Datos medibles y temas propuestos para la retrospectiva de la Iteración 4 (sección 4.4).
 - [x] Retrospectiva de la Iteración 4 al cierre, hecha el 16-11.
 - [x] Planificación de las iteraciones 5 y 6 (secciones 7 y 8), con sus tarjetas en el tablero.
-- [ ] Tallas de las tarjetas de las iteraciones 5 y 6, estimadas con el equipo.
-- [ ] Retrospectivas de las iteraciones 5 y 6 al cierre.
+- [x] Tallas de las tarjetas de las iteraciones 5 y 6 (secciones 7 y 8).
+- [x] Datos, temas y propuesta de retrospectiva de la Iteración 5 (sección 4.5).
+- [ ] Tallas y retrospectiva de la Iteración 5 confirmadas por el equipo.
+- [ ] Retrospectiva de la Iteración 6 al cierre, el 13-12.
 - [x] Revisión de Joaquín y José en el PR.
