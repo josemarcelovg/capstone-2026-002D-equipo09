@@ -193,6 +193,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 | CP-COM-03 | Flujos principales desde 1280 px **[POR CONFIRMAR]**. | Se completan. | RNF-COM-03 | ✅ SIM-13 |
 | CP-COM-04 | Flujo principal en cada navegador acordado, anotando la versión. | Funciona en todos. | RNF-COM-04 | 🟡 Chromium aprobado (SIM-03); faltan Edge, Firefox, Safari, Chrome para Android y Safari para iPhone **[POR CONFIRMAR]** |
 | CP-COM-05 | Correo de aviso en Gmail y Outlook, en computador y celular. | Se ve completo y legible. | RNF-COM-05 | 🟡 15-11-2026: Gmail en computador y en la app de Gmail del celular (modo oscuro), completo, legible y sin desplazamiento horizontal ([SIM-11](SIM-11_Alertas_por_Correo.md), sección 5). Outlook no se probó |
+| CP-COM-06 | Turnos y resumen de la flota a 360 px: la vista del día, los filtros, el formulario de turno, la confirmación para anular e "Inicio". | Se usan sin desplazamiento horizontal: los bloques Mañana, Tarde y Noche, y los de vehículos y documentos del resumen, quedan uno debajo del otro. | RNF-COM-01; JOA-14 criterio 14; JOA-50 criterio 11 | ⏳ Pendiente (SIM-15) |
 
 ### 6.4 Usabilidad (`CP-USA`)
 
