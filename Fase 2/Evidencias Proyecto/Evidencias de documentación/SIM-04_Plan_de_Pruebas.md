@@ -143,11 +143,16 @@ Las pruebas automáticas están en `Aplicación/tests/` y cada archivo deja ver 
 | CP-FUN-26 | Ver y editar en "Mi empresa" el nombre, el correo de contacto y el teléfono; el correo es obligatorio y se valida su formato. | PB-14, criterios 1 y 2 (el 3 lo cubren CP-INT-24 y CP-FUN-27) | ✅ SIM-12 |
 | CP-FUN-27 | Aviso por correo, con fechas controladas: un documento que vence en 30, 7 o 1 días, o hoy, aparece en el correo del día con los días que faltan; uno a 31 días o vencido, no; uno a 5 días recibe solo el de 7. Un correo por empresa en su `email_contacto`, sin documentos de otra empresa ni de dueños inactivos. | PB-15, JOA-13 criterios 1 a 7 | ✅ 15-11-2026: envío real en producción, una licencia a 3 días llegó con el aviso de 7 y "Vence en 3 días" ([SIM-11](SIM-11_Alertas_por_Correo.md), sección 5); las demás reglas, en `tests/avisos.test.ts` y con la base de datos en CP-INT-24 (10-11-2026) |
 | CP-FUN-28 | Registro y duplicados: cada aviso queda en `aviso_enviado`; una segunda ejecución el mismo día no repite nada; un envío fallido se reintenta al día siguiente; un documento renovado vuelve a recibir sus avisos. | PB-16, JOA-13 criterios 8 a 11 | ✅ 15-11-2026: con envíos reales, cada aviso quedó en `aviso_enviado` y una segunda ejecución no repitió el ya enviado (SIM-11, sección 5); el reintento al día siguiente y el documento renovado, con la base de datos en CP-INT-24 a CP-INT-28 (10-11-2026) |
-| CP-FUN-29 | Asignar un turno. | PB-17 | 📝 |
 | CP-FUN-30 | Ver los turnos por fecha. | PB-18 | 📝 |
 | CP-FUN-31 | Editar o anular un turno. | PB-19 | 📝 |
 | CP-FUN-32 | Resumen de la flota (si entra en el MVP). | PB-20 | 📝 |
 | CP-FUN-33 | Conductor asignado: elegirlo al registrar y al editar un vehículo, o dejarlo sin conductor (solo aparecen los activos de la empresa); la ficha del vehículo muestra al conductor y sus documentos con su estado; un conductor con varios vehículos; al desactivarlo, sus vehículos quedan sin conductor y la confirmación lo avisa, y al reactivarlo no se vuelven a asignar; la ficha del conductor muestra sus vehículos con enlace. | PB-24, criterios 1 a 5 | ✅ SIM-12 |
+
+**Turnos y resumen de la flota** (detallados en SIM-14 con los criterios de [JOA-14](JOA-14_Reglas_Modulo_Turnos.md) y [JOA-50](JOA-50_Reglas_Resumen_Flota.md); se ejecutan en SIM-15 con las dos empresas)
+
+| ID | Qué se comprueba | Resultado esperado | Origen | Estado |
+|---|---|---|---|---|
+| CP-FUN-29 | Asignar un turno en "Turnos" > "Asignar turno": uno válido; el mismo vehículo y conductor en otra jornada del mismo día; un vehículo o un conductor que ya tiene turno en esa fecha y jornada; las listas de vehículos y conductores; una fecha pasada, hoy, el último día permitido (hoy + 60) y el día siguiente; cada campo vacío. | El turno válido aparece en la vista de ese día, también después de recargar, con "Turno asignado correctamente."; en otra jornada del mismo día se permite. Las listas muestran solo los vehículos y conductores activos de la empresa, y marcan los que ya tienen turno en esa fecha y jornada. El vehículo o conductor repetido muestra "BBCD-12 ya tiene un turno el … en la mañana." (o el mensaje del conductor) y no se guarda nada. Hoy y hoy + 60 se aceptan; antes o después, "La fecha debe estar entre hoy y el …". Cada campo vacío muestra su mensaje junto al campo. | PB-17, JOA-14 criterios 1 a 4 | ⏳ Pendiente (SIM-15) |
 
 **Opcional**
 
