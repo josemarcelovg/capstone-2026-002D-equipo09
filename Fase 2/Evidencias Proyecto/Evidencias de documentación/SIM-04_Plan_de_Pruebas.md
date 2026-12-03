@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-04] Definir el plan de pruebas |
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | Joaquín Orellana (requisitos y backlog) y José Vargas (rendimiento y datos) |
-| **Estado** | Aprobado por el equipo; en ejecución: 70 de 94 casos aprobados y ninguno rechazado (sección 9) |
-| **Fecha** | 21-10-2026 · actualizado el 22-10-2026 (pruebas de integración), el 27-10-2026 (encabezados de seguridad), el 28-10-2026 (decisiones de la reunión del 27-10), el 29-10-2026 (casos de conductores), el 02-11-2026 (resultados de SIM-08, entrega final en la semana 15, y CP-SEG-13 y ERR-01 con JOS-07), el 04-11-2026 (avisos por correo), el 09-11-2026 (versión publicada) y el 10-11-2026 (avisos con la base de datos, pruebas de rendimiento y resultados de SIM-12), el 11-11-2026 (estado de todos los casos, sección 9, y casos pendientes de la primera entrega en SIM-13), el 15-11-2026 (CP-FUN-27 y 28 con un envío real) , el 20-11-2026 (ERR-03, dependencias vulnerables) y el 02-12-2026 (tipo de prueba en el nombre de los archivos y ERR-04) |
+| **Estado** | Aprobado por el equipo; en ejecución: 70 de 96 casos aprobados y ninguno rechazado (sección 9) |
+| **Fecha** | 21-10-2026 · actualizado el 22-10-2026 (pruebas de integración), el 27-10-2026 (encabezados de seguridad), el 28-10-2026 (decisiones de la reunión del 27-10), el 29-10-2026 (casos de conductores), el 02-11-2026 (resultados de SIM-08, entrega final en la semana 15, y CP-SEG-13 y ERR-01 con JOS-07), el 04-11-2026 (avisos por correo), el 09-11-2026 (versión publicada) y el 10-11-2026 (avisos con la base de datos, pruebas de rendimiento y resultados de SIM-12), el 11-11-2026 (estado de todos los casos, sección 9, y casos pendientes de la primera entrega en SIM-13), el 15-11-2026 (CP-FUN-27 y 28 con un envío real) , el 20-11-2026 (ERR-03, dependencias vulnerables), el 02-12-2026 (tipo de prueba en el nombre de los archivos y ERR-04) y el 03-12-2026 (casos de turnos y del resumen de la flota, SIM-14) |
 
 Este plan define cómo se prueba MicroLogist: qué tipos de prueba hay, con qué técnicas se ejecutan, en qué entorno y con qué datos, cuándo se hacen y cómo se registran los resultados y los errores. Cada caso de prueba tiene un identificador que no cambia, y cada requisito de [JOA-05](JOA-05_Requisitos_No_Funcionales.md) queda cubierto por al menos un caso (sección 10). Los casos de la primera entrega ya tienen un estado, gracias a la ejecución de [SIM-03](SIM-03_Pruebas_Primera_Entrega.md). Lo marcado como **[POR CONFIRMAR]** todavía no es una decisión del equipo.
 
@@ -129,7 +129,7 @@ Las pruebas automáticas están en `Aplicación/tests/` y cada archivo deja ver 
 | CP-FUN-12 | Guardar con una conexión lenta (simulada en el navegador). | Se ve un estado de carga y termina con un mensaje de confirmación o de error. | RNF-USA-05 | ✅ SIM-13. Con la conexión caída en vez de lenta se encontró ERR-02, corregido el mismo día (sección 9) |
 | CP-FUN-13 | Persistencia al recargar, al cerrar sesión y al volver a desplegar. | 0 registros perdidos. | RNF-DIS-02 | 🟡 Recargar y cerrar sesión aprobados en SIM-03; falta volver a desplegar |
 
-**MVP completo** (📝 se detallan con el documento de reglas de cada módulo)
+**MVP completo**
 
 | ID | Qué se comprueba | Origen | Estado |
 |---|---|---|---|
@@ -143,11 +143,16 @@ Las pruebas automáticas están en `Aplicación/tests/` y cada archivo deja ver 
 | CP-FUN-26 | Ver y editar en "Mi empresa" el nombre, el correo de contacto y el teléfono; el correo es obligatorio y se valida su formato. | PB-14, criterios 1 y 2 (el 3 lo cubren CP-INT-24 y CP-FUN-27) | ✅ SIM-12 |
 | CP-FUN-27 | Aviso por correo, con fechas controladas: un documento que vence en 30, 7 o 1 días, o hoy, aparece en el correo del día con los días que faltan; uno a 31 días o vencido, no; uno a 5 días recibe solo el de 7. Un correo por empresa en su `email_contacto`, sin documentos de otra empresa ni de dueños inactivos. | PB-15, JOA-13 criterios 1 a 7 | ✅ 15-11-2026: envío real en producción, una licencia a 3 días llegó con el aviso de 7 y "Vence en 3 días" ([SIM-11](SIM-11_Alertas_por_Correo.md), sección 5); las demás reglas, en `tests/avisos.test.ts` y con la base de datos en CP-INT-24 (10-11-2026) |
 | CP-FUN-28 | Registro y duplicados: cada aviso queda en `aviso_enviado`; una segunda ejecución el mismo día no repite nada; un envío fallido se reintenta al día siguiente; un documento renovado vuelve a recibir sus avisos. | PB-16, JOA-13 criterios 8 a 11 | ✅ 15-11-2026: con envíos reales, cada aviso quedó en `aviso_enviado` y una segunda ejecución no repitió el ya enviado (SIM-11, sección 5); el reintento al día siguiente y el documento renovado, con la base de datos en CP-INT-24 a CP-INT-28 (10-11-2026) |
-| CP-FUN-29 | Asignar un turno. | PB-17 | 📝 |
-| CP-FUN-30 | Ver los turnos por fecha. | PB-18 | 📝 |
-| CP-FUN-31 | Editar o anular un turno. | PB-19 | 📝 |
-| CP-FUN-32 | Resumen de la flota (si entra en el MVP). | PB-20 | 📝 |
 | CP-FUN-33 | Conductor asignado: elegirlo al registrar y al editar un vehículo, o dejarlo sin conductor (solo aparecen los activos de la empresa); la ficha del vehículo muestra al conductor y sus documentos con su estado; un conductor con varios vehículos; al desactivarlo, sus vehículos quedan sin conductor y la confirmación lo avisa, y al reactivarlo no se vuelven a asignar; la ficha del conductor muestra sus vehículos con enlace. | PB-24, criterios 1 a 5 | ✅ SIM-12 |
+
+**Turnos y resumen de la flota** (detallados en SIM-14 con los criterios de [JOA-14](JOA-14_Reglas_Modulo_Turnos.md) y [JOA-50](JOA-50_Reglas_Resumen_Flota.md); se ejecutan en SIM-15 con las dos empresas)
+
+| ID | Qué se comprueba | Resultado esperado | Origen | Estado |
+|---|---|---|---|---|
+| CP-FUN-29 | Asignar un turno en "Turnos" > "Asignar turno": uno válido; el mismo vehículo y conductor en otra jornada del mismo día; un vehículo o un conductor que ya tiene turno en esa fecha y jornada; las listas de vehículos y conductores; una fecha pasada, hoy, el último día permitido (hoy + 60) y el día siguiente; cada campo vacío. | El turno válido aparece en la vista de ese día, también después de recargar, con "Turno asignado correctamente."; en otra jornada del mismo día se permite. Las listas muestran solo los vehículos y conductores activos de la empresa, y marcan los que ya tienen turno en esa fecha y jornada. El vehículo o conductor repetido muestra "BBCD-12 ya tiene un turno el … en la mañana." (o el mensaje del conductor) y no se guarda nada. Hoy y hoy + 60 se aceptan; antes o después, "La fecha debe estar entre hoy y el …". Cada campo vacío muestra su mensaje junto al campo. | PB-17, JOA-14 criterios 1 a 4 | ⏳ Pendiente (SIM-15) |
+| CP-FUN-30 | Ver los turnos: la vista del día con "Día anterior", "Hoy", "Día siguiente" e "Ir a la fecha"; los filtros por vehículo y por conductor, con y sin "Ocultar anulados"; un día sin turnos; turnos cuyo vehículo pasó a mantención o fue desactivado, o cuyo conductor fue desactivado. | Abre en la fecha de hoy y muestra los bloques Mañana, Tarde y Noche, con la patente, el número interno y el conductor de cada turno; los botones y la fecha cambian de día. Los filtros muestran los turnos desde hoy, ordenados por fecha y jornada, y sin los anulados mientras "Ocultar anulados" está marcado. Un día sin turnos muestra "No hay turnos para este día" y el botón "Asignar turno". Cada turno afectado muestra en texto "Vehículo en mantención", "Vehículo inactivo" o "Conductor inactivo". | PB-18, JOA-14 criterios 5 a 8 | ⏳ Pendiente (SIM-15) |
+| CP-FUN-31 | Editar y anular: editar un turno de hoy en adelante, también hacia una fecha y jornada donde su vehículo o conductor ya tiene turno; abrir un turno pasado y uno anulado; anular con motivo y sin motivo; asignar otro turno con el vehículo y el conductor que liberó el anulado; desactivar un vehículo y un conductor que tienen turnos desde hoy. | Editar guarda con las mismas validaciones de CP-FUN-29 y vuelve al día con "Los cambios del turno se guardaron."; un turno pasado o anulado no se puede editar ni anular ("Este turno ya no se puede modificar."). "Anular turno" pide confirmación con la jornada, la fecha, la patente y el conductor ("¿Anular el turno de la mañana del …?"), guarda el motivo si se escribió y muestra el turno como "Anulado", con su motivo; el vehículo y el conductor quedan libres para esa jornada. Al desactivar, la confirmación dice cuántos turnos tiene desde hoy, y esos turnos no se anulan: quedan con su aviso. | PB-19, JOA-14 criterios 9 a 11 | ⏳ Pendiente (SIM-15) |
+| CP-FUN-32 | Resumen de la flota en "Inicio": los vehículos activos, en mantención, inactivos y el total; los documentos vencidos, por vencer y los que vencen hoy; hacer clic en cada número y contar el listado; documentos de vehículos o conductores inactivos; un documento que vence hoy; la pantalla después de iniciar sesión y el menú; una empresa sin vehículos o sin documentos, y una con todos sus documentos al día. | Cada número lleva a su listado filtrado (JOA-50, sección 3) y el listado muestra exactamente esa cantidad. Los documentos de dueños inactivos no se cuentan. Un documento que vence hoy cuenta como por vencer y aparece en "1 vence hoy"; desde el día siguiente cuenta como vencido. Al iniciar sesión se llega a "Inicio", que es la primera opción del menú. Sin vehículos o sin documentos se ve "Todavía no tienes vehículos registrados." o "Todavía no tienes documentos registrados." con el botón para registrar; con todo al día, "Tus documentos están al día: ninguno vencido ni por vencer en los próximos 30 días.". | PB-20, JOA-50 criterios 1 a 9 | ⏳ Pendiente (SIM-15) |
 
 **Opcional**
 
@@ -159,7 +164,7 @@ Las pruebas automáticas están en `Aplicación/tests/` y cada archivo deja ver 
 
 ### 6.2 Seguridad (`CP-SEG`)
 
-Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingresos), los casos CP-SEG-01, CP-SEG-03, CP-SEG-04 y CP-SEG-06 se repiten para ese módulo. Para conductores están en [SIM-08](SIM-08_Pruebas_Conductores.md) (criterios 10 a 13 de JOA-09), y para documentos en [SIM-12](SIM-12_Pruebas_Documentos_Empresa_y_Conductor.md) (criterios 13 a 15 de JOA-10).
+Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingresos), los casos CP-SEG-01, CP-SEG-03, CP-SEG-04 y CP-SEG-06 se repiten para ese módulo. Para conductores están en [SIM-08](SIM-08_Pruebas_Conductores.md) (criterios 10 a 13 de JOA-09), para documentos en [SIM-12](SIM-12_Pruebas_Documentos_Empresa_y_Conductor.md) (criterios 13 a 15 de JOA-10), y para turnos y el resumen de la flota en CP-SEG-15 (criterios 12 y 13 de JOA-14 y 10 de JOA-50).
 
 | ID | Qué se comprueba | Resultado esperado | Origen | Estado |
 |---|---|---|---|---|
@@ -177,6 +182,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 | CP-SEG-12 | Forzar errores (por ejemplo, con la base de datos desconectada en un entorno de prueba). | Ningún mensaje incluye trazas, consultas ni nombres de tablas. | RNF-SEG-09 | 🟡 Inicio de sesión con el servicio caído y pantalla de vehículos sin base de datos, sin detalles técnicos (SIM-02); falta repetirlo con sesión iniciada |
 | CP-SEG-13 | Ejecutar `npm audit --omit=dev`. | Sin vulnerabilidades altas ni críticas. | RNF-SEG-10 | ✅ 02-12-2026: 0 vulnerabilidades con `cross-spawn` 7.1.2 (cierra ERR-04). Ese mismo día, ❌ 1 crítica en `cross-spawn` 7.0.6. ✅ 20-11-2026: 0 vulnerabilidades con `next` 16.4.6 y `effect` 3.22.5 (JOA-55, cierra ERR-03). Ese mismo día, ❌ 3 altas por `effect` 3.20.0, que llega con Prisma, y 1 moderada en `next` 16.4.4. ✅ 02-11-2026: 0 vulnerabilidades con `next` 16.4.4 (JOS-07). Antes, ❌ el 21-10-2026: 3 altas (`next` 16.3.6, `sharp` y `source-map-js`). Ver ERR-01 en la sección 9 |
 | CP-SEG-14 | Revisar los encabezados HTTP de las respuestas. | Todas llevan los encabezados de seguridad de `src/lib/seguridad.ts` (CSP con `frame-ancestors`, `base-uri`, `form-action` y `object-src`; `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS) y ninguna envía `X-Powered-By`. | Buenas prácticas de OWASP; complementa RNF-SEG-08 | ✅ 27-10-2026: `tests/seguridad.test.ts` y CP-INT-16 |
+| CP-SEG-15 | Turnos y resumen de la flota, como CP-SEG-01, 03, 04 y 06: abrir `/turnos`, `/turnos/nuevo` y la ficha de un turno sin sesión; con la cuenta A, la vista del día y los filtros; abrir, editar o anular por su dirección un turno de la Empresa B; crear un turno con un vehículo o un conductor de B, o con otro `empresa_id` (solicitud alterada); crear o desactivar datos en B y volver al resumen de A. | Sin sesión redirige al inicio de sesión. A no ve los turnos de B. El turno de B responde "No encontrado" (404, nunca 403) y no cambia. Con un vehículo o conductor de B no se guarda nada. Con otro `empresa_id`, el turno queda en la empresa de la sesión. El resumen de A no cambia. | RNF-SEG-01, RNF-SEG-02, RNF-SEG-03; JOA-14 criterios 12 y 13; JOA-50 criterio 10 | ⏳ Pendiente (SIM-15) |
 
 ### 6.3 Compatibilidad (`CP-COM`)
 
@@ -187,6 +193,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 | CP-COM-03 | Flujos principales desde 1280 px **[POR CONFIRMAR]**. | Se completan. | RNF-COM-03 | ✅ SIM-13 |
 | CP-COM-04 | Flujo principal en cada navegador acordado, anotando la versión. | Funciona en todos. | RNF-COM-04 | 🟡 Chromium aprobado (SIM-03); faltan Edge, Firefox, Safari, Chrome para Android y Safari para iPhone **[POR CONFIRMAR]** |
 | CP-COM-05 | Correo de aviso en Gmail y Outlook, en computador y celular. | Se ve completo y legible. | RNF-COM-05 | 🟡 15-11-2026: Gmail en computador y en la app de Gmail del celular (modo oscuro), completo, legible y sin desplazamiento horizontal ([SIM-11](SIM-11_Alertas_por_Correo.md), sección 5). Outlook no se probó |
+| CP-COM-06 | Turnos y resumen de la flota a 360 px: la vista del día, los filtros, el formulario de turno, la confirmación para anular e "Inicio". | Se usan sin desplazamiento horizontal: los bloques Mañana, Tarde y Noche, y los de vehículos y documentos del resumen, quedan uno debajo del otro. | RNF-COM-01; JOA-14 criterio 14; JOA-50 criterio 11 | ⏳ Pendiente (SIM-15) |
 
 ### 6.4 Usabilidad (`CP-USA`)
 
@@ -310,19 +317,19 @@ Si falta el `.env` o la aplicación no está corriendo, los casos que lo necesit
 
 ---
 
-## 9. Estado al 15-11-2026
+## 9. Estado al 03-12-2026
 
-Conteo de las tablas de la sección 6: **94 casos**.
+Conteo de las tablas de la sección 6: **96 casos**.
 
 | Estado | Cantidad | Casos |
 |---|---|---|
 | ✅ Aprobado | 70 | CP-FUN-01 a 12, 20 a 28 y 33; CP-SEG-01 a 08, 10, 11, 13 y 14; CP-COM-02 y 03; CP-INT-01 a 34 |
 | 🟡 Parcial | 9 | CP-FUN-13; CP-SEG-09 y 12; CP-COM-01, 04 y 05; CP-USA-03; CP-REN-03 y 04 |
 | ❌ No aprobado | 0 | — |
-| ⏳ Pendiente | 8 | CP-FUN-14; CP-USA-01 y 02; CP-REN-01, 02 y 05 a 07 |
-| 📝 Por detallar | 7 | CP-FUN-29 a 32 y 40 a 42 |
+| ⏳ Pendiente | 14 | CP-FUN-14 y 29 a 32; CP-SEG-15; CP-COM-06; CP-USA-01 y 02; CP-REN-01, 02 y 05 a 07 |
+| 📝 Por detallar | 3 | CP-FUN-40 a 42 |
 
-El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde entonces se aprobaron los de conductores (SIM-08), la versión publicada sin sesión (SIM-10), los avisos con la base de datos (SIM-11), los de documentos, la empresa y el conductor asignado (SIM-12), y la parte de la base de las pruebas de rendimiento (sección 6.5). El mismo 11-11-2026 se ejecutaron en local los casos de la primera entrega que necesitaban una sesión iniciada ([SIM-13](SIM-13_Casos_Pendientes_Primera_Entrega.md)). El 15-11-2026 se aprobaron CP-FUN-27 y 28 con un envío real en producción, y CP-COM-05 quedó parcial: el correo se revisó en Gmail, en computador y en celular, pero no en Outlook (SIM-11).
+El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde entonces se aprobaron los de conductores (SIM-08), la versión publicada sin sesión (SIM-10), los avisos con la base de datos (SIM-11), los de documentos, la empresa y el conductor asignado (SIM-12), y la parte de la base de las pruebas de rendimiento (sección 6.5). El mismo 11-11-2026 se ejecutaron en local los casos de la primera entrega que necesitaban una sesión iniciada ([SIM-13](SIM-13_Casos_Pendientes_Primera_Entrega.md)). El 15-11-2026 se aprobaron CP-FUN-27 y 28 con un envío real en producción, y CP-COM-05 quedó parcial: el correo se revisó en Gmail, en computador y en celular, pero no en Outlook (SIM-11). El 03-12-2026 se detallaron los casos de turnos y del resumen de la flota, que ya están construidos (JOS-19 a JOS-21 y JOA-52): CP-FUN-29 a 32, más CP-SEG-15 para la separación entre empresas y CP-COM-06 para el celular (SIM-14). Se ejecutan en SIM-15.
 
 **Qué falta para cada uno de los casos que no están aprobados:**
 
@@ -332,7 +339,8 @@ El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde enton
 | Abrir el correo en Outlook (Gmail en computador y en celular ya se vio en SIM-11) | CP-COM-05 |
 | Personas que no conozcan la aplicación | CP-USA-01 y 02 (sección 6.4) |
 | Otros recursos o decisiones | CP-COM-01 (un teléfono real), CP-COM-04 (otros navegadores), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (un mes publicado), CP-REN-06 (respaldo y restauración) y CP-REN-07 (otro integrante levanta el proyecto) |
-| Nada en la entrega final: son trabajo futuro u opcionales (JOA-08, sección 2) | CP-FUN-29 a 32 (turnos y resumen de la flota) y CP-FUN-40 a 42 (ingresos) |
+| Ejecutarlos con las dos empresas (SIM-15) | CP-FUN-29 a 32, CP-SEG-15 y CP-COM-06 (turnos y resumen de la flota) |
+| Nada: es un módulo opcional (JOA-08, sección 2) | CP-FUN-40 a 42 (ingresos) |
 
 **Errores registrados:**
 
@@ -353,13 +361,13 @@ Con esta tabla se completa la sección 7 de JOA-05: cada requisito tiene al meno
 
 | Requisito | Caso(s) | | Requisito | Caso(s) |
 |---|---|---|---|---|
-| RNF-SEG-01 | CP-SEG-01, CP-SEG-02, CP-INT-12, CP-INT-13, CP-INT-21, CP-INT-23 | | RNF-USA-01 | CP-USA-01 |
-| RNF-SEG-02 | CP-SEG-03, CP-SEG-04, CP-SEG-05, CP-INT-05, CP-INT-08, CP-INT-10, CP-INT-15, CP-INT-18, CP-INT-19, CP-INT-22 | | RNF-USA-02 | CP-USA-02 |
-| RNF-SEG-03 | CP-SEG-06 | | RNF-USA-03 | CP-FUN-05, CP-FUN-11 |
+| RNF-SEG-01 | CP-SEG-01, CP-SEG-02, CP-SEG-15, CP-INT-12, CP-INT-13, CP-INT-21, CP-INT-23 | | RNF-USA-01 | CP-USA-01 |
+| RNF-SEG-02 | CP-SEG-03, CP-SEG-04, CP-SEG-05, CP-SEG-15, CP-INT-05, CP-INT-08, CP-INT-10, CP-INT-15, CP-INT-18, CP-INT-19, CP-INT-22 | | RNF-USA-02 | CP-USA-02 |
+| RNF-SEG-03 | CP-SEG-06, CP-SEG-15 | | RNF-USA-03 | CP-FUN-05, CP-FUN-11 |
 | RNF-SEG-04 | CP-SEG-07 | | RNF-USA-04 | CP-FUN-09, CP-FUN-11 |
 | RNF-SEG-05 | CP-SEG-08, CP-INT-10 | | RNF-USA-05 | CP-FUN-12 |
 | RNF-SEG-06 | CP-SEG-09, CP-INT-13 | | RNF-USA-06 | CP-USA-03 |
-| RNF-SEG-07 | CP-SEG-10 | | RNF-COM-01 | CP-COM-01 |
+| RNF-SEG-07 | CP-SEG-10 | | RNF-COM-01 | CP-COM-01, CP-COM-06 |
 | RNF-SEG-08 | CP-SEG-11, CP-SEG-14 | | RNF-COM-02 | CP-COM-02 |
 | RNF-SEG-09 | CP-SEG-12 | | RNF-COM-03 | CP-COM-03 |
 | RNF-SEG-10 | CP-SEG-13 | | RNF-COM-04 | CP-COM-04 |
@@ -393,7 +401,8 @@ Con esta tabla se completa la sección 7 de JOA-05: cada requisito tiene al meno
 - **Política de contenido con nonce:** la CSP de CP-SEG-14 todavía no restringe los scripts, para no interferir con Next.js. Restringirlos requiere generar un nonce en el proxy en cada solicitud.
 - **Casos de la primera entrega:** los que se podían probar en local ya están (SIM-13, 11-11-2026), y ERR-02 y la observación de SIM-13 se corrigieron el mismo día. Los que quedan necesitan la versión publicada, usuarios u otros recursos (sección 9). ERR-01 se cerró el 02-11-2026 (JOS-07).
 - **Agregar los ID de la sección 10** a la sección 7 de JOA-05 (a cargo de Joaquín).
-- **Detallar los casos de turnos** si entran en una entrega (JOA-14, trabajo futuro). Los de conductores, documentos, empresa, conductor asignado y avisos ya están (CP-FUN-20 a 28 y CP-FUN-33, CP-INT-17 a 34).
+- **Ejecutar los casos de turnos y del resumen de la flota** (CP-FUN-29 a 32, CP-SEG-15 y CP-COM-06) con las dos empresas, en SIM-15. Ya están detallados (SIM-14, 03-12-2026), igual que los de conductores, documentos, empresa, conductor asignado y avisos (CP-FUN-20 a 28 y CP-FUN-33, CP-INT-17 a 34).
+- **Registrar con su ID las pruebas automáticas de turnos y del resumen** (`tests/turnos.test.ts`, `tests/resumen.test.ts` y los de `tests/integracion/` de los dos módulos), que hoy no aparecen en la sección 6.6.
 - **Fecha de la entrega de la semana 15:** martes 17-11-2026 (JOA-19).
 
 ---
@@ -413,4 +422,6 @@ Con esta tabla se completa la sección 7 de JOA-05: cada requisito tiene al meno
 - [x] Pruebas de rendimiento en el código: la parte de la base de CP-REN-03 y CP-REN-04, aprobadas el 10-11-2026 (sección 6.5).
 - [x] Casos de documentos, datos de la empresa y conductor asignado: CP-FUN-23 a CP-FUN-26 y CP-FUN-33, aprobados el 10-11-2026 en SIM-12 (sección 6.1).
 - [x] Casos pendientes de la primera entrega que se podían probar en local: CP-FUN-06, 08, 11 y 12 y CP-COM-02 y 03 aprobados, y CP-USA-03 parcial, el 11-11-2026 en SIM-13; ERR-02 registrado y cerrado el mismo día (secciones 6 y 9).
+- [x] Casos de turnos y del resumen de la flota: CP-FUN-29 a 32, CP-SEG-15 y CP-COM-06, detallados el 03-12-2026 en SIM-14 con los criterios de JOA-14 y JOA-50 (secciones 6.1 a 6.3).
+- [ ] Ejecución de esos casos con las dos empresas (SIM-15).
 - [x] Revisión de Joaquín y José en el PR.
