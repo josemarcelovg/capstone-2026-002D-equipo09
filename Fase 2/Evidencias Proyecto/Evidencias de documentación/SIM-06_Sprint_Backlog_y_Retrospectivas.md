@@ -6,7 +6,7 @@
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | Joaquín Orellana (Product Owner) y José Vargas |
 | **Estado** | En curso: se actualiza al inicio y al cierre de cada iteración |
-| **Fecha** | 21-10-2026 (actualizado el 20-11-2026) |
+| **Fecha** | 21-10-2026 (actualizado el 03-12-2026) |
 
 Este documento registra qué tareas entraron en cada iteración (Sprint Backlog), cómo terminaron y qué aprendió el equipo en cada retrospectiva. Los datos salen del tablero del Project del equipo ("@josemarcelovg's Micrologist"), del historial de pull requests de GitHub y de los documentos [JOA-03](JOA-03_Validacion_Primera_Entrega.md) y [JOA-08](JOA-08_Product_Backlog.md). Los ítems del backlog se citan con su identificador `PB-xx`.
 
@@ -18,14 +18,14 @@ Las retrospectivas no se inventan: cada una trae los datos medibles de la iterac
 
 **Iteraciones del tablero** (campo *Iteration* del Project):
 
-| Iteración | Fechas | Duración | Estado al 20-11-2026 |
+| Iteración | Fechas | Duración | Estado al 03-12-2026 |
 |---|---|---|---|
 | 1 | 21-09 al 04-10 | 2 semanas | Completada |
 | 2 | 05-10 al 18-10 | 2 semanas | Completada |
 | 3 | 19-10 al 01-11 | 2 semanas | Completada; retrospectiva hecha el 27-10 |
 | 4 | 02-11 al 15-11 | 2 semanas | Completada; retrospectiva hecha el 16-11 (sección 6) |
-| 5 | 16-11 al 29-11 | 2 semanas | En curso (sección 7) |
-| 6 | 30-11 al 13-12 | 2 semanas | Planificada (sección 8) |
+| 5 | 16-11 al 29-11 | 2 semanas | Completada; datos y propuesta de retrospectiva en la sección 4.5 (sección 7) |
+| 6 | 30-11 al 13-12 | 2 semanas | En curso (sección 8) |
 
 Los sprints duran 2 semanas, igual que estas iteraciones (acordado en la retrospectiva del 27-10-2026).
 
