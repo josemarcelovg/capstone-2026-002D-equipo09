@@ -196,6 +196,32 @@ Cada retrospectiva responde tres preguntas: **qué funcionó**, **qué no funcio
 |---|---|---|
 | Se terminó todo el alcance de la entrega final, incluido el conductor asignado que pidió la profesora, y los avisos llegaron en un envío real. Los casos aprobados pasaron de 35 a 70, sin ninguno rechazado, y las pruebas automáticas de cada PR detectaron errores antes de llegar a producción. Cuando una tarea se atrasó, como los avisos, los tres la tomaron. | Lo que dependía de servicios externos (la cuenta de Resend, los secretos de Vercel e iniciar sesión en producción) se atrasó hasta el final, y SIM-10 todavía tiene comprobaciones pendientes. Se acumularon muchos PR el mismo día (16 el 10-11) y 5 de 50 se unieron sin *Approve*. El tablero no reflejó el trabajo: unas 20 tareas no tuvieron tarjeta hasta el 16-11. | Crear la tarjeta antes de abrir el PR y vincularla. Configurar las cuentas y los servicios externos en la primera semana de cada iteración, con responsable. Revisar los PR cada día en vez de acumularlos, y comprobar que la regla de aprobación de `main` esté activa. |
 
+### 4.5 Iteración 5
+
+**Datos** (16-11 al 29-11-2026, tomados de GitHub y del historial de `main` el 03-12-2026):
+
+- **Evaluación Final de la Fase 2 (17-11):** 16 PR (#96 a #112, salvo el #108) fueron para esa entrega: informe final, presentación, guion de la demostración (JOA-19) y documentos al día. 13 de ellos se unieron el mismo 16-11.
+- **Tarjetas del plan (sección 7):** de las 9, se terminaron 5: JOS-19 (#119), JOA-50 (#117), JOA-51 (#118), JOS-20 (#121) y JOS-21 (#122). SIM-18 avanzó con la planificación de las iteraciones 5 y 6 (#113). SIM-14, SIM-16 y SIM-17 no se terminaron y pasan a la Iteración 6. De las 5 tarjetas P0, se terminaron 3; faltaron SIM-14 y SIM-16.
+- **Se adelantaron 3 tarjetas de la Iteración 6:** JOA-52, pantallas de turnos (#123, 22-11); JOS-22, documentación técnica (#124, 23-11), y JOA-53, producto al día (#120 y #125). Con eso, turnos y el resumen de la flota quedaron construidos el 23-11, una iteración antes de lo planificado.
+- **Fuera del plan:** JOA-55 cerró ERR-03 el mismo 20-11 en que apareció (#114), porque la GitHub Action fallaba en todos los PR ([SIM-04](SIM-04_Plan_de_Pruebas.md), sección 9).
+- **29 PR unidos** (#96 a #125, salvo el #108), todos con *Merge commit*. **22 con *Approve***; los 7 sin aprobación son #101, #110, #111, #112, #116, #118 y #125. En la Iteración 4 fueron 45 de 50.
+- **Ritmo:** el código de turnos y del resumen se unió en tres días, del 21 al 23-11 (#117 a #125). Del 24-11 al 01-12 no se unió ningún PR.
+- **46 commits** sin contar los merges: Joaquín 38, José 7 y Simón 1. En la Iteración 4 fueron 101: Simón 46, Joaquín 37 y José 18.
+- **Pruebas automáticas:** las unitarias pasaron de 130 a 148 (14 de turnos y 4 del resumen) y se agregaron 17 de integración (11 de turnos y 6 del resumen). Los casos manuales de turnos y del resumen se detallaron recién el 03-12, en la Iteración 6 (SIM-14).
+
+**Temas propuestos a partir de los datos:**
+
+- **Las pruebas quedaron atrás del desarrollo.** El código de turnos se terminó antes de lo planificado, pero las tres tarjetas de pruebas (SIM-14, SIM-16 y SIM-17) no avanzaron. Por ejemplo, escribir los casos de una tarea antes de unir su PR.
+- **La prueba con usuarios depende de personas externas**, igual que lo externo de la Iteración 4 (acción 9). Agendarla con fecha y personas confirmadas.
+- **La carga quedó desigual:** 38 de los 46 commits son de una persona. Revisar en la reunión semanal quién tiene tarjetas sin avance.
+- **7 PR sin *Approve***, entre ellos el #118, con la validación de turnos. La acción 10 pedía comprobar la regla de aprobación de `main`.
+
+La tabla es una propuesta hecha con los datos; el equipo la confirma o la corrige en la reunión de retrospectiva y en la revisión del PR **[POR CONFIRMAR]**.
+
+| Qué funcionó | Qué no funcionó | Qué vamos a cambiar |
+|---|---|---|
+| Turnos y el resumen de la flota quedaron construidos el 23-11, una iteración antes de lo planificado, con sus pruebas unitarias y de integración. La Evaluación Final de la Fase 2 se entregó el 17-11. ERR-03 se cerró el mismo día en que frenó la GitHub Action. | Las tarjetas de pruebas (SIM-14, SIM-16 y SIM-17), dos de ellas P0, no avanzaron y pasan a la Iteración 6. La carga quedó desigual: Joaquín hizo 38 de los 46 commits. 7 de 29 PR se unieron sin *Approve*. Después del 23-11 no se unió nada en nueve días. | Escribir los casos de prueba de cada tarea antes de unir su PR. Agendar la prueba con usuarios con fecha y personas confirmadas. Revisar en la reunión semanal las tarjetas P0 sin avance y repartir la carga. |
+
 ---
 
 ## 5. Acciones de mejora
