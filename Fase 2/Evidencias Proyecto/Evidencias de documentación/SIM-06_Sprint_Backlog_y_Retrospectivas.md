@@ -47,7 +47,7 @@ Los sprints duran 2 semanas, igual que estas iteraciones (acordado en la retrosp
 | 2 | 8 | 8 | 16 (#5 a #20) | 6 |
 | 3 (al 21-10) | 6, más 2 sin iteración | 3 | 3 (#21 a #23) | 3 |
 | 4 (al 15-11) | 8, más 11 sin iteración | 17 (SIM-06 y SIM-10 siguen en curso) | 50 (#45 a #95, salvo el #59) | 45 |
-| 5 (al 20-11) | 9 | 0 | 16 (#96 a #112, salvo el #108), de la Evaluación Final | 12 |
+| 5 (al 29-11) | 9, más 3 adelantadas de la Iteración 6 y JOA-55 | 5 del plan, más las 3 adelantadas y JOA-55; SIM-14, SIM-16 y SIM-17 pasan a la Iteración 6 | 29 (#96 a #125, salvo el #108); 16 de ellos (#96 a #112) para la Evaluación Final | 22 |
 
 En la Iteración 4, unas 21 tareas con su PR unido no tenían tarjeta en el tablero al 11-11 (sección 4.4). El 16-11 se crearon las 9 que tienen identificador en los documentos (JOS-13 a JOS-17, JOA-19, JOA-32, SIM-12 y SIM-13), y JOA-15 y SIM-11 pasaron a *Done*.
 
