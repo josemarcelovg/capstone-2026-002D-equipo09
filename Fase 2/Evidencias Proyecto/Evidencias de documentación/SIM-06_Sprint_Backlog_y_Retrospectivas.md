@@ -384,17 +384,21 @@ La primera semana incluye la Evaluación Final de la Fase 2 (17-11-2026): los PR
 
 | Orden | Tarea | Responsable | Prioridad | Talla | Depende de |
 |---|---|---|---|---|---|
-| 1 | [JOS-19] Tabla de turnos: migración con índices y RLS, y turnos de ejemplo en el seed | José | P0 | **[POR CONFIRMAR]** | — |
-| 2 | [JOA-50] Reglas del resumen de la flota (PB-20) | Joaquín | P1 | **[POR CONFIRMAR]** | — |
-| 3 | [SIM-14] Casos de prueba de turnos y del resumen en SIM-04 (CP-FUN-29 a 32) | Simón | P0 | **[POR CONFIRMAR]** | JOA-50, para el resumen |
-| 4 | [SIM-16] Prueba con usuarios (CP-USA-01 y 02) | Simón, con Joaquín | P0 | **[POR CONFIRMAR]** | — |
-| 5 | [JOA-51] Validación de turnos (Zod y pruebas unitarias) | Joaquín | P0 | **[POR CONFIRMAR]** | — |
-| 6 | [JOS-20] Acceso a datos de turnos y pruebas de integración | José | P0 | **[POR CONFIRMAR]** | JOS-19 |
-| 7 | [JOS-21] Resumen de la flota (pantalla de inicio) | José | P1 | **[POR CONFIRMAR]** | JOA-50 |
-| 8 | [SIM-17] Pruebas pendientes en producción: con sesión, Lighthouse, Outlook, otros navegadores y un teléfono real | Simón | P1 | **[POR CONFIRMAR]** | — |
-| — | [SIM-18] Planificación de las iteraciones 5 y 6, y sus retrospectivas | Simón | P1 | **[POR CONFIRMAR]** | — |
+| 1 | [JOS-19] Tabla de turnos: migración con índices y RLS, y turnos de ejemplo en el seed | José | P0 | M | — |
+| 2 | [JOA-50] Reglas del resumen de la flota (PB-20) | Joaquín | P1 | S | — |
+| 3 | [SIM-14] Casos de prueba de turnos y del resumen en SIM-04 (CP-FUN-29 a 32) | Simón | P0 | S | JOA-50, para el resumen |
+| 4 | [SIM-16] Prueba con usuarios (CP-USA-01 y 02) | Simón, con Joaquín | P0 | M | — |
+| 5 | [JOA-51] Validación de turnos (Zod y pruebas unitarias) | Joaquín | P0 | M | — |
+| 6 | [JOS-20] Acceso a datos de turnos y pruebas de integración | José | P0 | L | JOS-19 |
+| 7 | [JOS-21] Resumen de la flota (pantalla de inicio) | José | P1 | L | JOA-50 |
+| 8 | [SIM-17] Pruebas pendientes en producción: con sesión, Lighthouse, Outlook, otros navegadores y un teléfono real | Simón | P1 | L | — |
+| — | [SIM-18] Planificación de las iteraciones 5 y 6, y sus retrospectivas | Simón | P1 | S | — |
 
-Las tallas (XS a XL) se estiman con el equipo, como pide la sección 1. Se aplican las acciones de mejora 8 a 10 (sección 5): crear la tarjeta antes de abrir el PR, configurar lo externo en la primera semana y revisar los PR cada día.
+Se aplican las acciones de mejora 8 a 10 (sección 5): crear la tarjeta antes de abrir el PR, configurar lo externo en la primera semana y revisar los PR cada día.
+
+**Tallas.** No se estimaron al planificar, el 19-11. Se completaron el 03-12 con este criterio: **XS**, un cambio menor en un documento; **S**, hasta unas 200 líneas o un documento; **M**, hasta unas 500 líneas o un trabajo de varias sesiones; **L**, hasta unas 1.000 líneas o más de 8 archivos; **XL**, más que eso. Las tarjetas terminadas se midieron por su PR (por ejemplo, JOS-20: 8 archivos y 780 líneas; JOA-50: 167 líneas); las que siguen abiertas se estimaron con el mismo criterio. El equipo las revisa en el PR **[POR CONFIRMAR]**.
+
+**Al cierre (29-11):** terminadas JOS-19 (#119), JOA-50 (#117), JOA-51 (#118), JOS-20 (#121) y JOS-21 (#122). SIM-18 avanzó con la planificación (#113), y la retrospectiva quedó en la sección 4.5. SIM-14, SIM-16 y SIM-17 pasan a la Iteración 6 (sección 8). Además se adelantaron JOA-52, JOS-22 y JOA-53, y JOA-55 cerró ERR-03.
 
 ---
 
