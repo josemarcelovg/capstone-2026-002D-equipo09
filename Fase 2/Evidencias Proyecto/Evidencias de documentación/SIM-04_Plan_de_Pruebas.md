@@ -164,7 +164,7 @@ Las pruebas automáticas están en `Aplicación/tests/` y cada archivo deja ver 
 
 ### 6.2 Seguridad (`CP-SEG`)
 
-Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingresos), los casos CP-SEG-01, CP-SEG-03, CP-SEG-04 y CP-SEG-06 se repiten para ese módulo. Para conductores están en [SIM-08](SIM-08_Pruebas_Conductores.md) (criterios 10 a 13 de JOA-09), y para documentos en [SIM-12](SIM-12_Pruebas_Documentos_Empresa_y_Conductor.md) (criterios 13 a 15 de JOA-10).
+Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingresos), los casos CP-SEG-01, CP-SEG-03, CP-SEG-04 y CP-SEG-06 se repiten para ese módulo. Para conductores están en [SIM-08](SIM-08_Pruebas_Conductores.md) (criterios 10 a 13 de JOA-09), para documentos en [SIM-12](SIM-12_Pruebas_Documentos_Empresa_y_Conductor.md) (criterios 13 a 15 de JOA-10), y para turnos y el resumen de la flota en CP-SEG-15 (criterios 12 y 13 de JOA-14 y 10 de JOA-50).
 
 | ID | Qué se comprueba | Resultado esperado | Origen | Estado |
 |---|---|---|---|---|
@@ -182,6 +182,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 | CP-SEG-12 | Forzar errores (por ejemplo, con la base de datos desconectada en un entorno de prueba). | Ningún mensaje incluye trazas, consultas ni nombres de tablas. | RNF-SEG-09 | 🟡 Inicio de sesión con el servicio caído y pantalla de vehículos sin base de datos, sin detalles técnicos (SIM-02); falta repetirlo con sesión iniciada |
 | CP-SEG-13 | Ejecutar `npm audit --omit=dev`. | Sin vulnerabilidades altas ni críticas. | RNF-SEG-10 | ✅ 02-12-2026: 0 vulnerabilidades con `cross-spawn` 7.1.2 (cierra ERR-04). Ese mismo día, ❌ 1 crítica en `cross-spawn` 7.0.6. ✅ 20-11-2026: 0 vulnerabilidades con `next` 16.4.6 y `effect` 3.22.5 (JOA-55, cierra ERR-03). Ese mismo día, ❌ 3 altas por `effect` 3.20.0, que llega con Prisma, y 1 moderada en `next` 16.4.4. ✅ 02-11-2026: 0 vulnerabilidades con `next` 16.4.4 (JOS-07). Antes, ❌ el 21-10-2026: 3 altas (`next` 16.3.6, `sharp` y `source-map-js`). Ver ERR-01 en la sección 9 |
 | CP-SEG-14 | Revisar los encabezados HTTP de las respuestas. | Todas llevan los encabezados de seguridad de `src/lib/seguridad.ts` (CSP con `frame-ancestors`, `base-uri`, `form-action` y `object-src`; `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS) y ninguna envía `X-Powered-By`. | Buenas prácticas de OWASP; complementa RNF-SEG-08 | ✅ 27-10-2026: `tests/seguridad.test.ts` y CP-INT-16 |
+| CP-SEG-15 | Turnos y resumen de la flota, como CP-SEG-01, 03, 04 y 06: abrir `/turnos`, `/turnos/nuevo` y la ficha de un turno sin sesión; con la cuenta A, la vista del día y los filtros; abrir, editar o anular por su dirección un turno de la Empresa B; crear un turno con un vehículo o un conductor de B, o con otro `empresa_id` (solicitud alterada); crear o desactivar datos en B y volver al resumen de A. | Sin sesión redirige al inicio de sesión. A no ve los turnos de B. El turno de B responde "No encontrado" (404, nunca 403) y no cambia. Con un vehículo o conductor de B no se guarda nada. Con otro `empresa_id`, el turno queda en la empresa de la sesión. El resumen de A no cambia. | RNF-SEG-01, RNF-SEG-02, RNF-SEG-03; JOA-14 criterios 12 y 13; JOA-50 criterio 10 | ⏳ Pendiente (SIM-15) |
 
 ### 6.3 Compatibilidad (`CP-COM`)
 
