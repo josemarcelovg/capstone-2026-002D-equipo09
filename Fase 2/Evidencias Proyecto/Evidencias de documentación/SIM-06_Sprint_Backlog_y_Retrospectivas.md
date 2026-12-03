@@ -408,11 +408,27 @@ Se aplican las acciones de mejora 8 a 10 (sección 5): crear la tarjeta antes de
 
 | Orden | Tarea | Responsable | Prioridad | Talla | Depende de |
 |---|---|---|---|---|---|
-| 1 | [JOA-52] Pantallas de turnos: vista del día, crear, editar y anular, filtros y avisos | Joaquín | P0 | **[POR CONFIRMAR]** | JOA-51 y JOS-20 |
-| 2 | [SIM-15] Probar turnos y el resumen con las dos empresas ficticias | Simón | P0 | **[POR CONFIRMAR]** | JOA-52 y JOS-21 |
-| 3 | [JOS-22] Documentación técnica al día (JOS-05 y JOS-06), con Docker como entorno de desarrollo | José | P1 | **[POR CONFIRMAR]** | JOS-19 a JOS-21 |
-| 4 | [JOA-53] Producto al día: retroalimentación de la comisión en JOA-08, pregunta de Docker en JOA-19, y JOA-04 y JOA-08 actualizados | Joaquín | P1 | **[POR CONFIRMAR]** | SIM-16 |
-| 5 | [JOA-54] Guion y presentación de la defensa, con ensayo de los tres | Joaquín, con los tres | P0 | **[POR CONFIRMAR]** | Todo lo anterior |
+| 1 | [JOA-52] Pantallas de turnos: vista del día, crear, editar y anular, filtros y avisos | Joaquín | P0 | L | JOA-51 y JOS-20 |
+| 2 | [SIM-15] Probar turnos y el resumen con las dos empresas ficticias | Simón | P0 | M | JOA-52, JOS-21 y SIM-14 |
+| 3 | [JOS-22] Documentación técnica al día (JOS-05 y JOS-06), con Docker como entorno de desarrollo | José | P1 | S | JOS-19 a JOS-21 |
+| 4 | [JOA-53] Producto al día: retroalimentación de la comisión en JOA-08, pregunta de Docker en JOA-19, y JOA-04 y JOA-08 actualizados | Joaquín | P1 | S | SIM-16 |
+| 5 | [JOA-54] Guion y presentación de la defensa, con ensayo de los tres | Joaquín, con los tres | P0 | M | Todo lo anterior |
+| — | [SIM-14] Casos de prueba de turnos y del resumen (viene de la Iteración 5) | Simón | P0 | S | JOA-50 |
+| — | [SIM-16] Prueba con usuarios (viene de la Iteración 5) | Simón, con Joaquín | P0 | M | — |
+| — | [SIM-17] Pruebas pendientes en producción (viene de la Iteración 5) | Simón | P1 | L | — |
+| — | [SIM-18] Retrospectivas de las iteraciones 5 y 6 | Simón | P1 | S | — |
+
+Las tallas siguen el criterio de la sección 7.
+
+**Estado al 03-12-2026:**
+
+| Tarea | Estado |
+|---|---|
+| [JOA-52], [JOS-22] y [JOA-53] | ✅ Adelantadas en la Iteración 5 (#123, #124, #120 y #125). JOA-53 sumó el tipo de prueba en el nombre de los archivos (#126, 02-12). |
+| [JOS-23] Metodología de la Guía 1.5 (fuera del plan) | ✅ #127, 02-12. |
+| [SIM-14] Casos de prueba de turnos y del resumen | Detallados el 03-12 en SIM-04: CP-FUN-29 a 32, CP-SEG-15 y CP-COM-06. En revisión. |
+| [SIM-18] Retrospectiva de la Iteración 5 | Datos, temas y propuesta en la sección 4.5. Falta confirmarla con el equipo. |
+| [SIM-15], [SIM-16], [SIM-17] y [JOA-54] | Pendientes. SIM-15 necesita los casos de SIM-14. |
 
 **Si falta tiempo** (la fecha de la defensa está **[POR CONFIRMAR]** con la profesora): primero se sacan los filtros por vehículo y por conductor de turnos; después, el resumen de la flota (JOS-21). Turnos y la prueba con usuarios no se recortan, porque son lo comprometido para la defensa de título (JOA-08, sección 2). Ingresos (PB-21 a PB-23) queda fuera, salvo que la comisión lo pida.
 
