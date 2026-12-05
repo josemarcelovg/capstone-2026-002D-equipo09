@@ -29,6 +29,7 @@ export function formatearTelefono(telefono: string) {
 const MENSAJES = {
   nombre: "El nombre debe tener entre 2 y 100 caracteres.",
   nombreVacio: "Ingresa el nombre del conductor.",
+  nombreApellido: "Ingresa nombre y apellido del conductor.",
   rutVacio: "Ingresa el RUT del conductor.",
   rutFormato: "El RUT debe tener el formato 12345678-9.",
   rutDigito: "El RUT no es válido. Revisa el dígito verificador.",
@@ -41,7 +42,15 @@ export const esquemaConductor = z.object({
   nombre: z
     .string({ error: MENSAJES.nombreVacio })
     .transform(normalizarNombre)
-    .pipe(z.string().min(1, MENSAJES.nombreVacio).min(2, MENSAJES.nombre).max(100, MENSAJES.nombre)),
+    .pipe(
+      z
+        .string()
+        .min(1, MENSAJES.nombreVacio)
+        .min(2, MENSAJES.nombre)
+        .max(100, MENSAJES.nombre)
+        // Con nombre y apellido se distingue a dos conductores que se llaman igual (por ejemplo, en turnos).
+        .refine((nombre) => nombre.includes(" "), MENSAJES.nombreApellido),
+    ),
   rut: z
     .string({ error: MENSAJES.rutVacio })
     .transform(normalizarRut)

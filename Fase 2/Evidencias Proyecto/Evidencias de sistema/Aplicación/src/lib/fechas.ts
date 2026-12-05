@@ -64,6 +64,14 @@ export function leerFecha(valor: string) {
 }
 
 // Para mostrar la fecha como DD-MM-AAAA.
+// Día de la semana abreviado ("Sáb"), para el letrero del inicio. Si la fecha no existe, queda vacío.
+const DIAS_DE_LA_SEMANA = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+
+export function diaDeLaSemana(fecha: string) {
+  if (!esFechaValida(fecha)) return "";
+  return DIAS_DE_LA_SEMANA[new Date(aMilisegundos(fecha)).getUTCDay()];
+}
+
 export function formatearFecha(fecha: string) {
   const [anio, mes, dia] = fecha.split("-");
   if (!dia) return fecha;

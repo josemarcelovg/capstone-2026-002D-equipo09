@@ -5,7 +5,10 @@ import {
   ENLACES_RESUMEN,
   ETIQUETA_VEHICULOS,
   MENSAJES_RESUMEN,
+  saludo,
   situacionDocumentos,
+  textoDocumentosPorAtender,
+  textoVehiculosActivos,
   textoVencenHoy,
 } from "../src/lib/resumen.ts";
 import { ESTADOS } from "../src/lib/vehiculos.ts";
@@ -57,4 +60,19 @@ test("cada número lleva a su listado con el filtro de JOA-50, sección 3 (crite
 
 test("los tres estados de los vehículos tienen su nombre escrito (JOA-50, sección 4)", () => {
   assert.deepEqual(ESTADOS.map((estado) => ETIQUETA_VEHICULOS[estado]), ["Activos", "En mantención", "Inactivos"]);
+});
+
+test("el letrero saluda por el primer nombre; en modo desarrollo, sin nombre", () => {
+  assert.equal(saludo({ nombre: "Rosa", modo: "supabase" }), "Hola, Rosa.");
+  assert.equal(saludo({ nombre: "  Rosa   Pérez ", modo: "supabase" }), "Hola, Rosa.");
+  assert.equal(saludo({ nombre: "Modo desarrollo", modo: "desarrollo" }), "Hola.");
+  assert.equal(saludo({ nombre: " ", modo: "supabase" }), "Hola.");
+});
+
+test("explica en palabras la barra de vehículos y cuántos documentos necesitan atención", () => {
+  assert.equal(textoVehiculosActivos(8, 11), "8 de 11 vehículos están activos.");
+  assert.equal(textoVehiculosActivos(1, 1), "1 de 1 vehículo está activo.");
+  assert.equal(textoVehiculosActivos(0, 2), "0 de 2 vehículos están activos.");
+  assert.equal(textoDocumentosPorAtender(1), "1 documento necesita atención.");
+  assert.equal(textoDocumentosPorAtender(5), "5 documentos necesitan atención.");
 });

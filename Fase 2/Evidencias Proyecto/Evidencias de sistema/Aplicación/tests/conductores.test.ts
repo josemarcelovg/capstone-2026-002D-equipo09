@@ -86,6 +86,14 @@ test("rechaza nombres vacíos o muy cortos", () => {
   );
 });
 
+test("pide nombre y apellido, para distinguir a dos conductores con el mismo nombre", () => {
+  const mensaje = "Ingresa nombre y apellido del conductor.";
+  assert.equal(errores({ nombre: "Isabella" }).nombre, mensaje);
+  assert.equal(errores({ nombre: "  Isabella  " }).nombre, mensaje);
+  assert.equal(errores({ nombre: "Isabella Rojas" }).nombre, undefined);
+  assert.equal(errores({ nombre: " María   José Soto " }).nombre, undefined);
+});
+
 test("rechaza RUT vacíos, con formato inválido o con dígito verificador incorrecto", () => {
   assert.equal(errores({ rut: "" }).rut, "Ingresa el RUT del conductor.");
   assert.equal(errores({ rut: undefined }).rut, "Ingresa el RUT del conductor.");

@@ -7,6 +7,7 @@ import { Encabezado, MensajeExito } from "../../encabezado";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CONTROL, ETIQUETA_PATENTE, TARJETA } from "../../estilos";
 import { IconoBuscar, IconoBus, IconoFlecha, IconoMas } from "../../iconos";
 import { BARRA_ESTADO } from "../../insignia";
+import { CampoPatente } from "../campo-patente";
 import { InsigniaEstado, TONOS } from "../insignia-estado";
 
 export const metadata: Metadata = { title: "Vehículos" };
@@ -67,13 +68,12 @@ export default async function PaginaVehiculos({ searchParams }: PageProps<"/vehi
               </label>
               <div className="relative">
                 <IconoBuscar className="pointer-events-none absolute left-3 top-1/2 mt-0.5 size-4 -translate-y-1/2 text-stone-500" />
-                <input
+                <CampoPatente
                   id="patente"
                   name="patente"
                   type="search"
                   defaultValue={patente}
                   placeholder="BBCD12"
-                  autoComplete="off"
                   className={`${CONTROL} pl-9`}
                 />
               </div>

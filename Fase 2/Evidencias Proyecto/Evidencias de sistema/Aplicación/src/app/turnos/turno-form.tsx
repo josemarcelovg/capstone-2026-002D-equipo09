@@ -4,6 +4,7 @@ import Link from "next/link";
 import { unstable_rethrow, usePathname, useRouter } from "next/navigation";
 import { useState, useTransition, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { llamarAlServidor, SIN_CONEXION } from "@/lib/guardado";
+import { formatearRut } from "@/lib/rut";
 import {
   ETIQUETA_JORNADA,
   JORNADAS,
@@ -158,7 +159,7 @@ export function TurnoForm({
             <option value="">Selecciona el conductor</option>
             {opciones.conductores.map((conductor) => (
               <option key={conductor.id} value={conductor.id}>
-                {conductor.nombre}
+                {conductor.nombre} · {formatearRut(conductor.rut)}
                 {notas(conductor.activo, conductor.ocupado, "Inactivo")}
               </option>
             ))}

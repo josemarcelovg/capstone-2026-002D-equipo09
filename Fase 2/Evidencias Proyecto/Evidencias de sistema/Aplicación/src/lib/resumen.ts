@@ -42,3 +42,18 @@ export function situacionDocumentos({ total, vencidos, porVencer }: ResumenFlota
   if (total === 0) return "sin-documentos";
   return vencidos + porVencer === 0 ? "al-dia" : "con-avisos";
 }
+
+// Saludo del letrero del inicio, con el primer nombre de quien inició sesión.
+export function saludo({ nombre, modo }: { nombre: string; modo: "supabase" | "desarrollo" }) {
+  const primerNombre = nombre.trim().split(/\s+/)[0];
+  return modo === "supabase" && primerNombre ? `Hola, ${primerNombre}.` : "Hola.";
+}
+
+// Lo que dice la barra de colores de los vehículos, para quien no distingue los colores.
+export function textoVehiculosActivos(activos: number, total: number) {
+  return total === 1 ? `${activos} de 1 vehículo está activo.` : `${activos} de ${total} vehículos están activos.`;
+}
+
+export function textoDocumentosPorAtender(cantidad: number) {
+  return cantidad === 1 ? "1 documento necesita atención." : `${cantidad} documentos necesitan atención.`;
+}

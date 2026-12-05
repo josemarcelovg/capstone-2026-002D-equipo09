@@ -5,6 +5,7 @@ import {
   esFechaValida,
   fechaDesdeBase,
   fechaParaBase,
+  diaDeLaSemana,
   formatearFecha,
   hoyEnChile,
   leerFecha,
@@ -82,6 +83,13 @@ test("no lee fechas vacías, inexistentes o incompletas", () => {
   for (const valor of ["", "   ", "31-02-2027", "29-02-2027", "01-13-2026", "01-12-26", "12-2026", "mañana"]) {
     assert.equal(leerFecha(valor), null, valor);
   }
+});
+
+test("dice el día de la semana de una fecha, abreviado", () => {
+  assert.equal(diaDeLaSemana("2026-12-05"), "Sáb");
+  assert.equal(diaDeLaSemana("2026-12-06"), "Dom");
+  assert.equal(diaDeLaSemana("2026-12-09"), "Mié");
+  assert.equal(diaDeLaSemana("sin fecha"), "");
 });
 
 test("muestra la fecha como DD-MM-AAAA", () => {

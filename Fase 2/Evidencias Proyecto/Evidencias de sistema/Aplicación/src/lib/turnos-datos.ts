@@ -268,7 +268,7 @@ export async function anularTurno(
 
 export type OpcionesTurno = {
   vehiculos: { id: string; patente: string; numeroInterno: string | null; activo: boolean; ocupado: boolean }[];
-  conductores: { id: string; nombre: string; activo: boolean; ocupado: boolean }[];
+  conductores: { id: string; nombre: string; rut: string; activo: boolean; ocupado: boolean }[];
 };
 
 // Vehículos y conductores para el formulario: los activos, y si ya tienen turno en esa fecha y
@@ -292,7 +292,7 @@ export async function opcionesDeTurno(
   });
   const conductores = await db.conductor.findMany({
     where: { empresaId, OR: [{ activo: true }, ...(actual ? [{ id: actual.conductorId }] : [])] },
-    select: { id: true, nombre: true, activo: true },
+    select: { id: true, nombre: true, rut: true, activo: true },
     orderBy: [{ nombre: "asc" }, { rut: "asc" }],
   });
 
