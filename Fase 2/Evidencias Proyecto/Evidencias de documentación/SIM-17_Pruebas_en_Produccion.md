@@ -81,11 +81,13 @@ El turno anulado queda a la vista en el día 03-12-2026, como todos los turnos a
 
 | Navegador | Versión | Dispositivo | ¿Funciona? | Observaciones |
 |---|---|---|---|---|
-| Edge | — | Computador | — | — |
+| Edge | 158 | Computador | ✅ Sí | Observación menor: al cargar, la consola muestra un aviso de React por atributos distintos. No afecta el uso. |
+| Safari | WebKit 26 | Computador | ✅ Sí | — |
+| Safari para iPhone | No se anotó | iPhone 17 | ✅ Sí | — |
 | Firefox | — | Computador | — | — |
 | Chrome para Android | — | Celular | — | — |
 
-Safari y Safari para iPhone quedan sin probar si nadie del equipo tiene esos dispositivos (SIM-04, sección 11).
+Edge y los dos Safari los probó José Vargas el 05-12-2026, con la cuenta de la Empresa A: inicio, registrar un vehículo, buscar por patente, conductores, documentos y turnos.
 
 ---
 
@@ -107,7 +109,7 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 | CP-REN-01 | ⏳ Pendiente |
 | CP-REN-02 | ✅ Aprobado: 1,16 s como máximo al registrar y 0,84 s al editar (sección 2) |
 | CP-USA-03 (Lighthouse y teclado en Inicio y Turnos) | 🟡 Teclado aprobado en Inicio y Turnos (sección 3); falta Lighthouse |
-| CP-COM-04 | ⏳ Pendiente |
+| CP-COM-04 | 🟡 Edge, Safari y Safari para iPhone aprobados (sección 4); faltan Firefox y Chrome para Android |
 | CP-COM-05 (Outlook) | ⏳ Pendiente |
 
 CP-REN-02 y el avance de CP-USA-03 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.

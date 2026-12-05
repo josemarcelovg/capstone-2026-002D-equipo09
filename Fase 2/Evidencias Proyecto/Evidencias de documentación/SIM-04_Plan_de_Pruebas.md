@@ -191,7 +191,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 | CP-COM-01 | Flujos principales en un celular de 360 px. | Se completan sin desplazamiento horizontal. | RNF-COM-01, JOA-01 7.14 | ✅ Aprobado con las herramientas del navegador (SIM-03) y, el 05-12-2026, en un teléfono real (José Vargas): en un iPhone 17 con Safari se ve bien y funcionan todos los flujos |
 | CP-COM-02 | Flujos principales a 768 px **[POR CONFIRMAR]**. | Se completan sin desplazamiento horizontal. | RNF-COM-02 | ✅ SIM-13. La observación menor de los filtros apretados se corrigió el mismo día |
 | CP-COM-03 | Flujos principales desde 1280 px **[POR CONFIRMAR]**. | Se completan. | RNF-COM-03 | ✅ SIM-13 |
-| CP-COM-04 | Flujo principal en cada navegador acordado, anotando la versión. | Funciona en todos. | RNF-COM-04 | 🟡 Chromium aprobado (SIM-03); faltan Edge, Firefox, Safari, Chrome para Android y Safari para iPhone **[POR CONFIRMAR]** |
+| CP-COM-04 | Flujo principal en cada navegador acordado, anotando la versión. | Funciona en todos. | RNF-COM-04 | 🟡 Chromium aprobado (SIM-03). El 05-12-2026 (José Vargas), aprobados Edge 158, Safari de escritorio (WebKit 26) y Safari de iPhone 17: inicio, registrar vehículo, buscar por patente, conductores, documentos y turnos ([SIM-17](SIM-17_Pruebas_en_Produccion.md), sección 4). Faltan Firefox y Chrome para Android **[POR CONFIRMAR]**. Observación menor: en Edge, al cargar, la consola muestra un aviso de React por atributos distintos, que no afecta el uso |
 | CP-COM-05 | Correo de aviso en Gmail y Outlook, en computador y celular. | Se ve completo y legible. | RNF-COM-05 | 🟡 15-11-2026: Gmail en computador y en la app de Gmail del celular (modo oscuro), completo, legible y sin desplazamiento horizontal ([SIM-11](SIM-11_Alertas_por_Correo.md), sección 5). Outlook no se probó |
 | CP-COM-06 | Turnos y resumen de la flota a 360 px: la vista del día, los filtros, el formulario de turno, la confirmación para anular e "Inicio". | Se usan sin desplazamiento horizontal: los bloques Mañana, Tarde y Noche, y los de vehículos y documentos del resumen, quedan uno debajo del otro. | RNF-COM-01; JOA-14 criterio 14; JOA-50 criterio 11 | ✅ SIM-15 |
 
@@ -338,7 +338,7 @@ El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde enton
 | La versión publicada, con sesión | CP-FUN-13 (volver a desplegar), CP-REN-01 (Lighthouse), la pantalla de CP-REN-03, la duración en producción de CP-REN-04 y la auditoría de accesibilidad de Lighthouse de CP-USA-03 (SIM-10) |
 | Abrir el correo en Outlook (Gmail en computador y en celular ya se vio en SIM-11) | CP-COM-05 |
 | Personas que no conozcan la aplicación | CP-USA-01 y 02 (sección 6.4) |
-| Otros recursos o decisiones | CP-COM-04 (otros navegadores), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (un mes publicado), CP-REN-06 (respaldo y restauración) y CP-REN-07 (otro integrante levanta el proyecto) |
+| Otros recursos o decisiones | CP-COM-04 (Firefox y Chrome para Android), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (un mes publicado), CP-REN-06 (respaldo y restauración) y CP-REN-07 (otro integrante levanta el proyecto) |
 | Nada: es un módulo opcional (JOA-08, sección 2) | CP-FUN-40 a 42 (ingresos) |
 
 **Errores registrados:**
