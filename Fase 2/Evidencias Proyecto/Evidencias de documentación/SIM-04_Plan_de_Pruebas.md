@@ -188,7 +188,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 
 | ID | Qué se comprueba | Resultado esperado | Origen | Estado |
 |---|---|---|---|---|
-| CP-COM-01 | Flujos principales en un celular de 360 px. | Se completan sin desplazamiento horizontal. | RNF-COM-01, JOA-01 7.14 | ✅ Aprobado con las herramientas del navegador (SIM-03) y, el 05-12-2026, en un teléfono real (José Vargas): en un iPhone 17 con Safari se ve bien y funcionan todos los flujos |
+| CP-COM-01 | Flujos principales en un celular de 360 px. | Se completan sin desplazamiento horizontal. | RNF-COM-01, JOA-01 7.14 | ✅ Aprobado con las herramientas del navegador (SIM-03) y, el 05-12-2026, en un teléfono real (José Vargas): en un iPhone 17 (iOS 27) con Safari se ve bien y funcionan todos los flujos |
 | CP-COM-02 | Flujos principales a 768 px **[POR CONFIRMAR]**. | Se completan sin desplazamiento horizontal. | RNF-COM-02 | ✅ SIM-13. La observación menor de los filtros apretados se corrigió el mismo día |
 | CP-COM-03 | Flujos principales desde 1280 px **[POR CONFIRMAR]**. | Se completan. | RNF-COM-03 | ✅ SIM-13 |
 | CP-COM-04 | Flujo principal en cada navegador acordado, anotando la versión. | Funciona en todos. | RNF-COM-04 | 🟡 Chromium aprobado (SIM-03). El 05-12-2026 (José Vargas), aprobados Edge 158, Safari de escritorio (WebKit 26) y Safari de iPhone 17 (iOS 27): inicio, registrar vehículo, buscar por patente, conductores, documentos y turnos ([SIM-17](SIM-17_Pruebas_en_Produccion.md), sección 4). Faltan Firefox y Chrome para Android **[POR CONFIRMAR]**. Observación menor: en Edge, al cargar, la consola muestra un aviso de React por atributos distintos, que no afecta el uso |
