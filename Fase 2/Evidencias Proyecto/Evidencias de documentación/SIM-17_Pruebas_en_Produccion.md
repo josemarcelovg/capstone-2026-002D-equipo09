@@ -83,7 +83,7 @@ El turno anulado queda a la vista en el día 03-12-2026, como todos los turnos a
 |---|---|---|---|---|
 | Edge | 158 | Computador | ✅ Sí | Observación menor: al cargar, la consola muestra un aviso de React por atributos distintos. No afecta el uso. |
 | Safari | WebKit 26 | Computador | ✅ Sí | — |
-| Safari para iPhone | No se anotó | iPhone 17 | ✅ Sí | — |
+| Safari para iPhone | iOS 27 | iPhone 17 | ✅ Sí | — |
 | Firefox | — | Computador | — | — |
 | Chrome para Android | — | Celular | — | — |
 
