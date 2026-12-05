@@ -143,6 +143,7 @@ El vehículo **no** tiene columnas de revisión técnica, SOAP ni permiso de cir
 ### 3.1 Patente
 
 - **Normalización antes de validar y guardar:** pasar a mayúsculas y quitar espacios, guiones y puntos. Ej.: `bb-cd 12` → `BBCD12`.
+- **Al escribir:** en el formulario y en "Buscar por patente", lo que se escribe queda en mayúsculas al tiro. La normalización de arriba se sigue haciendo igual en el servidor.
 - **Formatos aceptados** (después de normalizar):
   - Formato actual: 4 letras + 2 números → `BBCD12`. Expresión regular: `^[A-Z]{4}[0-9]{2}$`
   - Formato antiguo: 2 letras + 4 números → `AB1234`. Expresión regular: `^[A-Z]{2}[0-9]{4}$`

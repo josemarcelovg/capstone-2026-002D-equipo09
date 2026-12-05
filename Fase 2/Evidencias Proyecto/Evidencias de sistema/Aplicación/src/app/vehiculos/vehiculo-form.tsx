@@ -14,6 +14,7 @@ import {
   type Vehiculo,
 } from "@/lib/vehiculos";
 import { guardarVehiculo } from "./acciones";
+import { CampoPatente } from "./campo-patente";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CONTROL } from "../estilos";
 
 
@@ -103,14 +104,7 @@ export function VehiculoForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Campo nombre="patente" etiqueta="Patente" error={errores.patente}>
-          <input
-            {...control("patente")}
-            placeholder="BBCD12"
-            maxLength={10}
-            autoCapitalize="characters"
-            autoComplete="off"
-            spellCheck={false}
-          />
+          <CampoPatente {...control("patente")} placeholder="BBCD12" maxLength={10} />
         </Campo>
 
         <Campo nombre="tipo" etiqueta="Tipo" error={errores.tipo}>
