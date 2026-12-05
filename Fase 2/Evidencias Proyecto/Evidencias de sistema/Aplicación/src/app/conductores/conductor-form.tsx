@@ -113,7 +113,7 @@ export function ConductorForm({ conductor }: { conductor?: Conductor }) {
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Campo nombre="nombre" etiqueta="Nombre completo" error={errores.nombre}>
+        <Campo nombre="nombre" etiqueta="Nombre y apellido" error={errores.nombre}>
           <input {...control("nombre")} placeholder="Juan Pérez" maxLength={100} autoComplete="off" />
         </Campo>
 

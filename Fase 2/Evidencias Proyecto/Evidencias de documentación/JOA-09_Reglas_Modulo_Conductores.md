@@ -45,7 +45,7 @@ Fuera de este módulo:
 | Búsqueda (PB-09) | Un solo cuadro que busca por nombre o por RUT. | Es lo que el responsable tiene a mano. |
 | Eliminar (PB-10) | **No existe eliminar.** Se desactiva y se puede reactivar. | Igual que los vehículos: se conserva el historial de turnos y documentos. |
 | Estado | Activo o inactivo. No hay un tercer estado. | En los conductores no existe un caso como "en mantención". |
-| Nombre | Un solo campo con el nombre completo. | Separar nombres y apellidos no aporta nada al MVP y complica los formularios. |
+| Nombre | Un solo campo con el nombre completo, que debe traer **nombre y apellido** (al menos dos palabras). | Separar nombres y apellidos no aporta nada al MVP y complica los formularios. El apellido se pide desde el 05-12-2026: un usuario de prueba vio que dos conductores con el mismo nombre se confunden al asignar turnos. |
 | Búsqueda sin acentos | No: "munoz" no encuentra "Muñoz". | Es una limitación aceptada para el MVP; las flotas son pequeñas y se ven completas en el listado. |
 | Paginación | No en el MVP. | Igual que en vehículos (JOA-01, sección 4). |
 
@@ -57,7 +57,7 @@ Fuera de este módulo:
 |---|---|---|---|
 | `id` | uuid | Sí | Generado por el sistema. |
 | `empresa_id` | uuid → Empresa | Sí | Asignado por el servidor desde la sesión, nunca desde el formulario. |
-| `nombre` | texto (2–100) | Sí | Nombre completo. Se quitan los espacios del inicio y del final, y los espacios repetidos quedan en uno. |
+| `nombre` | texto (2–100) | Sí | Nombre y apellido, al menos dos palabras. Se quitan los espacios del inicio y del final, y los espacios repetidos quedan en uno. |
 | `rut` | texto | Sí | RUT chileno con dígito verificador válido (ver 3.1). Se guarda normalizado. **Único dentro de la empresa.** |
 | `telefono` | texto | Sí | Teléfono chileno (ver 3.2). Se guarda normalizado. |
 | `email` | email (máx. 254) | No | Correo de contacto. Se guarda en minúsculas. No se usa para avisos: los avisos van al correo de la empresa. |
@@ -108,6 +108,7 @@ Mensajes:
 |---|---|
 | Nombre vacío | "Ingresa el nombre del conductor." |
 | Nombre muy corto o muy largo | "El nombre debe tener entre 2 y 100 caracteres." |
+| Solo el nombre, sin apellido | "Ingresa nombre y apellido del conductor." |
 | RUT vacío | "Ingresa el RUT del conductor." |
 | RUT con formato inválido | "El RUT debe tener el formato 12345678-9." |
 | Dígito verificador incorrecto | "El RUT no es válido. Revisa el dígito verificador." |
@@ -146,6 +147,7 @@ Los RUT de los ejemplos y de los datos de prueba son de dígitos repetidos o cla
 | Dato | Motivo |
 |---|---|
 | Nombre vacío o `J` | Obligatorio; mínimo 2 caracteres. |
+| Nombre `Isabella` | Falta el apellido. |
 | RUT vacío | Obligatorio. |
 | RUT `11111111-2` | Dígito verificador incorrecto. |
 | RUT `123456-7` o `123456789-0` | Menos de 7 o más de 8 dígitos. |
