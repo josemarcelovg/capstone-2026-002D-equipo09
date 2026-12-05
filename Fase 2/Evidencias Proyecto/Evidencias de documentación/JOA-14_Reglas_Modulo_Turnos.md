@@ -88,7 +88,7 @@ Fuera de este módulo:
 - **Avisos en cada turno:** "Anulado" (tachado, con el motivo si lo tiene), "Vehículo en mantención", "Vehículo inactivo" o "Conductor inactivo". Se leen en el texto, no solo por el color.
 - **Filtros:** por vehículo o por conductor. Muestran sus turnos desde hoy en adelante, ordenados por fecha y jornada. "Ocultar anulados" viene marcado por defecto.
 - **Sin turnos:** "No hay turnos para este día" y un botón "Asignar turno".
-- **Crear y editar:** el formulario pide fecha, jornada, vehículo y conductor. Las listas muestran solo los activos y, junto a cada uno, si ya tiene turno en esa fecha y jornada. El error se muestra junto a cada campo. Al guardar, vuelve a la vista de ese día con un mensaje de confirmación.
+- **Crear y editar:** el formulario pide fecha, jornada, vehículo y conductor. Las listas muestran solo los activos y, junto a cada uno, si ya tiene turno en esa fecha y jornada. Cada conductor aparece con su RUT (por ejemplo, "María Muñoz · 22.222.222-2"), para distinguir a dos que se llamen igual. El error se muestra junto a cada campo. Al guardar, vuelve a la vista de ese día con un mensaje de confirmación.
 - **Celular (360 px):** los 3 bloques uno debajo del otro, sin desplazamiento horizontal.
 - **Validación en dos lugares:** en el formulario y en el servidor con **Zod**. Los índices únicos de la base de datos son la última protección.
 - **Permisos:** los mismos de JOA-01 (sección 2.4). Un turno de otra empresa responde **404**.

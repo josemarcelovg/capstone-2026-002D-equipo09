@@ -86,7 +86,7 @@ async function empresaConFlota(tx: Tx, nombre: string) {
   const conductor = (nombre: string, rut: string, activo = true) =>
     tx.conductor.create({
       data: { empresaId: empresa.id, nombre, rut, telefono: "+56900000001", activo },
-      select: { id: true, nombre: true },
+      select: { id: true, nombre: true, rut: true },
     });
 
   return {
@@ -383,6 +383,11 @@ describe("Acceso a datos de turnos", { skip: sinBase }, () => {
           ["María Muñoz", true, false],
           ["Pedro Soto", true, true],
         ],
+      );
+      // Cada conductor viene con su RUT, para distinguir a dos que se llamen igual.
+      assert.deepEqual(
+        nuevo.conductores.map((opcion) => opcion.rut),
+        [maria, pedro].map((elegido) => elegido.rut),
       );
 
       await tx.vehiculo.update({ where: { id: bus.id }, data: { estado: "en_mantencion" } });
