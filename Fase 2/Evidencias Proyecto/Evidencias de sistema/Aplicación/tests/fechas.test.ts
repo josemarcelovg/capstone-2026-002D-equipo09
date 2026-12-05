@@ -86,9 +86,9 @@ test("no lee fechas vacías, inexistentes o incompletas", () => {
 });
 
 test("dice el día de la semana de una fecha, abreviado", () => {
-  assert.equal(diaDeLaSemana("2026-12-05"), "sáb");
-  assert.equal(diaDeLaSemana("2026-12-06"), "dom");
-  assert.equal(diaDeLaSemana("2026-12-09"), "mié");
+  assert.equal(diaDeLaSemana("2026-12-05"), "Sáb");
+  assert.equal(diaDeLaSemana("2026-12-06"), "Dom");
+  assert.equal(diaDeLaSemana("2026-12-09"), "Mié");
   assert.equal(diaDeLaSemana("sin fecha"), "");
 });
 

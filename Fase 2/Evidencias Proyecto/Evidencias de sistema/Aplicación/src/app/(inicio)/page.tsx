@@ -125,7 +125,7 @@ export default async function PaginaInicio() {
   );
 }
 
-// El letrero de arriba, como el letrero luminoso de una micro: la empresa, el día y cuántos vehículos tiene.
+// El letrero de arriba: saludo, la empresa, el día y cuántos vehículos tiene.
 function Letrero({
   saludo,
   empresa,
@@ -144,10 +144,10 @@ function Letrero({
       <div className="flex flex-col gap-6 rounded-xl border border-orange-700 bg-[#a63a15] px-5 py-5 [background-image:radial-gradient(circle,#bd4d22_1px,transparent_1.3px)] [background-size:6px_6px] sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6">
         <div className="min-w-0">
           <p className="text-[15px] text-orange-200">{saludo} Así está tu flota hoy.</p>
-          <p className="mt-1.5 break-words font-mono text-3xl font-bold uppercase leading-tight tracking-[0.06em] text-orange-50 [text-shadow:0_0_8px_rgb(255_237_213/0.45)] sm:text-4xl">
+          <p className="mt-1.5 break-words text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
             {empresa}
           </p>
-          <p className="mt-2.5 flex flex-col gap-1 font-mono text-sm font-bold uppercase tracking-[0.14em] text-orange-200 sm:flex-row sm:gap-5 sm:text-[15px]">
+          <p className="mt-2.5 flex flex-col gap-1 text-sm font-medium text-orange-200 sm:flex-row sm:gap-5 sm:text-[15px]">
             <span>{fecha}</span>
             <span>{vehiculos}</span>
           </p>

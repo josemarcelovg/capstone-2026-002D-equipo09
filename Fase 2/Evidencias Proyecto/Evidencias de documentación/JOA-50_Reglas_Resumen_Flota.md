@@ -71,7 +71,7 @@ El listado al que lleva cada enlace debe mostrar exactamente la cantidad que dic
 
 - **Menú:** "Inicio" queda primero, antes de "Vehículos".
 - **Después de iniciar sesión** se llega a "Inicio", no al listado de vehículos.
-- **Arriba:** un letrero, como el letrero luminoso de una micro, con el saludo, el nombre de la empresa, la fecha de hoy y cuántos vehículos tiene.
+- **Arriba:** un letrero naranjo con el saludo, el nombre de la empresa, la fecha de hoy y cuántos vehículos tiene.
 - **Computador:** debajo del letrero, dos bloques, "Vehículos" y "Documentos", uno al lado del otro. Cada estado va en una fila con su nombre escrito y su número (por ejemplo, "En mantención · 3"). En vehículos, una barra de colores muestra cuánto pesa cada estado, y debajo se dice lo mismo en palabras (por ejemplo, "2 de 4 vehículos están activos."). El total de vehículos va junto al título del bloque.
 - **Celular (360 px):** los bloques y las tarjetas uno debajo del otro, sin desplazamiento horizontal.
 - **Colores:** los mismos de la insignia de cada estado en los listados. El estado se lee en el texto y no solo en el color (RNF-USA-06).
