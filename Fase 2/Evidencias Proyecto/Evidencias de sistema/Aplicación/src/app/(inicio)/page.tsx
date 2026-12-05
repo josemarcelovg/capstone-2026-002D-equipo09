@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
-import { formatearFecha } from "@/lib/fechas";
+import { diaDeLaSemana, formatearFecha } from "@/lib/fechas";
 import {
   ENLACES_RESUMEN,
   ETIQUETA_VEHICULOS,
   MENSAJES_RESUMEN,
+  saludo,
   situacionDocumentos,
+  textoDocumentosPorAtender,
+  textoVehiculosActivos,
   textoVencenHoy,
 } from "@/lib/resumen";
 import { resumenDeLaFlota } from "@/lib/resumen-datos";
-import { contextoDeLaSesion } from "@/lib/sesion";
+import { contextoDeLaSesion, usuarioDeLaSesion } from "@/lib/sesion";
 import { ESTADOS } from "@/lib/vehiculos";
-import { Encabezado } from "../encabezado";
-import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, TARJETA } from "../estilos";
+import { BOTON_PRINCIPAL, TARJETA } from "../estilos";
 import { IconoBus, IconoDocumento, IconoFlecha, IconoMas, IconoReloj, IconoVigente } from "../iconos";
-import { BARRA_ESTADO, type Tono } from "../insignia";
+import { COLOR_ESTADO, type Tono } from "../insignia";
 import { TONOS } from "../vehiculos/insignia-estado";
 
 export const metadata: Metadata = { title: "Inicio" };
@@ -23,40 +25,59 @@ export const metadata: Metadata = { title: "Inicio" };
 // Resumen de la flota (JOA-50): lo primero que se ve al entrar. Se calcula cada vez que se abre.
 export default async function PaginaInicio() {
   const contexto = await contextoDeLaSesion();
+  const usuario = await usuarioDeLaSesion();
   const { hoy } = contexto;
   const { vehiculos, documentos } = await resumenDeLaFlota(contexto);
   const situacion = situacionDocumentos(documentos);
 
   return (
     <>
-      <Encabezado titulo="Resumen de la flota" descripcion={`Así está tu flota hoy, ${formatearFecha(hoy)}.`}>
-        <Link href="/vehiculos/nuevo" className={BOTON_PRINCIPAL}>
-          <IconoMas className="size-4" />
-          Registrar vehículo
-        </Link>
-        <Link href="/documentos/nuevo" className={BOTON_SECUNDARIO}>
-          <IconoMas className="size-4" />
-          Registrar documento
-        </Link>
-      </Encabezado>
+      <h1 className="sr-only">Resumen de la flota</h1>
+      <Letrero
+        saludo={saludo({ nombre: usuario?.nombre ?? "", modo: usuario?.modo ?? "desarrollo" })}
+        empresa={usuario?.empresaNombre ?? ""}
+        fecha={`${diaDeLaSemana(hoy)} ${formatearFecha(hoy)}`}
+        vehiculos={vehiculos.total === 1 ? "1 vehículo" : `${vehiculos.total} vehículos`}
+      />
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <Bloque titulo="Vehículos" Icono={IconoBus}>
+      <div className="mt-8 grid items-start gap-6 md:grid-cols-2">
+        <Bloque
+          titulo="Vehículos"
+          Icono={IconoBus}
+          total={
+            vehiculos.total > 0 && (
+              <Link
+                href={ENLACES_RESUMEN.totalVehiculos}
+                aria-label={`Ver los ${vehiculos.total} vehículos`}
+                className="inline-flex items-center gap-1 rounded-md text-sm text-stone-600 hover:text-stone-900"
+              >
+                <span className="font-semibold tabular-nums text-stone-900">{vehiculos.total}</span>
+                en total
+                <IconoFlecha className="size-4" />
+              </Link>
+            )
+          }
+        >
           {vehiculos.total === 0 ? (
             <SinDatos mensaje={MENSAJES_RESUMEN.sinVehiculos} href="/vehiculos/nuevo" boton="Registrar vehículo" />
           ) : (
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {ESTADOS.map((estado) => (
-                <Cifra
-                  key={estado}
-                  href={ENLACES_RESUMEN[estado]}
-                  numero={vehiculos[estado]}
-                  texto={ETIQUETA_VEHICULOS[estado]}
-                  tono={TONOS[estado]}
-                />
-              ))}
-              <Cifra href={ENLACES_RESUMEN.totalVehiculos} numero={vehiculos.total} texto="Total" />
-            </ul>
+            <div className={`${TARJETA} overflow-hidden`}>
+              <Barra partes={ESTADOS.map((estado) => ({ valor: vehiculos[estado], tono: TONOS[estado] }))} />
+              <p className="px-4 pb-3 pt-2 text-sm text-stone-600 sm:px-5">
+                {textoVehiculosActivos(vehiculos.activo, vehiculos.total)}
+              </p>
+              <ul>
+                {ESTADOS.map((estado) => (
+                  <Fila
+                    key={estado}
+                    href={ENLACES_RESUMEN[estado]}
+                    numero={vehiculos[estado]}
+                    texto={ETIQUETA_VEHICULOS[estado]}
+                    tono={TONOS[estado]}
+                  />
+                ))}
+              </ul>
+            </div>
           )}
         </Bloque>
 
@@ -76,16 +97,27 @@ export default async function PaginaInicio() {
             </div>
           )}
           {situacion === "con-avisos" && (
-            <ul className="grid gap-3 sm:grid-cols-2">
-              <Cifra href={ENLACES_RESUMEN.vencidos} numero={documentos.vencidos} texto="Vencidos" tono="rojo" />
-              <Cifra
-                href={ENLACES_RESUMEN.porVencer}
-                numero={documentos.porVencer}
-                texto="Por vencer"
-                tono="amarillo"
-                detalle={textoVencenHoy(documentos.vencenHoy)}
-              />
-            </ul>
+            <div className={`${TARJETA} overflow-hidden`}>
+              <p className="px-4 pb-3 pt-4 text-sm text-stone-600 sm:px-5">
+                {textoDocumentosPorAtender(documentos.vencidos + documentos.porVencer)}
+              </p>
+              <ul>
+                <Fila
+                  href={ENLACES_RESUMEN.vencidos}
+                  numero={documentos.vencidos}
+                  texto="Vencidos"
+                  tono="rojo"
+                  alerta={documentos.vencidos > 0}
+                />
+                <Fila
+                  href={ENLACES_RESUMEN.porVencer}
+                  numero={documentos.porVencer}
+                  texto="Por vencer"
+                  tono="amarillo"
+                  detalle={textoVencenHoy(documentos.vencenHoy)}
+                />
+              </ul>
+            </div>
           )}
         </Bloque>
       </div>
@@ -93,59 +125,124 @@ export default async function PaginaInicio() {
   );
 }
 
+// El letrero de arriba, como el letrero luminoso de una micro: la empresa, el día y cuántos vehículos tiene.
+function Letrero({
+  saludo,
+  empresa,
+  fecha,
+  vehiculos,
+}: {
+  saludo: string;
+  empresa: string;
+  fecha: string;
+  vehiculos: string;
+}) {
+  const boton =
+    "foco-claro inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm transition-colors";
+  return (
+    <section aria-label="Tu empresa hoy" className="rounded-2xl bg-orange-800 p-2.5 shadow-sm">
+      <div className="flex flex-col gap-6 rounded-xl border border-orange-700 bg-[#a63a15] px-5 py-5 [background-image:radial-gradient(circle,#bd4d22_1px,transparent_1.3px)] [background-size:6px_6px] sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6">
+        <div className="min-w-0">
+          <p className="text-[15px] text-orange-200">{saludo} Así está tu flota hoy.</p>
+          <p className="mt-1.5 break-words font-mono text-3xl font-bold uppercase leading-tight tracking-[0.06em] text-orange-50 [text-shadow:0_0_8px_rgb(255_237_213/0.45)] sm:text-4xl">
+            {empresa}
+          </p>
+          <p className="mt-2.5 flex flex-col gap-1 font-mono text-sm font-bold uppercase tracking-[0.14em] text-orange-200 sm:flex-row sm:gap-5 sm:text-[15px]">
+            <span>{fecha}</span>
+            <span>{vehiculos}</span>
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-2">
+          <Link href="/vehiculos/nuevo" className={`${boton} bg-orange-50 font-semibold text-orange-900 hover:bg-white`}>
+            <IconoMas className="size-4" />
+            Registrar vehículo
+          </Link>
+          <Link
+            href="/documentos/nuevo"
+            className={`${boton} border border-white/30 bg-white/10 font-medium text-orange-50 hover:bg-white/20`}
+          >
+            <IconoMas className="size-4" />
+            Registrar documento
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Bloque({
   titulo,
   Icono,
+  total,
   children,
 }: {
   titulo: string;
   Icono: ComponentType<{ className?: string }>;
+  total?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section>
-      <h2 className="flex items-center gap-2 text-lg font-semibold text-stone-900">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-orange-100 text-orange-800">
-          <Icono className="size-5" />
-        </span>
-        {titulo}
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-stone-900">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-orange-100 text-orange-800">
+            <Icono className="size-5" />
+          </span>
+          {titulo}
+        </h2>
+        {total}
+      </div>
       <div className="mt-3">{children}</div>
     </section>
   );
 }
 
-// Un número con el nombre del estado escrito, que lleva al listado ya filtrado.
-function Cifra({
+// Barra con la proporción de cada estado. Es solo visual: el texto de abajo dice lo mismo.
+function Barra({ partes }: { partes: { valor: number; tono: Tono }[] }) {
+  return (
+    <div aria-hidden="true" className="mx-4 mt-4 flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-stone-100 sm:mx-5">
+      {partes
+        .filter((parte) => parte.valor > 0)
+        .map((parte) => (
+          <span key={parte.tono} className={COLOR_ESTADO[parte.tono]} style={{ flexGrow: parte.valor }} />
+        ))}
+    </div>
+  );
+}
+
+// Un estado con su número, que lleva al listado ya filtrado.
+function Fila({
   href,
   numero,
   texto,
   tono,
   detalle,
+  alerta = false,
 }: {
   href: string;
   numero: number;
   texto: string;
-  tono?: Tono;
+  tono: Tono;
   detalle?: string | null;
+  alerta?: boolean;
 }) {
   return (
-    <li>
-      <Link
-        href={href}
-        className={`${TARJETA} ${tono ? BARRA_ESTADO[tono] : ""} flex h-full items-center justify-between gap-3 p-4 transition-colors hover:bg-stone-50`}
-      >
-        <span className="min-w-0">
-          <span className="block text-3xl font-bold tabular-nums text-stone-900">{numero}</span>
-          <span className="block text-sm font-medium text-stone-700">{texto}</span>
+    <li className="border-t border-stone-100">
+      <Link href={href} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-stone-50 sm:px-5">
+        <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${COLOR_ESTADO[tono]}`} />
+        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-medium text-stone-700">
+          {texto}
           {detalle && (
-            <span className="mt-1 flex items-center gap-1 text-sm font-medium text-amber-800">
-              <IconoReloj className="size-4" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
+              <IconoReloj className="size-3.5" />
               {detalle}
             </span>
           )}
         </span>
-        <IconoFlecha className="size-4 shrink-0 text-stone-500" />
+        <span className={`text-2xl font-bold tabular-nums ${alerta ? "text-red-700" : "text-stone-900"}`}>
+          {numero}
+        </span>
+        <IconoFlecha className="size-4 shrink-0 text-stone-400" />
       </Link>
     </li>
   );

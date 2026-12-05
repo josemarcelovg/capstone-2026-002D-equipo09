@@ -30,14 +30,14 @@ export async function MenuSesion() {
   return (
     <>
       {/* Celular */}
-      <header className="relative flex items-center justify-between border-b border-stone-200 bg-stone-100 px-4 py-3 md:hidden">
+      <header className="relative flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3 md:hidden">
         <Marca />
         <details className="group">
           <summary className={`${BOTON_SECUNDARIO} cursor-pointer list-none px-3 py-1.5`}>
             <IconoMenu className="size-4" />
             Menú
           </summary>
-          <div className="absolute inset-x-0 top-full z-20 border-b border-stone-200 bg-stone-100 px-4 pb-4 pt-2 shadow-lg">
+          <div className="absolute inset-x-0 top-full z-20 border-b border-stone-200 bg-white px-4 pb-4 pt-2 shadow-lg">
             <Navegacion />
             <PieDelMenu usuario={usuario} />
           </div>
@@ -45,7 +45,7 @@ export async function MenuSesion() {
       </header>
 
       {/* Computador */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-stone-200 bg-stone-100 px-4 py-6 md:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-stone-200 bg-white px-4 py-6 md:flex">
         <Marca />
         <div className="mt-8 flex-1">
           <Navegacion />
@@ -75,7 +75,7 @@ function Navegacion() {
           </EnlaceMenu>
         </li>
       </ul>
-      <p className="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-stone-600">
+      <p className="px-3 pb-1 pt-5 text-xs font-medium text-stone-500">
         Flota
       </p>
       <ul className="grid gap-1">
@@ -104,7 +104,7 @@ function Navegacion() {
           </EnlaceMenu>
         </li>
       </ul>
-      <p className="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-stone-600">
+      <p className="px-3 pb-1 pt-5 text-xs font-medium text-stone-500">
         Cuenta
       </p>
       <ul className="grid gap-1">
@@ -119,14 +119,31 @@ function Navegacion() {
   );
 }
 
+// Quién inició sesión y su empresa. En modo desarrollo no hay usuario: se muestra solo la empresa.
 function PieDelMenu({ usuario }: { usuario: UsuarioDeLaSesion }) {
+  const conSesion = usuario.modo === "supabase";
+  const nombre = conSesion ? usuario.nombre : usuario.empresaNombre;
   return (
-    <div className="mt-6 rounded-xl border border-stone-200 bg-white p-3 shadow-sm">
-      <p className="text-xs text-stone-600">Empresa</p>
-      <p className="truncate text-sm font-semibold text-stone-900" title={usuario.empresaNombre}>
-        {usuario.empresaNombre}
-      </p>
-      {usuario.modo === "supabase" ? (
+    <div className="mt-6 border-t border-stone-200 pt-4">
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-700 text-sm font-semibold text-white"
+        >
+          {nombre.trim().charAt(0).toUpperCase()}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-stone-900" title={nombre}>
+            {nombre}
+          </p>
+          {conSesion && (
+            <p className="truncate text-xs text-stone-600" title={usuario.empresaNombre}>
+              {usuario.empresaNombre}
+            </p>
+          )}
+        </div>
+      </div>
+      {conSesion ? (
         <form action={cerrarSesion} className="mt-3">
           <button type="submit" className={`${BOTON_SECUNDARIO} w-full py-2`}>
             <IconoSalir className="size-4" />

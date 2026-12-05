@@ -20,8 +20,8 @@ export function EnlaceMenu({ href, children }: { href: string; children: ReactNo
       aria-current={activo ? "page" : undefined}
       className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
         activo
-          ? "bg-orange-700 text-white shadow-sm"
-          : "text-stone-700 hover:bg-stone-200/70 hover:text-stone-900"
+          ? "relative bg-orange-50 font-semibold text-orange-900 before:absolute before:inset-y-1.5 before:-left-4 before:w-1 before:rounded-r before:bg-orange-600 [&_svg]:text-orange-700"
+          : "text-stone-700 hover:bg-stone-100 hover:text-stone-900"
       }`}
     >
       {children}

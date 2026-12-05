@@ -32,6 +32,11 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+/* Sobre el letrero naranjo del inicio el foco va en blanco, para que se vea. */
+.foco-claro:focus-visible {
+  outline-color: #ffffff;
+}
+
 /* El menú del celular usa <details>: sin el triángulo que agrega el navegador. */
 summary::-webkit-details-marker {
   display: none;
