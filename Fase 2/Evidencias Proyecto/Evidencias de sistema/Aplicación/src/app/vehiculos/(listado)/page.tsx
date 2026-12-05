@@ -133,7 +133,7 @@ export default async function PaginaVehiculos({ searchParams }: PageProps<"/vehi
                       href={`/vehiculos/${vehiculo.id}`}
                       className={`${TARJETA} ${BARRA_ESTADO[TONOS[vehiculo.estado]]} block p-4 transition-colors hover:border-orange-300 active:bg-orange-50`}
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className={`${ETIQUETA_PATENTE} font-mono text-base`}>
                           {formatearPatente(vehiculo.patente)}
                         </span>

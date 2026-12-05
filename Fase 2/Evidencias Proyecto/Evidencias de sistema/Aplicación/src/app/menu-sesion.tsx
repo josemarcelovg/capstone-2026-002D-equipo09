@@ -16,15 +16,20 @@ import {
 import { cerrarSesion } from "./login/acciones";
 import { Logo } from "./logo";
 
-// Menú principal: lateral en computador y desplegable en celular. Sin sesión no se muestra.
-export async function MenuSesion() {
-  let usuario: UsuarioDeLaSesion | null = null;
+// Quién está conectado, para el menú y para el panel del contenido. Sin sesión da null.
+export async function usuarioDelMenu(): Promise<UsuarioDeLaSesion | null> {
   try {
-    usuario = await usuarioDeLaSesion();
+    return await usuarioDeLaSesion();
   } catch (error) {
     // Si falla la base de datos, la página muestra su propio error.
     unstable_rethrow(error);
+    return null;
   }
+}
+
+// Menú principal: lateral en computador y desplegable en celular. Sin sesión no se muestra.
+export async function MenuSesion() {
+  const usuario = await usuarioDelMenu();
   if (!usuario) return null;
 
   return (
