@@ -227,7 +227,7 @@ Los documentos hacen 3 consultas porque traen también el vehículo o el conduct
 | CP-REN-02 | Tiempo de guardar al registrar y al editar (pestaña "Red", 5 repeticiones). | 2 s o menos **[POR CONFIRMAR]**. | RNF-REN-02 | ✅ SIM-17: 1,16 s como máximo al registrar y 0,84 s al editar, en la versión publicada |
 | CP-REN-03 | Listado, búsqueda y filtros con 100 vehículos en una empresa **[POR CONFIRMAR]**. | Cumple CP-REN-01; búsqueda y filtros en 1 s o menos. | RNF-REN-03 | 🟡 Consultas de la base aprobadas el 10-11-2026 con `npm run test:rendimiento` (0 a 578 ms sin la latencia de red). Falta medir la pantalla con 100 vehículos en la versión publicada (CP-REN-01) |
 | CP-REN-04 | Duración del proceso diario de avisos. | Menos de 5 minutos **[POR CONFIRMAR]**. | RNF-REN-04 | ✅ Aprobado en desarrollo el 10-11-2026: 33,5 s con 300 documentos y 137 avisos (`npm run test:rendimiento`). En producción, el 05-12-2026 (José Vargas), el proceso se ejecutó a mano desde Vercel (Cron Jobs → Run): `/api/avisos` respondió 200 y la función duró 860 ms (máximo configurado en Vercel: 5 minutos), con 242 MB de memoria. Ese día no había avisos pendientes, así que no se mandaron correos |
-| CP-REN-05 | Disponibilidad de la versión desplegada durante un mes. | 99 % o más **[POR CONFIRMAR]**. | RNF-DIS-01 | ⏳ Pendiente (MVP) |
+| CP-REN-05 | Disponibilidad de la versión desplegada durante un mes. | 99 % o más **[POR CONFIRMAR]**. | RNF-DIS-01 | 🟡 Desde el 05-12-2026 hay un monitor en UptimeRobot sobre `https://micrologist-equipo09.vercel.app/login` (José Vargas): revisa cada 5 minutos y avisa por correo si se cae. Partió "Up", con 100 % y 0 incidentes. Antes no había monitoreo, así que no hay datos del mes anterior. El porcentaje final se anota antes de la defensa |
 | CP-REN-06 | Respaldar la base de datos y restaurarla en un proyecto de prueba. | Se restaura completa. | RNF-DIS-03 | ✅ 05-12-2026 (José Vargas): se respaldaron las 7 tablas de la aplicación desde la base de producción (solo lectura) a un archivo, y se restauraron en una base de prueba vacía con las mismas 6 migraciones. La comparación tabla por tabla (cantidad de registros y huella de los datos) dio idéntica: empresa 6, usuario 18, conductor 7, vehiculo 16, documento 10, aviso_enviado 16 y turno 13 (86 registros). Las cuentas de inicio de sesión las administra Supabase Auth y no se incluyen. El archivo de respaldo no se sube al repositorio porque tiene datos de producción |
 | CP-REN-07 | Otro integrante clona el repositorio y levanta la aplicación siguiendo el README, en un computador distinto. | Lo logra en menos de 15 minutos **[POR CONFIRMAR]**. | RNF-DIS-05 | ⏳ Pendiente (también lo pide la sección 6.3 de JOA-03) |
 
@@ -324,9 +324,9 @@ Conteo de las tablas de la sección 6: **96 casos**.
 | Estado | Cantidad | Casos |
 |---|---|---|
 | ✅ Aprobado | 82 | CP-FUN-01 a 13 y 20 a 33; CP-SEG-01 a 08, 10, 11 y 13 a 15; CP-COM-01 a 03, 05 y 06; CP-REN-02, 04 y 06; CP-INT-01 a 34 |
-| 🟡 Parcial | 5 | CP-SEG-09 y 12; CP-COM-04; CP-USA-03; CP-REN-03 |
+| 🟡 Parcial | 6 | CP-SEG-09 y 12; CP-COM-04; CP-USA-03; CP-REN-03 y 05 |
 | ❌ No aprobado | 0 | — |
-| ⏳ Pendiente | 6 | CP-FUN-14; CP-USA-01 y 02; CP-REN-01, 05 y 07 |
+| ⏳ Pendiente | 5 | CP-FUN-14; CP-USA-01 y 02; CP-REN-01 y 07 |
 | 📝 Por detallar | 3 | CP-FUN-40 a 42 |
 
 El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde entonces se aprobaron los de conductores (SIM-08), la versión publicada sin sesión (SIM-10), los avisos con la base de datos (SIM-11), los de documentos, la empresa y el conductor asignado (SIM-12), y la parte de la base de las pruebas de rendimiento (sección 6.5). El mismo 11-11-2026 se ejecutaron en local los casos de la primera entrega que necesitaban una sesión iniciada ([SIM-13](SIM-13_Casos_Pendientes_Primera_Entrega.md)). El 15-11-2026 se aprobaron CP-FUN-27 y 28 con un envío real en producción, y CP-COM-05 quedó parcial: el correo se revisó en Gmail, en computador y en celular, pero no en Outlook (SIM-11). El 03-12-2026 se detallaron los casos de turnos y del resumen de la flota, que ya están construidos (JOS-19 a JOS-21 y JOA-52): CP-FUN-29 a 32, más CP-SEG-15 para la separación entre empresas y CP-COM-06 para el celular (SIM-14). Ese mismo día se ejecutaron con las dos empresas y se aprobaron los seis, con los 25 criterios de JOA-14 y JOA-50 y sin errores ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)). También el 03-12-2026, en la versión publicada, se aprobó CP-REN-02 (1,16 s como máximo para guardar) y se recorrieron Inicio y Turnos solo con el teclado; CP-USA-03 sigue parcial porque falta Lighthouse ([SIM-17](SIM-17_Pruebas_en_Produccion.md)).
@@ -337,7 +337,7 @@ El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde enton
 |---|---|
 | La versión publicada, con sesión | CP-REN-01 (Lighthouse), la pantalla de CP-REN-03 y la auditoría de accesibilidad de Lighthouse de CP-USA-03 (SIM-10) |
 | Personas que no conozcan la aplicación | CP-USA-01 y 02 (sección 6.4) |
-| Otros recursos o decisiones | CP-COM-04 (Firefox y Chrome para Android), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (un mes publicado) y CP-REN-07 (otro integrante levanta el proyecto) |
+| Otros recursos o decisiones | CP-COM-04 (Firefox y Chrome para Android), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (el porcentaje de UptimeRobot antes de la defensa) y CP-REN-07 (otro integrante levanta el proyecto) |
 | Nada: es un módulo opcional (JOA-08, sección 2) | CP-FUN-40 a 42 (ingresos) |
 
 **Errores registrados:**
