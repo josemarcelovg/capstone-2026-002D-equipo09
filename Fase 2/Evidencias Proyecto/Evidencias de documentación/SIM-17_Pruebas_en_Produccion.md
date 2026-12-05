@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-17] Pruebas pendientes en producción: Lighthouse, tiempo de guardar, accesibilidad, otros navegadores y Outlook |
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | José Vargas y Joaquín Orellana |
-| **Estado** | En ejecución: CP-REN-02 aprobado y el teclado de Inicio y Turnos aprobado (CP-USA-03); faltan Lighthouse, otros navegadores y Outlook |
-| **Fecha** | 03-12-2026 |
+| **Estado** | En ejecución: CP-REN-02 y CP-COM-05 aprobados, el teclado de Inicio y Turnos aprobado (CP-USA-03), y Edge y Safari aprobados (CP-COM-04); faltan Lighthouse, Firefox y Chrome para Android |
+| **Fecha** | 03-12-2026 · actualizado el 05-12-2026 (Edge, Safari y Outlook, probados por José Vargas) |
 
 Este documento registra los casos del [plan de pruebas](SIM-04_Plan_de_Pruebas.md) que solo se pueden medir en la versión publicada o con otros dispositivos: CP-REN-01, CP-REN-02, CP-USA-03, CP-COM-04 y CP-COM-05. Se miden en `https://micrologist-equipo09.vercel.app` con la cuenta de la Empresa A. Las capturas van en `Evidencias de sistema/Aplicación/Capturas`, con el nombre del caso (por ejemplo, `SIM-17_CP-REN-01_login_1.png`).
 
@@ -111,7 +111,7 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 | CP-COM-04 | 🟡 Edge, Safari y Safari para iPhone aprobados (sección 4); faltan Firefox y Chrome para Android |
 | CP-COM-05 (Outlook) | ✅ Aprobado: completo y legible en Outlook (sección 5) |
 
-CP-REN-02 y el avance de CP-USA-03 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
+CP-REN-02, CP-COM-05 y los avances de CP-USA-03 y CP-COM-04 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
 
 ---
 
@@ -119,8 +119,10 @@ CP-REN-02 y el avance de CP-USA-03 ya están en SIM-04 (secciones 6 y 9). Los de
 
 - [x] Pasos y tablas de cada caso (secciones 1 a 5).
 - [x] Tiempo de guardar (CP-REN-02) y recorrido con el teclado de Inicio y Turnos (CP-USA-03), el 03-12-2026 (secciones 2 y 3).
-- [ ] Lighthouse (CP-REN-01 y CP-USA-03), otros navegadores (CP-COM-04) y Outlook (CP-COM-05), con sus capturas.
+- [x] Edge y Safari (CP-COM-04) y Outlook (CP-COM-05), revisados por José Vargas el 05-12-2026 (secciones 4 y 5).
+- [ ] Lighthouse (CP-REN-01 y CP-USA-03), y Firefox y Chrome para Android (CP-COM-04), con sus capturas.
 - [x] Vehículos SIMR-01 a SIMR-05 desactivados.
 - [x] CP-REN-02 y el avance de CP-USA-03 al día en SIM-04.
+- [x] CP-COM-05 y el avance de CP-COM-04 al día en SIM-04.
 - [ ] Los demás estados al día en SIM-04.
 - [ ] Revisión de José y Joaquín en el PR.
