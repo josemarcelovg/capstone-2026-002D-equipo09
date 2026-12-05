@@ -97,8 +97,7 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 
 | Dónde | ¿Se ve completo? | ¿Se lee bien? | ¿Hay que moverse hacia el costado? | Observaciones |
 |---|---|---|---|---|
-| Outlook en computador | — | — | — | — |
-| Outlook en el celular | — | — | — | — |
+| Outlook | ✅ Sí | ✅ Sí | No se anotó | Lo revisó José Vargas el 05-12-2026. No se anotó si fue en el computador o en el celular. |
 
 ---
 
@@ -110,7 +109,7 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 | CP-REN-02 | ✅ Aprobado: 1,16 s como máximo al registrar y 0,84 s al editar (sección 2) |
 | CP-USA-03 (Lighthouse y teclado en Inicio y Turnos) | 🟡 Teclado aprobado en Inicio y Turnos (sección 3); falta Lighthouse |
 | CP-COM-04 | 🟡 Edge, Safari y Safari para iPhone aprobados (sección 4); faltan Firefox y Chrome para Android |
-| CP-COM-05 (Outlook) | ⏳ Pendiente |
+| CP-COM-05 (Outlook) | ✅ Aprobado: completo y legible en Outlook (sección 5) |
 
 CP-REN-02 y el avance de CP-USA-03 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
 
