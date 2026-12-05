@@ -5,7 +5,7 @@
 | **Tarea** | [SIM-04] Definir el plan de pruebas |
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | Joaquín Orellana (requisitos y backlog) y José Vargas (rendimiento y datos) |
-| **Estado** | Aprobado por el equipo; en ejecución: 77 de 96 casos aprobados y ninguno rechazado (sección 9) |
+| **Estado** | Aprobado por el equipo; en ejecución: 78 de 96 casos aprobados y ninguno rechazado (sección 9) |
 | **Fecha** | 21-10-2026 · actualizado el 22-10-2026 (pruebas de integración), el 27-10-2026 (encabezados de seguridad), el 28-10-2026 (decisiones de la reunión del 27-10), el 29-10-2026 (casos de conductores), el 02-11-2026 (resultados de SIM-08, entrega final en la semana 15, y CP-SEG-13 y ERR-01 con JOS-07), el 04-11-2026 (avisos por correo), el 09-11-2026 (versión publicada) y el 10-11-2026 (avisos con la base de datos, pruebas de rendimiento y resultados de SIM-12), el 11-11-2026 (estado de todos los casos, sección 9, y casos pendientes de la primera entrega en SIM-13), el 15-11-2026 (CP-FUN-27 y 28 con un envío real) , el 20-11-2026 (ERR-03, dependencias vulnerables), el 02-12-2026 (tipo de prueba en el nombre de los archivos y ERR-04) y el 03-12-2026 (casos de turnos y del resumen de la flota, detallados en SIM-14 y aprobados en SIM-15, y tiempo de guardar y teclado en la versión publicada, en SIM-17) |
 
 Este plan define cómo se prueba MicroLogist: qué tipos de prueba hay, con qué técnicas se ejecutan, en qué entorno y con qué datos, cuándo se hacen y cómo se registran los resultados y los errores. Cada caso de prueba tiene un identificador que no cambia, y cada requisito de [JOA-05](JOA-05_Requisitos_No_Funcionales.md) queda cubierto por al menos un caso (sección 10). Los casos de la primera entrega ya tienen un estado, gracias a la ejecución de [SIM-03](SIM-03_Pruebas_Primera_Entrega.md). Lo marcado como **[POR CONFIRMAR]** todavía no es una decisión del equipo.
@@ -188,7 +188,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 
 | ID | Qué se comprueba | Resultado esperado | Origen | Estado |
 |---|---|---|---|---|
-| CP-COM-01 | Flujos principales en un celular de 360 px. | Se completan sin desplazamiento horizontal. | RNF-COM-01, JOA-01 7.14 | 🟡 Aprobado con las herramientas del navegador (SIM-03); falta un teléfono real |
+| CP-COM-01 | Flujos principales en un celular de 360 px. | Se completan sin desplazamiento horizontal. | RNF-COM-01, JOA-01 7.14 | ✅ Aprobado con las herramientas del navegador (SIM-03) y, el 05-12-2026, en un teléfono real (José Vargas): en un iPhone 17 con Safari se ve bien y funcionan todos los flujos |
 | CP-COM-02 | Flujos principales a 768 px **[POR CONFIRMAR]**. | Se completan sin desplazamiento horizontal. | RNF-COM-02 | ✅ SIM-13. La observación menor de los filtros apretados se corrigió el mismo día |
 | CP-COM-03 | Flujos principales desde 1280 px **[POR CONFIRMAR]**. | Se completan. | RNF-COM-03 | ✅ SIM-13 |
 | CP-COM-04 | Flujo principal en cada navegador acordado, anotando la versión. | Funciona en todos. | RNF-COM-04 | 🟡 Chromium aprobado (SIM-03); faltan Edge, Firefox, Safari, Chrome para Android y Safari para iPhone **[POR CONFIRMAR]** |
@@ -323,8 +323,8 @@ Conteo de las tablas de la sección 6: **96 casos**.
 
 | Estado | Cantidad | Casos |
 |---|---|---|
-| ✅ Aprobado | 77 | CP-FUN-01 a 12 y 20 a 33; CP-SEG-01 a 08, 10, 11 y 13 a 15; CP-COM-02, 03 y 06; CP-REN-02; CP-INT-01 a 34 |
-| 🟡 Parcial | 9 | CP-FUN-13; CP-SEG-09 y 12; CP-COM-01, 04 y 05; CP-USA-03; CP-REN-03 y 04 |
+| ✅ Aprobado | 78 | CP-FUN-01 a 12 y 20 a 33; CP-SEG-01 a 08, 10, 11 y 13 a 15; CP-COM-01 a 03 y 06; CP-REN-02; CP-INT-01 a 34 |
+| 🟡 Parcial | 8 | CP-FUN-13; CP-SEG-09 y 12; CP-COM-04 y 05; CP-USA-03; CP-REN-03 y 04 |
 | ❌ No aprobado | 0 | — |
 | ⏳ Pendiente | 7 | CP-FUN-14; CP-USA-01 y 02; CP-REN-01 y 05 a 07 |
 | 📝 Por detallar | 3 | CP-FUN-40 a 42 |
@@ -338,7 +338,7 @@ El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde enton
 | La versión publicada, con sesión | CP-FUN-13 (volver a desplegar), CP-REN-01 (Lighthouse), la pantalla de CP-REN-03, la duración en producción de CP-REN-04 y la auditoría de accesibilidad de Lighthouse de CP-USA-03 (SIM-10) |
 | Abrir el correo en Outlook (Gmail en computador y en celular ya se vio en SIM-11) | CP-COM-05 |
 | Personas que no conozcan la aplicación | CP-USA-01 y 02 (sección 6.4) |
-| Otros recursos o decisiones | CP-COM-01 (un teléfono real), CP-COM-04 (otros navegadores), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (un mes publicado), CP-REN-06 (respaldo y restauración) y CP-REN-07 (otro integrante levanta el proyecto) |
+| Otros recursos o decisiones | CP-COM-04 (otros navegadores), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (un mes publicado), CP-REN-06 (respaldo y restauración) y CP-REN-07 (otro integrante levanta el proyecto) |
 | Nada: es un módulo opcional (JOA-08, sección 2) | CP-FUN-40 a 42 (ingresos) |
 
 **Errores registrados:**
