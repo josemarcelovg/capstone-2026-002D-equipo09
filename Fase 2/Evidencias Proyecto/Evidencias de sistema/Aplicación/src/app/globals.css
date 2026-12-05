@@ -32,9 +32,11 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-/* Sobre el letrero naranjo del inicio el foco va en blanco, para que se vea. */
+/* Sobre el letrero naranjo del inicio el foco va en blanco, con un anillo oscuro por dentro
+   para que se vea igual sobre la parte clara y la parte oscura del fondo. */
 .foco-claro:focus-visible {
   outline-color: #ffffff;
+  box-shadow: 0 0 0 2px #431407; /* orange-950 */
 }
 
 /* El menú del celular usa <details>: sin el triángulo que agrega el navegador. */
