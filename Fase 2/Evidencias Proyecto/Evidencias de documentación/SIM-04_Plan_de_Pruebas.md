@@ -5,7 +5,7 @@
 | **Tarea** | [SIM-04] Definir el plan de pruebas |
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | Joaquín Orellana (requisitos y backlog) y José Vargas (rendimiento y datos) |
-| **Estado** | Aprobado por el equipo; en ejecución: 80 de 96 casos aprobados y ninguno rechazado (sección 9) |
+| **Estado** | Aprobado por el equipo; en ejecución: 81 de 96 casos aprobados y ninguno rechazado (sección 9) |
 | **Fecha** | 21-10-2026 · actualizado el 22-10-2026 (pruebas de integración), el 27-10-2026 (encabezados de seguridad), el 28-10-2026 (decisiones de la reunión del 27-10), el 29-10-2026 (casos de conductores), el 02-11-2026 (resultados de SIM-08, entrega final en la semana 15, y CP-SEG-13 y ERR-01 con JOS-07), el 04-11-2026 (avisos por correo), el 09-11-2026 (versión publicada) y el 10-11-2026 (avisos con la base de datos, pruebas de rendimiento y resultados de SIM-12), el 11-11-2026 (estado de todos los casos, sección 9, y casos pendientes de la primera entrega en SIM-13), el 15-11-2026 (CP-FUN-27 y 28 con un envío real) , el 20-11-2026 (ERR-03, dependencias vulnerables), el 02-12-2026 (tipo de prueba en el nombre de los archivos y ERR-04) y el 03-12-2026 (casos de turnos y del resumen de la flota, detallados en SIM-14 y aprobados en SIM-15, y tiempo de guardar y teclado en la versión publicada, en SIM-17) |
 
 Este plan define cómo se prueba MicroLogist: qué tipos de prueba hay, con qué técnicas se ejecutan, en qué entorno y con qué datos, cuándo se hacen y cómo se registran los resultados y los errores. Cada caso de prueba tiene un identificador que no cambia, y cada requisito de [JOA-05](JOA-05_Requisitos_No_Funcionales.md) queda cubierto por al menos un caso (sección 10). Los casos de la primera entrega ya tienen un estado, gracias a la ejecución de [SIM-03](SIM-03_Pruebas_Primera_Entrega.md). Lo marcado como **[POR CONFIRMAR]** todavía no es una decisión del equipo.
@@ -226,7 +226,7 @@ Los documentos hacen 3 consultas porque traen también el vehículo o el conduct
 | CP-REN-01 | Carga del inicio de sesión, el listado y el formulario en un celular simulado con 4G (Lighthouse, 3 mediciones). | Contenido principal en 2,5 s o menos **[POR CONFIRMAR]**. | RNF-REN-01 | ⏳ Pendiente (despliegue) |
 | CP-REN-02 | Tiempo de guardar al registrar y al editar (pestaña "Red", 5 repeticiones). | 2 s o menos **[POR CONFIRMAR]**. | RNF-REN-02 | ✅ SIM-17: 1,16 s como máximo al registrar y 0,84 s al editar, en la versión publicada |
 | CP-REN-03 | Listado, búsqueda y filtros con 100 vehículos en una empresa **[POR CONFIRMAR]**. | Cumple CP-REN-01; búsqueda y filtros en 1 s o menos. | RNF-REN-03 | 🟡 Consultas de la base aprobadas el 10-11-2026 con `npm run test:rendimiento` (0 a 578 ms sin la latencia de red). Falta medir la pantalla con 100 vehículos en la versión publicada (CP-REN-01) |
-| CP-REN-04 | Duración del proceso diario de avisos. | Menos de 5 minutos **[POR CONFIRMAR]**. | RNF-REN-04 | 🟡 Aprobado en desarrollo el 10-11-2026: 33,5 s con 300 documentos y 137 avisos (`npm run test:rendimiento`). Falta revisar la duración en producción, en el registro de la función de Vercel, con el primer envío real (SIM-11) |
+| CP-REN-04 | Duración del proceso diario de avisos. | Menos de 5 minutos **[POR CONFIRMAR]**. | RNF-REN-04 | ✅ Aprobado en desarrollo el 10-11-2026: 33,5 s con 300 documentos y 137 avisos (`npm run test:rendimiento`). En producción, el 05-12-2026 (José Vargas), el proceso se ejecutó a mano desde Vercel (Cron Jobs → Run): `/api/avisos` respondió 200 y la función duró 860 ms (máximo configurado en Vercel: 5 minutos), con 242 MB de memoria. Ese día no había avisos pendientes, así que no se mandaron correos |
 | CP-REN-05 | Disponibilidad de la versión desplegada durante un mes. | 99 % o más **[POR CONFIRMAR]**. | RNF-DIS-01 | ⏳ Pendiente (MVP) |
 | CP-REN-06 | Respaldar la base de datos y restaurarla en un proyecto de prueba. | Se restaura completa. | RNF-DIS-03 | ⏳ Pendiente (MVP) |
 | CP-REN-07 | Otro integrante clona el repositorio y levanta la aplicación siguiendo el README, en un computador distinto. | Lo logra en menos de 15 minutos **[POR CONFIRMAR]**. | RNF-DIS-05 | ⏳ Pendiente (también lo pide la sección 6.3 de JOA-03) |
@@ -323,8 +323,8 @@ Conteo de las tablas de la sección 6: **96 casos**.
 
 | Estado | Cantidad | Casos |
 |---|---|---|
-| ✅ Aprobado | 80 | CP-FUN-01 a 13 y 20 a 33; CP-SEG-01 a 08, 10, 11 y 13 a 15; CP-COM-01 a 03, 05 y 06; CP-REN-02; CP-INT-01 a 34 |
-| 🟡 Parcial | 6 | CP-SEG-09 y 12; CP-COM-04; CP-USA-03; CP-REN-03 y 04 |
+| ✅ Aprobado | 81 | CP-FUN-01 a 13 y 20 a 33; CP-SEG-01 a 08, 10, 11 y 13 a 15; CP-COM-01 a 03, 05 y 06; CP-REN-02 y 04; CP-INT-01 a 34 |
+| 🟡 Parcial | 5 | CP-SEG-09 y 12; CP-COM-04; CP-USA-03; CP-REN-03 |
 | ❌ No aprobado | 0 | — |
 | ⏳ Pendiente | 7 | CP-FUN-14; CP-USA-01 y 02; CP-REN-01 y 05 a 07 |
 | 📝 Por detallar | 3 | CP-FUN-40 a 42 |
@@ -335,7 +335,7 @@ El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde enton
 
 | Qué se necesita | Casos |
 |---|---|
-| La versión publicada, con sesión | CP-REN-01 (Lighthouse), la pantalla de CP-REN-03, la duración en producción de CP-REN-04 y la auditoría de accesibilidad de Lighthouse de CP-USA-03 (SIM-10) |
+| La versión publicada, con sesión | CP-REN-01 (Lighthouse), la pantalla de CP-REN-03 y la auditoría de accesibilidad de Lighthouse de CP-USA-03 (SIM-10) |
 | Personas que no conozcan la aplicación | CP-USA-01 y 02 (sección 6.4) |
 | Otros recursos o decisiones | CP-COM-04 (Firefox y Chrome para Android), CP-SEG-09 (duración de la sesión), CP-SEG-12 y CP-FUN-14 (simular la falla de un servicio con sesión iniciada), CP-REN-05 (un mes publicado), CP-REN-06 (respaldo y restauración) y CP-REN-07 (otro integrante levanta el proyecto) |
 | Nada: es un módulo opcional (JOA-08, sección 2) | CP-FUN-40 a 42 (ingresos) |
