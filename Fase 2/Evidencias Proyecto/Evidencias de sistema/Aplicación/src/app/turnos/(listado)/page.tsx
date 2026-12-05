@@ -194,7 +194,7 @@ export default async function PaginaTurnos({ searchParams }: PageProps<"/turnos"
                   <section
                     key={jornada}
                     aria-labelledby={`jornada-${jornada}`}
-                    className="rounded-xl border border-stone-200 bg-stone-50 p-3"
+                    className="rounded-xl border border-orange-200/70 bg-white/60 p-3"
                   >
                     <h3 id={`jornada-${jornada}`} className="font-semibold text-stone-900">
                       {ETIQUETA_JORNADA[jornada]}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { MenuSesion } from "./menu-sesion";
+import { MenuSesion, usuarioDelMenu } from "./menu-sesion";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +19,14 @@ export const metadata: Metadata = {
     "Gestión de vehículos, conductores, turnos y documentos para empresas de transporte de pasajeros.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Con sesión, la información va sobre un panel crema y los costados quedan en blanco.
+// En el celular el crema ocupa todo el ancho. Sin sesión (el login) la página queda igual.
+const AREA_CON_MENU = "flex flex-col bg-orange-50 md:bg-white";
+const PANEL =
+  "mx-auto w-full flex-1 md:max-w-[66rem] md:rounded-3xl md:border md:border-orange-200 md:bg-orange-50 md:p-5 lg:p-7";
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const conMenu = (await usuarioDelMenu()) !== null;
   return (
     <html
       lang="es"
@@ -30,8 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div aria-hidden="true" className="h-1.5 shrink-0 bg-orange-600" />
         <div className="flex flex-1 flex-col md:flex-row">
           <MenuSesion />
-          <main className="w-full min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">
-            <div className="mx-auto w-full max-w-5xl">{children}</div>
+          <main
+            className={`w-full min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8 ${conMenu ? AREA_CON_MENU : ""}`}
+          >
+            <div className={conMenu ? PANEL : "mx-auto w-full max-w-5xl"}>{children}</div>
           </main>
         </div>
       </body>
