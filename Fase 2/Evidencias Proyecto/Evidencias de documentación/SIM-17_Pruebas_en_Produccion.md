@@ -83,7 +83,7 @@ El turno anulado queda a la vista en el día 03-12-2026, como todos los turnos a
 |---|---|---|---|---|
 | Edge | 158 | Computador | ✅ Sí | Observación menor: al cargar, la consola muestra un aviso de React por atributos distintos. No afecta el uso. |
 | Safari | WebKit 26 | Computador | ✅ Sí | — |
-| Safari para iPhone | No se anotó | iPhone 17 | ✅ Sí | — |
+| Safari para iPhone | iOS 27 | iPhone 17 | ✅ Sí | — |
 | Firefox | — | Computador | — | — |
 | Chrome para Android | — | Celular | — | — |
 
@@ -97,7 +97,8 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 
 | Dónde | ¿Se ve completo? | ¿Se lee bien? | ¿Hay que moverse hacia el costado? | Observaciones |
 |---|---|---|---|---|
-| Outlook | ✅ Sí | ✅ Sí | No se anotó | Lo revisó José Vargas el 05-12-2026. No se anotó si fue en el computador o en el celular. |
+| Outlook en el computador | ✅ Sí | ✅ Sí | No | Lo revisó José Vargas el 05-12-2026. |
+| Outlook en el celular | ✅ Sí | ✅ Sí | No | Lo revisó José Vargas el 05-12-2026. |
 
 ---
 
@@ -109,7 +110,7 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 | CP-REN-02 | ✅ Aprobado: 1,16 s como máximo al registrar y 0,84 s al editar (sección 2) |
 | CP-USA-03 (Lighthouse y teclado en Inicio y Turnos) | 🟡 Teclado aprobado en Inicio y Turnos (sección 3); falta Lighthouse |
 | CP-COM-04 | 🟡 Edge, Safari y Safari para iPhone aprobados (sección 4); faltan Firefox y Chrome para Android |
-| CP-COM-05 (Outlook) | ✅ Aprobado: completo y legible en Outlook (sección 5) |
+| CP-COM-05 (Outlook) | ✅ Aprobado: completo y legible en Outlook, en el computador y en el celular (sección 5) |
 
 CP-REN-02, CP-COM-05 y los avances de CP-USA-03 y CP-COM-04 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
 
