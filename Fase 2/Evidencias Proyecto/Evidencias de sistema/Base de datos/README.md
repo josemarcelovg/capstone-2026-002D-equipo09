@@ -6,6 +6,8 @@ PostgreSQL, administrada con Prisma. En desarrollo se usa Supabase o la base loc
 |---|---|
 | `migrations/` | Scripts SQL que crean y modifican las tablas, en orden. Cada carpeta tiene su `migration.sql`. |
 | `perfiles-prueba.sql` | Une las cuentas de prueba de Supabase Auth con su empresa ficticia. Se ejecuta en el SQL Editor de Supabase ([SIM-02](<../../Evidencias de documentación/SIM-02_Inicio_de_Sesion.md>), sección 5). |
+| `prueba-100-vehiculos.sql` | Carga 100 vehículos ficticios en la Empresa A (patentes RZ0001 a RZ0100: 80 activos, 10 en mantención y 10 inactivos) para medir la pantalla de vehículos en la prueba CP-REN-03 ([SIM-04](<../../Evidencias de documentación/SIM-04_Plan_de_Pruebas.md>), sección 6.5). Se ejecuta en el SQL Editor de Supabase. |
+| `prueba-100-vehiculos-borrar.sql` | Borra esos 100 vehículos al terminar la medición, junto con los documentos o turnos que se les hayan agregado durante la prueba. Solo toca las patentes RZ de la Empresa A que cargó el script anterior. |
 
 **El modelo de Prisma** (`schema.prisma`: tablas, columnas, relaciones y restricciones, por ejemplo, patente única por empresa) **está en `Aplicación/prisma/`**, junto al seed. Se movió ahí el 04-11-2026 para que Vercel pueda generar el cliente de Prisma sin archivos de fuera de la carpeta `Aplicación` ([SIM-10](<../../Evidencias de documentación/SIM-10_Despliegue_Vercel.md>)). Las migraciones siguen en esta carpeta.
 
