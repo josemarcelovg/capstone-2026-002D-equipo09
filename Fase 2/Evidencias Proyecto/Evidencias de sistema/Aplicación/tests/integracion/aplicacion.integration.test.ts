@@ -162,6 +162,14 @@ describe("Aplicación levantada", { skip: sinAplicacion }, () => {
       assert.equal(respuesta.headers.get("x-powered-by"), null, `${ruta} anuncia Next.js`);
     }
   });
+
+  test("CP-INT-35 · la ruta de salud responde sin sesión, sin datos y sin caché", async () => {
+    const respuesta = await pedir("/api/salud");
+    assert.equal(respuesta.status, 200, "la base no respondió con todas sus tablas y columnas");
+    assert.equal(respuesta.headers.get("location"), null, "redirigió al inicio de sesión");
+    assert.equal(respuesta.headers.get("cache-control"), "no-store");
+    assert.deepEqual(await respuesta.json(), { estado: "ok" });
+  });
 });
 
 describe("Supabase", { skip: sinSupabase }, () => {
