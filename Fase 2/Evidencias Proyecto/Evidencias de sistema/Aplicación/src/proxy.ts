@@ -1,8 +1,16 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { accesoDelEntorno, debeRedirigirAlLogin, RUTA_LOGIN } from "@/lib/acceso";
+import {
+  COOKIE_ACTIVIDAD,
+  MOTIVO_INACTIVIDAD,
+  opcionesCookieActividad,
+  RUTA_ACTIVIDAD,
+  sesionVencidaPorInactividad,
+} from "@/lib/inactividad";
 
-// Se ejecuta antes de cada página: renueva la sesión y manda al login a quien no la tiene.
+// Se ejecuta antes de cada página: renueva la sesión, la cierra si pasaron 40 minutos sin usar
+// la aplicación y manda al login a quien no la tiene.
 // Igual cada página vuelve a revisar la sesión por su cuenta.
 
 export async function proxy(request: NextRequest) {
@@ -27,17 +35,60 @@ export async function proxy(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getClaims();
+  let conSesion = Boolean(data?.claims);
+  let vencida = false;
+
+  const ahora = Date.now();
+  if (conSesion && sesionVencidaPorInactividad(request.cookies.get(COOKIE_ACTIVIDAD)?.value, ahora)) {
+    // 40 minutos sin usar la aplicación: se cierra la sesión en Supabase y se borran sus cookies.
+    const { error } = await supabase.auth.signOut({ scope: "local" });
+    if (error) console.error("No se pudo cerrar en Supabase la sesión vencida.", error.message);
+    respuesta = borrarCookiesDeSesion(request);
+    conSesion = false;
+    vencida = true;
+  } else if (conSesion) {
+    respuesta.cookies.set(
+      COOKIE_ACTIVIDAD,
+      String(ahora),
+      opcionesCookieActividad(process.env.NODE_ENV === "production"),
+    );
+  }
+
+  const ruta = request.nextUrl.pathname;
+  // La página pregunta si la sesión sigue: sin sesión responde 401 para que vaya al login.
+  if (ruta === RUTA_ACTIVIDAD && !conSesion) {
+    return conLasCookiesDe(respuesta, new NextResponse(null, { status: 401 }));
+  }
 
   const redirigir = debeRedirigirAlLogin({
-    ruta: request.nextUrl.pathname,
-    conSesion: Boolean(data?.claims),
+    ruta,
+    conSesion,
     esAccion: request.headers.has("next-action"),
   });
   if (!redirigir) return respuesta;
 
-  const login = NextResponse.redirect(new URL(RUTA_LOGIN, request.url));
-  for (const cookie of respuesta.cookies.getAll()) login.cookies.set(cookie);
-  return login;
+  const login = new URL(RUTA_LOGIN, request.url);
+  if (vencida) login.searchParams.set("motivo", MOTIVO_INACTIVIDAD);
+  return conLasCookiesDe(respuesta, NextResponse.redirect(login));
+}
+
+// Borra las cookies de Supabase y la de actividad, en la solicitud (para que la página ya no vea
+// la sesión) y en la respuesta (para que el navegador las elimine). No depende de que Supabase
+// responda: si no se pudo cerrar allá, igual se cierra en el navegador.
+function borrarCookiesDeSesion(request: NextRequest) {
+  const nombres = request.cookies
+    .getAll()
+    .map(({ name }) => name)
+    .filter((nombre) => nombre.startsWith("sb-") || nombre === COOKIE_ACTIVIDAD);
+  for (const nombre of nombres) request.cookies.delete(nombre);
+  const respuesta = NextResponse.next({ request });
+  for (const nombre of nombres) respuesta.cookies.set(nombre, "", { path: "/", maxAge: 0 });
+  return respuesta;
+}
+
+function conLasCookiesDe(origen: NextResponse, destino: NextResponse) {
+  for (const cookie of origen.cookies.getAll()) destino.cookies.set(cookie);
+  return destino;
 }
 
 export const config = {

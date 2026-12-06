@@ -3,6 +3,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { accesoDelEntorno } from "@/lib/acceso";
+import { MINUTOS_SIN_USO, MOTIVO_INACTIVIDAD } from "@/lib/inactividad";
 import { usuarioDeLaSesion } from "@/lib/sesion";
 import { IconoEscudo } from "../iconos";
 import { Logo } from "../logo";
@@ -11,7 +12,7 @@ import { FormularioLogin } from "./formulario-login";
 
 export const metadata: Metadata = { title: "Iniciar sesión" };
 
-export default async function PaginaLogin() {
+export default async function PaginaLogin({ searchParams }: PageProps<"/login">) {
   await connection();
   // En desarrollo sin Supabase no hay login.
   if (accesoDelEntorno().modo === "desarrollo") redirect("/");
@@ -58,6 +59,12 @@ export default async function PaginaLogin() {
           <p className="mt-1 text-sm text-stone-600">
             Ingresa con el correo y la contraseña de tu empresa.
           </p>
+          {(await searchParams).motivo === MOTIVO_INACTIVIDAD && (
+            <p role="status" className="mt-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-medium text-amber-900">
+              Tu sesión se cerró porque pasaron {MINUTOS_SIN_USO} minutos sin usar la aplicación.
+              Inicia sesión de nuevo.
+            </p>
+          )}
 
           <FormularioLogin />
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import {
   accesoDelEntorno,
@@ -9,6 +10,7 @@ import {
   validarCredenciales,
   type ErroresAcceso,
 } from "@/lib/acceso";
+import { COOKIE_ACTIVIDAD, opcionesCookieActividad } from "@/lib/inactividad";
 import { prisma } from "@/lib/prisma";
 import { crearClienteSupabase } from "@/lib/supabase";
 
@@ -56,6 +58,12 @@ export async function iniciarSesion(
     return { errores: { general: ERROR_GENERAL }, correo };
   }
 
+  // Desde aquí corren los 40 minutos sin uso que cierran la sesión (src/lib/inactividad.ts).
+  (await cookies()).set(
+    COOKIE_ACTIVIDAD,
+    String(Date.now()),
+    opcionesCookieActividad(process.env.NODE_ENV === "production"),
+  );
   revalidatePath("/", "layout");
   redirect("/");
 }
@@ -66,6 +74,7 @@ export async function cerrarSesion() {
     const supabase = await crearClienteSupabase(acceso.url, acceso.clave);
     await supabase.auth.signOut({ scope: "local" });
   }
+  (await cookies()).delete(COOKIE_ACTIVIDAD);
   // Borra las páginas privadas que el navegador tenía guardadas.
   revalidatePath("/", "layout");
   redirect(RUTA_LOGIN);
