@@ -5,7 +5,7 @@
 | **Tarea** | [JOS-04] Documentar modelo de datos: DER y diccionario |
 | **Responsable** | José Vargas (Developer) |
 | **Revisión** | Joaquín Orellana (coherencia con JOA-06 y JOA-08) |
-| **Estado** | Aprobado por el equipo; implementado salvo `ingreso`, que es trabajo futuro |
+| **Estado** | Aprobado por el equipo; implementado. `ingreso` está construido en un PR aparte (JOA-56) que se integra cuando SIM-16 tenga sus sesiones |
 | **Fecha** | 16-10-2026 (actualizado el 21-11-2026) |
 
 Este documento describe la base de datos de MicroLogist: qué tablas tiene, cómo se relacionan, qué guarda cada columna y cómo se separan los datos entre empresas. Se basa en las reglas de [JOA-01](JOA-01_Reglas_Modulo_Vehiculos.md), en el diagrama de clases de [JOA-06](JOA-06_Diagramas_UML.md) (sección 3) y en el [Product Backlog](JOA-08_Product_Backlog.md).
@@ -19,7 +19,7 @@ El modelo tiene dos partes:
 | Parte | Tablas | Estado |
 |---|---|---|
 | **Implementada** | `empresa`, `usuario`, `vehiculo`, `conductor`, `documento`, `aviso_enviado`, `turno` | Es exactamente lo que hay en `Aplicación/prisma/schema.prisma`. Las tres primeras vienen de la migración inicial (JOS-02); `conductor`, de la migración `conductores` (JOS-09); `documento`, de la migración `documentos`; `aviso_enviado`, de la migración `avisos` (SIM-11); `turno`, de la migración `turnos` (JOS-19). |
-| **Propuesta** | `ingreso` | Diseño para el módulo opcional de ingresos. Se crea en la tarea del módulo, después de confirmar sus reglas. Lo no decidido está marcado **[POR CONFIRMAR]**. |
+| **Construida en un PR aparte** | `ingreso` | Módulo opcional de ingresos, con las reglas de [JOA-56](JOA-56_Reglas_Modulo_Ingresos.md) y la migración `ingresos`. Se integra a `main` cuando la prueba con usuarios (SIM-16) tenga sus sesiones. |
 
 Convenciones:
 
@@ -103,7 +103,7 @@ erDiagram
         uuid id PK
         varchar nombre
         varchar email_contacto
-        boolean modulo_ingresos "propuesta"
+        boolean modulo_ingresos
     }
     usuario {
         uuid id PK
@@ -192,7 +192,7 @@ Cada empresa de transporte. Todos los demás datos cuelgan de ella (JOA-01, secc
 | `rut` | `varchar(12)` | No | Único si se ingresa. RUT chileno con dígito verificador. Es opcional (PB-14). |
 | `email_contacto` | `varchar(254)` | Sí | Correo que recibe los avisos de vencimiento (JOA-13). |
 | `telefono` | `varchar(20)` | No | Solo contacto; no se usa para avisos. |
-| `modulo_ingresos` | `boolean` | Sí | **Propuesta** (PB-21): activa el módulo de ingresos. Por defecto `false` **[POR CONFIRMAR]**. |
+| `modulo_ingresos` | `boolean` | Sí | Activa el módulo de ingresos (PB-21). Por defecto `false` ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md)). Migración `20261206120000_ingresos`. |
 | `created_at` | `timestamptz` | Sí | Por defecto, la fecha y hora actual. |
 | `updated_at` | `timestamptz` | Sí | Lo actualiza la aplicación en cada cambio. |
 
@@ -318,7 +318,7 @@ Registro de los correos de aviso. Corresponde a la clase `AvisoEnviado` de JOA-0
 
 Restricción única: `(documento_id, fecha_vencimiento, dias_anticipacion)`. El proceso registra cada aviso como `fallido` **antes** de enviar el correo y lo marca `enviado` al terminar, así que el mismo aviso no se envía dos veces (PB-16), aunque el proceso diario se ejecute de nuevo o dos veces a la vez. Índice `(empresa_id)`. RLS activado, como las demás tablas.
 
-### 3.8 `ingreso` · propuesta, módulo opcional (PB-21 a PB-23)
+### 3.8 `ingreso` · módulo opcional (PB-21 a PB-23, [JOA-56](JOA-56_Reglas_Modulo_Ingresos.md))
 
 | Columna | Tipo | Obl. | Restricciones y reglas |
 |---|---|---|---|
@@ -326,12 +326,12 @@ Restricción única: `(documento_id, fecha_vencimiento, dias_anticipacion)`. El 
 | `empresa_id` | `uuid` | Sí | FK a `empresa`. |
 | `fecha` | `date` | Sí | |
 | `monto` | `integer` | Sí | Pesos chilenos, sin decimales. `CHECK (monto > 0)` (PB-22). |
-| `vehiculo_id` | `uuid` | No | FK compuesta a `vehiculo`. Si se asocia a un vehículo, a un servicio o a ambos está **[POR CONFIRMAR]** (PB-22). |
+| `vehiculo_id` | `uuid` | No | FK compuesta `(vehiculo_id, empresa_id)` a `vehiculo`: el vehículo es opcional y de la misma empresa (JOA-56). |
 | `descripcion` | `varchar(200)` | No | Por ejemplo, el servicio realizado. |
 | `anulado` | `boolean` | Sí | Por defecto `false`. Anular en vez de borrar (PB-22). |
 | `created_at`, `updated_at` | `timestamptz` | Sí | |
 
-Índice `(empresa_id, fecha)` para ver los ingresos de un período (PB-23).
+Índice `(empresa_id, fecha)` para ver los ingresos de un período (PB-23) e índice `(vehiculo_id)`. RLS activado, como las demás tablas. Migración `20261206120000_ingresos`, en un PR aparte que se integra cuando SIM-16 tenga sus sesiones.
 
 ### 3.9 Valores permitidos (tipos `enum`)
 
@@ -365,7 +365,7 @@ Además, las reglas de unicidad son **por empresa**: dos empresas pueden tener l
 
 | Clase (JOA-06) | Tabla | Diferencias |
 |---|---|---|
-| `Empresa` | `empresa` | Ninguna. Se propone agregar `modulo_ingresos` (PB-21). |
+| `Empresa` | `empresa` | `modulo_ingresos` (PB-21, JOA-56). |
 | `Usuario` | `usuario` | JOA-06 indica `1..*` usuarios por empresa. La base de datos permite `0..*`, porque la empresa se crea antes que su usuario (por ejemplo, en el seed). En uso real siempre habrá al menos uno. |
 | `Vehiculo` | `vehiculo` | Ninguna. |
 | `Conductor` | `conductor` | Ninguna. Se marca qué campos son opcionales. |
@@ -385,7 +385,6 @@ En todas las tablas, `empresa_id` es un detalle de cómo se guardan los datos (s
 | RUT de la empresa obligatorio | Opcional | JOA-01, 2.2 |
 | Días para "por vencer" y zona horaria | 30 días, `America/Santiago` | PB-12 |
 | Historial de vencimientos y archivo adjunto | No en el MVP | PB-13, JOA-01 1.4 |
-| Ingreso asociado a vehículo, servicio o ambos | Vehículo opcional y descripción libre | PB-22 |
 
 Las decisiones de conductores (campos obligatorios, RUT único por empresa y desactivar en vez de eliminar) se cerraron en JOA-09 y quedaron en la tabla `conductor` (sección 3.4). Las de los avisos (plazos, destinatario y reintentos) se cerraron en JOA-13 y quedaron en la tabla `aviso_enviado` (sección 3.7). Las de los turnos (mañana, tarde y noche, solo vehículos activos y anular en vez de borrar) se cerraron en JOA-14 y quedaron en la tabla `turno` (sección 3.6).
 

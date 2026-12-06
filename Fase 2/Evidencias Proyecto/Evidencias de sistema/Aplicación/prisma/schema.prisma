@@ -64,15 +64,17 @@ enum Jornada {
 
 /// Todos los datos pertenecen a una empresa.
 model Empresa {
-  id            String   @id @default(uuid()) @db.Uuid
-  nombre        String   @db.VarChar(100)
+  id             String   @id @default(uuid()) @db.Uuid
+  nombre         String   @db.VarChar(100)
   /// Opcional, pero no se puede repetir entre empresas.
-  rut           String?  @unique @db.VarChar(12)
+  rut            String?  @unique @db.VarChar(12)
   /// Recibe los avisos de vencimiento.
-  emailContacto String   @map("email_contacto") @db.VarChar(254)
-  telefono      String?  @db.VarChar(20)
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  emailContacto  String   @map("email_contacto") @db.VarChar(254)
+  telefono       String?  @db.VarChar(20)
+  /// Módulo opcional de ingresos (PB-21). Viene desactivado; desactivarlo no borra los ingresos.
+  moduloIngresos Boolean  @default(false) @map("modulo_ingresos")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
 
   usuarios    Usuario[]
   vehiculos   Vehiculo[]
@@ -80,6 +82,7 @@ model Empresa {
   documentos  Documento[]
   avisos      AvisoEnviado[]
   turnos      Turno[]
+  ingresos    Ingreso[]
 
   @@map("empresa")
 }
@@ -124,11 +127,12 @@ model Vehiculo {
   conductor  Conductor?  @relation(fields: [conductorId, empresaId], references: [id, empresaId], onDelete: Restrict, onUpdate: Restrict)
   documentos Documento[]
   turnos     Turno[]
+  ingresos   Ingreso[]
 
   /// La patente no se repite dentro de una empresa, pero otra empresa sí puede tenerla.
   @@unique([empresaId, patente])
-  @@index([conductorId])
   @@unique([id, empresaId])
+  @@index([conductorId])
   @@map("vehiculo")
 }
 
@@ -236,4 +240,28 @@ model Turno {
   @@unique([conductorId, fecha, jornada], map: "turno_conductor_id_fecha_jornada_key", where: raw("NOT anulado"))
   @@index([empresaId, fecha])
   @@map("turno")
+}
+
+/// Ingreso de la operación (JOA-56): recaudación diaria o ingreso por servicio. No se borra: se anula.
+model Ingreso {
+  id          String   @id @default(uuid()) @db.Uuid
+  empresaId   String   @map("empresa_id") @db.Uuid
+  fecha       DateTime @db.Date
+  /// Pesos chilenos, sin decimales. Mayor que cero.
+  monto       Int
+  /// Opcional: el vehículo que generó el ingreso.
+  vehiculoId  String?  @map("vehiculo_id") @db.Uuid
+  /// Opcional, por ejemplo el servicio realizado.
+  descripcion String?  @db.VarChar(200)
+  anulado     Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  empresa  Empresa   @relation(fields: [empresaId], references: [id])
+  /// El vehículo tiene que ser de la misma empresa.
+  vehiculo Vehiculo? @relation(fields: [vehiculoId, empresaId], references: [id, empresaId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([empresaId, fecha])
+  @@index([vehiculoId])
+  @@map("ingreso")
 }

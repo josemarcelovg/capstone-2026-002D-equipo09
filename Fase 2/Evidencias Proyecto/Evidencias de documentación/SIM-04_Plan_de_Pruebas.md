@@ -156,15 +156,15 @@ Las pruebas automáticas están en `Aplicación/tests/` y cada archivo deja ver 
 
 **Opcional**
 
-| ID | Qué se comprueba | Origen | Estado |
-|---|---|---|---|
-| CP-FUN-40 | Activar y desactivar el módulo de ingresos. | PB-21 | 📝 |
-| CP-FUN-41 | Registrar un ingreso. | PB-22 | 📝 |
-| CP-FUN-42 | Ver los ingresos de un período. | PB-23 | 📝 |
+| ID | Qué se comprueba | Resultado esperado | Origen | Estado |
+|---|---|---|---|---|
+| CP-FUN-40 | Activar y desactivar el módulo de ingresos en "Mi empresa": una empresa nueva; activarlo; registrar un ingreso; desactivarlo (cancelar y aceptar la confirmación); abrir `/ingresos`, `/ingresos/nuevo` y la ficha del ingreso por su dirección; activarlo de nuevo. | La empresa nueva lo tiene "Desactivado" y el menú no muestra "Ingresos". Al activarlo aparece "Ingresos" en el menú. Al desactivarlo se pide confirmación; desactivado, el menú no lo muestra y las tres direcciones responden "No encontrado". Al activarlo de nuevo, el ingreso sigue ahí con el mismo monto. | PB-21, JOA-56 criterios 1 a 3 | ⏳ |
+| CP-FUN-41 | Registrar, editar y anular: un ingreso con vehículo y descripción; uno sin vehículo; montos `150000`, `150.000` y `$150.000`; monto vacío, `0`, `-500`, `1500,5` y `1.000.000.000`; fecha de hoy, una pasada y una futura; editar un ingreso; anularlo (cancelar y aceptar); abrir el anulado. | Los válidos vuelven al listado del mes con "Ingreso registrado correctamente." y el monto como $150.000. Cada dato inválido muestra su mensaje junto al campo (JOA-56, sección 4) y no se guarda nada. Editar guarda con "Los cambios del ingreso se guardaron.". "Anular ingreso" pide confirmación con el monto, la fecha y la patente; el anulado queda tachado con "Anulado", no se borra y su ficha dice "Este ingreso está anulado y ya no se puede modificar.". | PB-22, JOA-56 criterios 4 a 6 | ⏳ |
+| CP-FUN-42 | Ver los ingresos de un período: abrir "Ingresos" sin filtros; elegir otro período; un período sin ingresos; "Desde" posterior a "Hasta" y un período de más de un año; filtrar por vehículo; un período con un ingreso anulado. | Sin filtros muestra el mes en curso hasta hoy. El total suma solo los no anulados y coincide con la suma a mano. Sin ingresos se ve "No hay ingresos en este período". Un período no válido muestra su mensaje y el mes en curso. El filtro por vehículo muestra solo sus ingresos y su total. | PB-23, JOA-56 criterio 7 | ⏳ |
 
 ### 6.2 Seguridad (`CP-SEG`)
 
-Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingresos), los casos CP-SEG-01, CP-SEG-03, CP-SEG-04 y CP-SEG-06 se repiten para ese módulo. Para conductores están en [SIM-08](SIM-08_Pruebas_Conductores.md) (criterios 10 a 13 de JOA-09), para documentos en [SIM-12](SIM-12_Pruebas_Documentos_Empresa_y_Conductor.md) (criterios 13 a 15 de JOA-10), y para turnos y el resumen de la flota en CP-SEG-15 (criterios 12 y 13 de JOA-14 y 10 de JOA-50).
+Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingresos), los casos CP-SEG-01, CP-SEG-03, CP-SEG-04 y CP-SEG-06 se repiten para ese módulo. Para conductores están en [SIM-08](SIM-08_Pruebas_Conductores.md) (criterios 10 a 13 de JOA-09), para documentos en [SIM-12](SIM-12_Pruebas_Documentos_Empresa_y_Conductor.md) (criterios 13 a 15 de JOA-10), para turnos y el resumen de la flota en CP-SEG-15 (criterios 12 y 13 de JOA-14 y 10 de JOA-50), y para ingresos en CP-SEG-16 (criterio 8 de JOA-56).
 
 | ID | Qué se comprueba | Resultado esperado | Origen | Estado |
 |---|---|---|---|---|
@@ -183,6 +183,7 @@ Cuando se agregue cada módulo del MVP (conductores, documentos, turnos e ingres
 | CP-SEG-13 | Ejecutar `npm audit --omit=dev`. | Sin vulnerabilidades altas ni críticas. | RNF-SEG-10 | ✅ 02-12-2026: 0 vulnerabilidades con `cross-spawn` 7.1.2 (cierra ERR-04). Ese mismo día, ❌ 1 crítica en `cross-spawn` 7.0.6. ✅ 20-11-2026: 0 vulnerabilidades con `next` 16.4.6 y `effect` 3.22.5 (JOA-55, cierra ERR-03). Ese mismo día, ❌ 3 altas por `effect` 3.20.0, que llega con Prisma, y 1 moderada en `next` 16.4.4. ✅ 02-11-2026: 0 vulnerabilidades con `next` 16.4.4 (JOS-07). Antes, ❌ el 21-10-2026: 3 altas (`next` 16.3.6, `sharp` y `source-map-js`). Ver ERR-01 en la sección 9 |
 | CP-SEG-14 | Revisar los encabezados HTTP de las respuestas. | Todas llevan los encabezados de seguridad de `src/lib/seguridad.ts` (CSP con `frame-ancestors`, `base-uri`, `form-action` y `object-src`; `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS) y ninguna envía `X-Powered-By`. | Buenas prácticas de OWASP; complementa RNF-SEG-08 | ✅ 27-10-2026: `tests/seguridad.test.ts` y CP-INT-16 |
 | CP-SEG-15 | Turnos y resumen de la flota, como CP-SEG-01, 03, 04 y 06: abrir `/turnos`, `/turnos/nuevo` y la ficha de un turno sin sesión; con la cuenta A, la vista del día y los filtros; abrir, editar o anular por su dirección un turno de la Empresa B; crear un turno con un vehículo o un conductor de B, o con otro `empresa_id` (solicitud alterada); crear o desactivar datos en B y volver al resumen de A. | Sin sesión redirige al inicio de sesión. A no ve los turnos de B. El turno de B responde "No encontrado" (404, nunca 403) y no cambia. Con un vehículo o conductor de B no se guarda nada. Con otro `empresa_id`, el turno queda en la empresa de la sesión. El resumen de A no cambia. | RNF-SEG-01, RNF-SEG-02, RNF-SEG-03; JOA-14 criterios 12 y 13; JOA-50 criterio 10 | ✅ SIM-15 |
+| CP-SEG-16 | Ingresos, como CP-SEG-01, 03, 04 y 06: abrir `/ingresos`, `/ingresos/nuevo` y la ficha de un ingreso sin sesión; con la cuenta A, el listado; abrir, editar o anular por su dirección un ingreso de la Empresa B; registrar un ingreso con un vehículo de B o con otro `empresa_id` (solicitud alterada); activar el módulo en A y revisar B. | Sin sesión redirige al inicio de sesión. A no ve los ingresos de B. El ingreso de B responde "No encontrado" (404, nunca 403) y no cambia. Con un vehículo de B no se guarda nada. Con otro `empresa_id`, el ingreso queda en la empresa de la sesión. El módulo de B no cambia. | RNF-SEG-01, RNF-SEG-02, RNF-SEG-03; JOA-56 criterio 8 | ⏳ |
 
 ### 6.3 Compatibilidad (`CP-COM`)
 
@@ -319,15 +320,14 @@ Si falta el `.env` o la aplicación no está corriendo, los casos que lo necesit
 
 ## 9. Estado al 06-12-2026
 
-Conteo de las tablas de la sección 6: **96 casos**.
+Conteo de las tablas de la sección 6: **97 casos**.
 
 | Estado | Cantidad | Casos |
 |---|---|---|
 | ✅ Aprobado | 85 | CP-FUN-01 a 14 y 20 a 33; CP-SEG-01 a 08 y 10 a 15; CP-COM-01 a 03, 05 y 06; CP-REN-02 a 04 y 06; CP-INT-01 a 34 |
 | 🟡 Parcial | 4 | CP-SEG-09; CP-COM-04; CP-USA-03; CP-REN-05 |
 | ❌ No aprobado | 0 | — |
-| ⏳ Pendiente | 4 | CP-USA-01 y 02; CP-REN-01 y 07 |
-| 📝 Por detallar | 3 | CP-FUN-40 a 42 |
+| ⏳ Pendiente | 8 | CP-USA-01 y 02; CP-REN-01 y 07; CP-FUN-40 a 42 y CP-SEG-16 (ingresos) |
 
 El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde entonces se aprobaron los de conductores (SIM-08), la versión publicada sin sesión (SIM-10), los avisos con la base de datos (SIM-11), los de documentos, la empresa y el conductor asignado (SIM-12), y la parte de la base de las pruebas de rendimiento (sección 6.5). El mismo 11-11-2026 se ejecutaron en local los casos de la primera entrega que necesitaban una sesión iniciada ([SIM-13](SIM-13_Casos_Pendientes_Primera_Entrega.md)). El 15-11-2026 se aprobaron CP-FUN-27 y 28 con un envío real en producción, y CP-COM-05 quedó parcial: el correo se revisó en Gmail, en computador y en celular, pero no en Outlook (SIM-11). El 03-12-2026 se detallaron los casos de turnos y del resumen de la flota, que ya están construidos (JOS-19 a JOS-21 y JOA-52): CP-FUN-29 a 32, más CP-SEG-15 para la separación entre empresas y CP-COM-06 para el celular (SIM-14). Ese mismo día se ejecutaron con las dos empresas y se aprobaron los seis, con los 25 criterios de JOA-14 y JOA-50 y sin errores ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)). También el 03-12-2026, en la versión publicada, se aprobó CP-REN-02 (1,16 s como máximo para guardar) y se recorrieron Inicio y Turnos solo con el teclado; CP-USA-03 sigue parcial porque falta Lighthouse ([SIM-17](SIM-17_Pruebas_en_Produccion.md)). El 05-12-2026, José Vargas aprobó CP-COM-01 en un iPhone 17, CP-COM-05 en Outlook, CP-FUN-13 (los datos siguen después de 5 publicaciones), CP-REN-04 en producción (860 ms) y CP-REN-06 (respaldo de producción restaurado en una base de prueba). CP-COM-04 avanzó con Edge y Safari, y CP-REN-05 quedó parcial, con un monitor de disponibilidad activo desde ese día. También el 05-12-2026, en local, se aprobaron CP-FUN-14 y CP-SEG-12 cortando la base con la sesión iniciada: la aplicación avisa sin detalles técnicos y no se pierde lo escrito. CP-SEG-09 sigue parcial: la sesión vencida ya se probó, pero falta acordar cuánto dura la sesión. La noche del 05 al 06-12-2026 se aprobó CP-REN-03 en la versión publicada, con 100 vehículos de prueba en la Empresa A que se cargaron con el script de JOS-27 y se borraron al terminar (SIM-17).
 
@@ -338,7 +338,7 @@ El 27-10-2026 había 35 aprobados de 53 casos de la primera entrega. Desde enton
 | La versión publicada, con sesión | CP-REN-01 (Lighthouse) y la auditoría de accesibilidad de Lighthouse de CP-USA-03 (SIM-10) |
 | Personas que no conozcan la aplicación | CP-USA-01 y 02 (sección 6.4) |
 | Otros recursos o decisiones | CP-COM-04 (Firefox y Chrome para Android), CP-SEG-09 (acordar la duración de la sesión), CP-REN-05 (el porcentaje de UptimeRobot antes de la defensa) y CP-REN-07 (otro integrante levanta el proyecto) |
-| Nada: es un módulo opcional (JOA-08, sección 2) | CP-FUN-40 a 42 (ingresos) |
+| Integrar el módulo de ingresos (JOA-56), que es opcional (JOA-08, sección 2) | CP-FUN-40 a 42 y CP-SEG-16 |
 
 **Errores registrados:**
 
@@ -359,9 +359,9 @@ Con esta tabla se completa la sección 7 de JOA-05: cada requisito tiene al meno
 
 | Requisito | Caso(s) | | Requisito | Caso(s) |
 |---|---|---|---|---|
-| RNF-SEG-01 | CP-SEG-01, CP-SEG-02, CP-SEG-15, CP-INT-12, CP-INT-13, CP-INT-21, CP-INT-23 | | RNF-USA-01 | CP-USA-01 |
-| RNF-SEG-02 | CP-SEG-03, CP-SEG-04, CP-SEG-05, CP-SEG-15, CP-INT-05, CP-INT-08, CP-INT-10, CP-INT-15, CP-INT-18, CP-INT-19, CP-INT-22 | | RNF-USA-02 | CP-USA-02 |
-| RNF-SEG-03 | CP-SEG-06, CP-SEG-15 | | RNF-USA-03 | CP-FUN-05, CP-FUN-11 |
+| RNF-SEG-01 | CP-SEG-01, CP-SEG-02, CP-SEG-15, CP-SEG-16, CP-INT-12, CP-INT-13, CP-INT-21, CP-INT-23 | | RNF-USA-01 | CP-USA-01 |
+| RNF-SEG-02 | CP-SEG-03, CP-SEG-04, CP-SEG-05, CP-SEG-15, CP-SEG-16, CP-INT-05, CP-INT-08, CP-INT-10, CP-INT-15, CP-INT-18, CP-INT-19, CP-INT-22 | | RNF-USA-02 | CP-USA-02 |
+| RNF-SEG-03 | CP-SEG-06, CP-SEG-15, CP-SEG-16 | | RNF-USA-03 | CP-FUN-05, CP-FUN-11 |
 | RNF-SEG-04 | CP-SEG-07 | | RNF-USA-04 | CP-FUN-09, CP-FUN-11 |
 | RNF-SEG-05 | CP-SEG-08, CP-INT-10 | | RNF-USA-05 | CP-FUN-12 |
 | RNF-SEG-06 | CP-SEG-09, CP-INT-13 | | RNF-USA-06 | CP-USA-03 |

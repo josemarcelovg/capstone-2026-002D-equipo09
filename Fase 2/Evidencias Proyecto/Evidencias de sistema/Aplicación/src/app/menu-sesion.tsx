@@ -8,6 +8,7 @@ import {
   IconoConductor,
   IconoDocumento,
   IconoEmpresa,
+  IconoIngreso,
   IconoInicio,
   IconoMenu,
   IconoSalir,
@@ -43,7 +44,7 @@ export async function MenuSesion() {
             Menú
           </summary>
           <div className="absolute inset-x-0 top-full z-20 border-b border-stone-200 bg-white px-4 pb-4 pt-2 shadow-lg">
-            <Navegacion />
+            <Navegacion moduloIngresos={usuario.moduloIngresos} />
             <PieDelMenu usuario={usuario} />
           </div>
         </details>
@@ -53,7 +54,7 @@ export async function MenuSesion() {
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-stone-200 bg-white px-4 py-6 md:flex">
         <Marca />
         <div className="mt-8 flex-1">
-          <Navegacion />
+          <Navegacion moduloIngresos={usuario.moduloIngresos} />
         </div>
         <PieDelMenu usuario={usuario} />
       </aside>
@@ -69,7 +70,8 @@ function Marca() {
   );
 }
 
-function Navegacion() {
+// Ingresos solo aparece si la empresa activó el módulo (PB-21).
+function Navegacion({ moduloIngresos }: { moduloIngresos: boolean }) {
   return (
     <nav aria-label="Principal">
       <ul className="grid gap-1">
@@ -108,6 +110,14 @@ function Navegacion() {
             Documentos
           </EnlaceMenu>
         </li>
+        {moduloIngresos && (
+          <li>
+            <EnlaceMenu href="/ingresos">
+              <IconoIngreso />
+              Ingresos
+            </EnlaceMenu>
+          </li>
+        )}
       </ul>
       <p className="px-3 pb-1 pt-5 text-xs font-medium text-stone-500">
         Cuenta
