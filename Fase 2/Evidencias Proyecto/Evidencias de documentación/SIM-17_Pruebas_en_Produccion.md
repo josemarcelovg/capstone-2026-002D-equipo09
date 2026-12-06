@@ -27,7 +27,7 @@ Este documento registra los casos del [plan de pruebas](SIM-04_Plan_de_Pruebas.m
 | Listado de vehículos (`/vehiculos`) | 2,1 s | 1,3 s | 2,0 s | 2,0 s | ✅ Sí |
 | Formulario de vehículo (`/vehiculos/nuevo`) | 1,5 s | 2,4 s | 2,2 s | 2,2 s | ✅ Sí |
 
-**Cómo se midió:** José Vargas, la madrugada del 06-12-2026, con los pasos de arriba. El inicio de sesión se midió en una ventana de incógnito. Las otras dos páginas se midieron con la sesión iniciada y con "Clear storage" desmarcado en la configuración de Lighthouse, para que la medición no cerrara la sesión. La captura de Inicio muestra la empresa de esa sesión, con 4 vehículos. Capturas: `SIM-17_CP-REN-01_login_1.png` a `_3`, `SIM-17_CP-REN-01_vehiculos_1.png` a `_3` y `SIM-17_CP-REN-01_formulario_1.png` a `_3`.
+**Cómo se midió:** José Vargas, la madrugada del 06-12-2026, con los pasos de arriba. El inicio de sesión se midió en una ventana de incógnito. Las otras dos páginas se midieron con la sesión iniciada y con "Clear storage" desmarcado en la configuración de Lighthouse, para que la medición no cerrara la sesión. La sesión fue la de una de las empresas de prueba de producción, con 4 vehículos, no la de la Empresa A; las capturas no muestran el nombre de la cuenta. Capturas: `SIM-17_CP-REN-01_login_1.png` a `_3`, `SIM-17_CP-REN-01_vehiculos_1.png` a `_3` y `SIM-17_CP-REN-01_formulario_1.png` a `_3`.
 
 **Observaciones:**
 
