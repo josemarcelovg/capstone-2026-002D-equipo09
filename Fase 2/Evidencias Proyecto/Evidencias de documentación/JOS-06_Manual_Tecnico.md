@@ -5,8 +5,8 @@
 | **Tarea** | [JOS-06] Redactar manual técnico |
 | **Responsable** | José Vargas (Developer). Aportan Simón Jofré y Joaquín Orellana. |
 | **Revisión** | Simón Jofré y Joaquín Orellana |
-| **Versión** | 0.3.1 |
-| **Fecha** | 16-10-2026 (actualizado el 02-12-2026) |
+| **Versión** | 0.3.2 |
+| **Fecha** | 16-10-2026 (actualizado el 06-12-2026) |
 
 Este manual explica **cómo está construido MicroLogist y cómo se instala, configura, despliega y mantiene**. Está pensado para quien desarrolla o administra el sistema: el equipo, la profesora o quien continúe el proyecto. No es el manual de usuario: no explica cómo usar las pantallas.
 
@@ -126,6 +126,7 @@ Aplicación/
 ├── src/
 │   ├── app/                      Páginas y rutas (App Router)
 │   │   ├── layout.tsx            Estructura común y menú
+│   │   ├── cierre-por-inactividad.tsx  Cierra la pantalla tras 40 minutos sin uso
 │   │   ├── menu-sesion.tsx       Encabezado: empresa y «Cerrar sesión»
 │   │   ├── (inicio)/             Inicio: resumen de la flota (/), con su carga y su error
 │   │   ├── not-found.tsx         Página "No encontrado"
@@ -141,6 +142,7 @@ Aplicación/
 │   │   ├── documentos/           Igual que vehículos (/documentos)
 │   │   ├── turnos/               Vista del día y filtros (/turnos), asignar, editar y anular
 │   │   ├── empresa/              Mi empresa: datos de contacto (/empresa)
+│   │   ├── api/actividad/        La página avisa que sigue en uso (POST /api/actividad)
 │   │   └── api/avisos/           Proceso diario de avisos (GET /api/avisos, con CRON_SECRET)
 │   ├── lib/
 │   │   ├── vehiculos.ts          Esquema Zod, tipos y formato de patente
@@ -149,6 +151,7 @@ Aplicación/
 │   │   ├── empresa*.ts           Lo mismo para Mi empresa
 │   │   ├── sesion.ts             Usuario y empresa de la sesión
 │   │   ├── acceso.ts             Reglas del inicio de sesión y modo de acceso
+│   │   ├── inactividad.ts        Regla de los 40 minutos sin uso
 │   │   ├── supabase.ts           Cliente de Supabase (solo para la autenticación)
 │   │   ├── seguridad.ts          Encabezados de seguridad HTTP
 │   │   ├── documentos*.ts        Lo mismo para documentos (esquema, estado, datos y filtros)
@@ -160,7 +163,7 @@ Aplicación/
 │   │   ├── correo.ts             Envío con la API de Resend
 │   │   ├── rut.ts, fechas.ts     RUT chileno y fechas en hora de Chile
 │   │   └── prisma.ts             Cliente de Prisma para la aplicación
-│   ├── proxy.ts                  Sin sesión, redirige a /login antes de cada página
+│   ├── proxy.ts                  Sin sesión, o tras 40 minutos sin uso, redirige a /login
 │   └── generated/prisma/         Cliente generado por Prisma (no se sube al repositorio)
 ├── prisma/
 │   ├── schema.prisma             Modelo de datos
@@ -317,6 +320,7 @@ Implementados en [SIM-11](SIM-11_Alertas_por_Correo.md) (PB-15 y PB-16):
 |---|---|
 | Credenciales solo en variables de entorno; `.env` fuera del repositorio y fuera de las imágenes de Docker | `.gitignore`, `Dockerfile.dockerignore` |
 | Solo con sesión: el proxy redirige a `/login`, y cada página y acción vuelve a validar la sesión contra Supabase Auth | `src/proxy.ts`, `src/lib/sesion.ts` |
+| Después de 40 minutos sin usar la aplicación, la sesión se cierra en Supabase, se borran sus cookies y el inicio de sesión lo avisa. La hora del último uso va en una cookie que solo lee el servidor; si falta o fue cambiada, la sesión se da por vencida. Mientras la persona usa la página, esta avisa al servidor una vez por minuto, y si nadie la toca se va sola al inicio de sesión (RNF-SEG-06) | `src/lib/inactividad.ts`, `src/proxy.ts`, `src/app/cierre-por-inactividad.tsx`, `src/app/api/actividad/route.ts` |
 | La empresa se toma de la sesión y todas las consultas filtran por ella | `src/lib/sesion.ts` y los `src/lib/*-datos.ts` |
 | Validación en el servidor con Zod | `src/lib/vehiculos.ts`, `src/lib/conductores.ts`, `src/lib/documentos.ts`, `src/lib/turnos.ts`, `src/lib/empresa.ts` y los `acciones.ts` |
 | El proceso de avisos solo se ejecuta con la clave `CRON_SECRET`; sin ella responde 401 | `src/app/api/avisos/route.ts`, `src/lib/avisos.ts` |

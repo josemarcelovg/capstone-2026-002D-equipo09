@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { CierrePorInactividad } from "./cierre-por-inactividad";
 import "./globals.css";
 import { MenuSesion, usuarioDelMenu } from "./menu-sesion";
 
@@ -26,7 +27,8 @@ const PANEL =
   "mx-auto w-full flex-1 md:max-w-[66rem] md:rounded-3xl md:border md:border-orange-200 md:bg-orange-50 md:p-5 lg:p-7";
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const conMenu = (await usuarioDelMenu()) !== null;
+  const usuario = await usuarioDelMenu();
+  const conMenu = usuario !== null;
   return (
     <html
       lang="es"
@@ -42,6 +44,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           >
             <div className={conMenu ? PANEL : "mx-auto w-full max-w-5xl"}>{children}</div>
           </main>
+          {/* Con Supabase, la sesión se cierra después de 40 minutos sin usar la aplicación. */}
+          {usuario?.modo === "supabase" && <CierrePorInactividad />}
         </div>
       </body>
     </html>
