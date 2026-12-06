@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-17] Pruebas pendientes en producción: Lighthouse, tiempo de guardar, accesibilidad, otros navegadores y Outlook |
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | José Vargas y Joaquín Orellana |
-| **Estado** | En ejecución: CP-REN-02, CP-REN-03 y CP-COM-05 aprobados, el teclado de Inicio y Turnos aprobado (CP-USA-03), y Edge, Safari y Firefox aprobados (CP-COM-04); faltan Lighthouse de CP-REN-01 y CP-USA-03, y Chrome en un Android real |
-| **Fecha** | 03-12-2026 · actualizado el 05-12-2026 (Edge, Safari y Outlook, probados por José Vargas) y el 06-12-2026 (CP-REN-03 con 100 vehículos; Firefox, probado por José Vargas, y Chrome para Android simulado en local) |
+| **Estado** | En ejecución: CP-REN-01, CP-REN-02, CP-REN-03, CP-USA-03 y CP-COM-05 aprobados, y Edge, Safari y Firefox aprobados (CP-COM-04); falta Chrome en un Android real |
+| **Fecha** | 03-12-2026 · actualizado el 05-12-2026 (Edge, Safari y Outlook, probados por José Vargas) y el 06-12-2026 (CP-REN-03 con 100 vehículos; Firefox, probado por José Vargas, y Chrome para Android simulado en local; Lighthouse de CP-REN-01 y CP-USA-03, medido por José Vargas) |
 
 Este documento registra los casos del [plan de pruebas](SIM-04_Plan_de_Pruebas.md) que solo se pueden medir en la versión publicada o con otros dispositivos: CP-REN-01, CP-REN-02, CP-REN-03, CP-USA-03, CP-COM-04 y CP-COM-05. Se miden en `https://micrologist-equipo09.vercel.app` con la cuenta de la Empresa A. Las capturas van en `Evidencias de sistema/Aplicación/Capturas`, con el nombre del caso (por ejemplo, `SIM-17_CP-REN-01_login_1.png`).
 
@@ -23,9 +23,17 @@ Este documento registra los casos del [plan de pruebas](SIM-04_Plan_de_Pruebas.m
 
 | Página | Medición 1 | Medición 2 | Medición 3 | Mediana | ¿Cumple? |
 |---|---|---|---|---|---|
-| Inicio de sesión (`/login`) | — | — | — | — | — |
-| Listado de vehículos (`/vehiculos`) | — | — | — | — | — |
-| Formulario de vehículo (`/vehiculos/nuevo`) | — | — | — | — | — |
+| Inicio de sesión (`/login`) | 1,4 s | 1,4 s | 1,3 s | 1,4 s | ✅ Sí |
+| Listado de vehículos (`/vehiculos`) | 2,1 s | 1,3 s | 2,0 s | 2,0 s | ✅ Sí |
+| Formulario de vehículo (`/vehiculos/nuevo`) | 1,5 s | 2,4 s | 2,2 s | 2,2 s | ✅ Sí |
+
+**Cómo se midió:** José Vargas, la madrugada del 06-12-2026, con los pasos de arriba. El inicio de sesión se midió en una ventana de incógnito. Las otras dos páginas se midieron con la sesión iniciada y con "Clear storage" desmarcado en la configuración de Lighthouse, para que la medición no cerrara la sesión. La sesión fue la de una de las empresas de prueba de producción, con 4 vehículos, no la de la Empresa A; las capturas no muestran el nombre de la cuenta. Capturas: `SIM-17_CP-REN-01_login_1.png` a `_3`, `SIM-17_CP-REN-01_vehiculos_1.png` a `_3` y `SIM-17_CP-REN-01_formulario_1.png` a `_3`.
+
+**Observaciones:**
+
+- **Puntaje de Performance:** 90 a 93 en el inicio de sesión, 76 a 88 en el listado y 80 a 89 en el formulario. Lo que más lo baja es el *Total Blocking Time* (310 a 930 ms), que es el tiempo en que el navegador está ocupado con el JavaScript de la página. No es parte de la meta, pero es lo primero que habría que mejorar.
+- **El formulario varió entre mediciones:** su *Speed Index* fue 2,0 s, 5,1 s y 9,4 s, aunque el contenido principal se mantuvo entre 1,5 y 2,4 s. La página no tiene animaciones, así que la diferencia parece venir de la red o del computador durante la medición.
+- **Medición extra de Inicio (`/`):** con la sesión iniciada, el contenido principal cargó en 1,8 s, con un puntaje de 92 (`SIM-17_CP-REN-01_inicio_extra.png`).
 
 ---
 
@@ -56,11 +64,13 @@ Al terminar se desactivaron SIMR-01 a SIMR-05 desde su ficha (16:09 a 16:11), po
 
 | Página | Puntaje | Avisos principales |
 |---|---|---|
-| Inicio de sesión | — | — |
-| Inicio (resumen de la flota) | — | — |
-| Vehículos | — | — |
-| Formulario de vehículo | — | — |
-| Turnos | — | — |
+| Inicio de sesión | 100 | Ninguno |
+| Inicio (resumen de la flota) | 100 | Ninguno |
+| Vehículos | 100 | Ninguno |
+| Formulario de vehículo | 100 | Ninguno |
+| Turnos | 100 | Ninguno |
+
+José Vargas midió las cinco la madrugada del 06-12-2026: el inicio de sesión en una ventana de incógnito, y las demás con la sesión iniciada. Cada captura muestra la dirección de la página medida (`SIM-17_CP-USA-03_login.png`, `_inicio.png`, `_vehiculos.png`, `_formulario.png` y `_turnos.png`).
 
 **Solo con el teclado:** el teclado, el foco y las etiquetas ya se aprobaron en local el 11-11-2026 ([SIM-13](SIM-13_Casos_Pendientes_Primera_Entrega.md)), antes de que existieran "Inicio" y "Turnos". Falta recorrer esas dos pantallas con **Tab**, **Shift+Tab**, **Enter** y **Espacio**: asignar un turno y anularlo, sin usar el mouse.
 
@@ -144,14 +154,14 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 
 | Caso | Estado |
 |---|---|
-| CP-REN-01 | ⏳ Pendiente |
+| CP-REN-01 | ✅ Aprobado: contenido principal en 1,4 s en el inicio de sesión, 2,0 s en el listado y 2,2 s en el formulario (medianas, sección 1) |
 | CP-REN-02 | ✅ Aprobado: 1,16 s como máximo al registrar y 0,84 s al editar (sección 2) |
 | CP-REN-03 | ✅ Aprobado con 100 vehículos: contenido principal de `/vehiculos` en 2,31 s, y buscar y filtrar en 611 ms como máximo (medianas, sección 6) |
-| CP-USA-03 (Lighthouse y teclado en Inicio y Turnos) | 🟡 Teclado aprobado en Inicio y Turnos (sección 3); falta Lighthouse |
+| CP-USA-03 (Lighthouse y teclado en Inicio y Turnos) | ✅ Aprobado: teclado en Inicio y Turnos, y Lighthouse con 100 en las cinco páginas (sección 3) |
 | CP-COM-04 | 🟡 Edge, Safari, Safari para iPhone y Firefox aprobados (sección 4); falta Chrome en un Android real, que ya se simuló sin problemas |
 | CP-COM-05 (Outlook) | ✅ Aprobado: completo y legible en Outlook, en el computador y en el celular (sección 5) |
 
-CP-REN-02, CP-REN-03, CP-COM-05 y los avances de CP-USA-03 y CP-COM-04 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
+CP-REN-01, CP-REN-02, CP-REN-03, CP-USA-03, CP-COM-05 y el avance de CP-COM-04 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
 
 ---
 
@@ -162,12 +172,14 @@ CP-REN-02, CP-REN-03, CP-COM-05 y los avances de CP-USA-03 y CP-COM-04 ya están
 - [x] Edge y Safari (CP-COM-04) y Outlook (CP-COM-05), revisados por José Vargas el 05-12-2026 (secciones 4 y 5).
 - [x] CP-REN-03 con 100 vehículos, la noche del 05 al 06-12-2026, con sus capturas (sección 6).
 - [x] Firefox (CP-COM-04), revisado por José Vargas el 06-12-2026, y Chrome para Android simulado en local, con sus capturas (sección 4).
-- [ ] Lighthouse (CP-REN-01 y CP-USA-03) y Chrome en un Android real (CP-COM-04), con sus capturas.
+- [x] Lighthouse de CP-REN-01 y de accesibilidad en las cinco páginas (CP-USA-03), medido por José Vargas el 06-12-2026, con sus capturas (secciones 1 y 3).
+- [ ] Chrome en un Android real (CP-COM-04), con sus capturas.
 - [x] Vehículos SIMR-01 a SIMR-05 desactivados.
 - [x] Vehículo FIRE-11, de la prueba de Firefox, desactivado.
 - [x] Los 100 vehículos de prueba de CP-REN-03 borrados (sección 6).
 - [x] CP-REN-02 y el avance de CP-USA-03 al día en SIM-04.
 - [x] CP-COM-05 y el avance de CP-COM-04 al día en SIM-04.
 - [x] CP-REN-03 al día en SIM-04.
+- [x] CP-REN-01 y CP-USA-03 al día en SIM-04.
 - [ ] Los demás estados al día en SIM-04.
 - [ ] Revisión de José y Joaquín en el PR.
