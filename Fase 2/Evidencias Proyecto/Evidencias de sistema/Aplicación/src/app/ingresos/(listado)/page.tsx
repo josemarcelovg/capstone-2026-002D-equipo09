@@ -18,7 +18,10 @@ import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CONTROL, ETIQUETA_PATENTE, TARJETA }
 import { IconoIngreso, IconoMas } from "../../iconos";
 import { Insignia } from "../../insignia";
 
-export const metadata: Metadata = { title: "Ingresos" };
+// Con el módulo desactivado, la pestaña también dice "No encontrado".
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await contextoDeIngresos()) ? "Ingresos" : "No encontrado" };
+}
 
 const MENSAJES = new Map([
   ["registrado", MENSAJES_INGRESO.registrado],
@@ -118,7 +121,7 @@ export default async function PaginaIngresos({ searchParams }: PageProps<"/ingre
         </h2>
         <p className="mt-1 text-3xl font-bold tracking-tight text-stone-900 tabular-nums">{formatearPesos(total)}</p>
         <p className="mt-1 text-sm text-stone-600">
-          {textoCantidad(cantidad)}. Los anulados no suman.
+          {textoCantidad(cantidad, ingresos.length - cantidad)}. Los anulados no suman.
         </p>
       </section>
 

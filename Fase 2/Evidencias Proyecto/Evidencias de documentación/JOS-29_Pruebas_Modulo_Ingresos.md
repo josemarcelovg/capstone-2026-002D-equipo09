@@ -174,8 +174,8 @@ Observaciones menores, que no bloquean ningún criterio:
 
 | ID | Dónde | Observación | Qué se propone |
 |---|---|---|---|
-| OBS-01 | Módulo desactivado | La pestaña de `/ingresos` y `/ingresos/nuevo` sigue diciendo "Ingresos" o "Registrar ingreso" aunque la página diga "No encontrado". Además, el enlace "Volver a los ingresos" lleva a otra página "No encontrado". | Que con el módulo desactivado el enlace vuelva al inicio. Prioridad baja; lo decide Joaquín como PO. |
-| OBS-02 | Total del período | En un período donde solo hay ingresos anulados, dice "0 ingresos" y la lista muestra el anulado. Es correcto, porque cuenta los que suman, pero puede confundir. | Decir, por ejemplo, "0 ingresos (1 anulado)". Prioridad baja; lo decide Joaquín. |
+| OBS-01 | Módulo desactivado | La pestaña de `/ingresos` y `/ingresos/nuevo` sigue diciendo "Ingresos" o "Registrar ingreso" aunque la página diga "No encontrado". Además, el enlace "Volver a los ingresos" lleva a otra página "No encontrado". | Que con el módulo desactivado el enlace vuelva al inicio. Prioridad baja; lo decide Joaquín como PO. **Corregida en JOS-31** (06-12-2026), a la espera de la revisión de Joaquín: con el módulo desactivado, la pestaña dice "No encontrado" y el enlace dice "Volver al inicio" ([captura 48](<../Evidencias de sistema/Aplicación/Capturas/48-ingresos-desactivado-volver-al-inicio.png>)). |
+| OBS-02 | Total del período | En un período donde solo hay ingresos anulados, dice "0 ingresos" y la lista muestra el anulado. Es correcto, porque cuenta los que suman, pero puede confundir. | Decir, por ejemplo, "0 ingresos (1 anulado)". Prioridad baja; lo decide Joaquín. **Corregida en JOS-31** (06-12-2026), a la espera de la revisión de Joaquín: dice "0 ingresos (1 anulado)" ([captura 49](<../Evidencias de sistema/Aplicación/Capturas/49-ingresos-total-con-anulados.png>)). |
 
 **Para que ERR-05 no se repita:** antes de unir un PR que traiga una carpeta nueva en `Base de datos/migrations`, alguien aplica `npm run db:deploy` en producción y lo anota en el PR (SIM-10, sección 4.2). Que la GitHub Action quede en verde no lo asegura, porque nunca migra producción.
 
