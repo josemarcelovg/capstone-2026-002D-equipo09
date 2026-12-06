@@ -892,13 +892,14 @@ describe("Seguridad del esquema", { skip: sinBase }, () => {
       select relname as tabla, relrowsecurity as rls
       from pg_class
       where relnamespace = 'public'::regnamespace
-        and relname in ('aviso_enviado', 'conductor', 'documento', 'empresa', 'turno', 'usuario', 'vehiculo')
+        and relname in ('aviso_enviado', 'conductor', 'documento', 'empresa', 'ingreso', 'turno', 'usuario', 'vehiculo')
       order by relname`;
     assert.deepEqual(tablas, [
       { tabla: "aviso_enviado", rls: true },
       { tabla: "conductor", rls: true },
       { tabla: "documento", rls: true },
       { tabla: "empresa", rls: true },
+      { tabla: "ingreso", rls: true },
       { tabla: "turno", rls: true },
       { tabla: "usuario", rls: true },
       { tabla: "vehiculo", rls: true },

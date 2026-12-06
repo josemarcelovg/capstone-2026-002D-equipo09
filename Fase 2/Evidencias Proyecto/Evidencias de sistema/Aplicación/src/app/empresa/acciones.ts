@@ -9,6 +9,8 @@ import {
   RutDeEmpresaDuplicadoError,
   RutYaRegistradoError,
 } from "@/lib/empresa-datos";
+import { cambiarModuloIngresos } from "@/lib/ingresos-datos";
+import { contextoDeLaSesion } from "@/lib/sesion";
 
 // Guarda los datos de la empresa de la sesión.
 export async function guardarEmpresa(formulario: FormData): Promise<ErroresEmpresa> {
@@ -40,4 +42,21 @@ export async function guardarEmpresa(formulario: FormData): Promise<ErroresEmpre
   // Actualiza el nombre de la empresa en el menú.
   revalidatePath("/", "layout");
   redirect("/empresa?mensaje=guardado");
+}
+
+// Activa o desactiva el módulo de ingresos de la empresa de la sesión (PB-21).
+// Desactivarlo no borra los ingresos registrados.
+export async function cambiarModuloDeIngresos(activo: boolean): Promise<string> {
+  if (typeof activo !== "boolean") return "No pudimos cambiar el módulo de ingresos.";
+  try {
+    await cambiarModuloIngresos(await contextoDeLaSesion(), activo);
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error(error);
+    return "No pudimos cambiar el módulo de ingresos. Intenta nuevamente.";
+  }
+
+  // Muestra u oculta "Ingresos" en el menú.
+  revalidatePath("/", "layout");
+  redirect(`/empresa?mensaje=${activo ? "ingresos-activado" : "ingresos-desactivado"}`);
 }
