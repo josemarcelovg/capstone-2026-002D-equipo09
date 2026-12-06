@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-17] Pruebas pendientes en producción: Lighthouse, tiempo de guardar, accesibilidad, otros navegadores y Outlook |
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | José Vargas y Joaquín Orellana |
-| **Estado** | En ejecución: CP-REN-02, CP-REN-03 y CP-COM-05 aprobados, el teclado de Inicio y Turnos aprobado (CP-USA-03), y Edge y Safari aprobados (CP-COM-04); faltan Lighthouse de CP-REN-01 y CP-USA-03, Firefox y Chrome para Android |
-| **Fecha** | 03-12-2026 · actualizado el 05-12-2026 (Edge, Safari y Outlook, probados por José Vargas) y el 06-12-2026 (CP-REN-03 con 100 vehículos) |
+| **Estado** | En ejecución: CP-REN-02, CP-REN-03 y CP-COM-05 aprobados, el teclado de Inicio y Turnos aprobado (CP-USA-03), y Edge, Safari y Firefox aprobados (CP-COM-04); faltan Lighthouse de CP-REN-01 y CP-USA-03, y Chrome en un Android real |
+| **Fecha** | 03-12-2026 · actualizado el 05-12-2026 (Edge, Safari y Outlook, probados por José Vargas) y el 06-12-2026 (CP-REN-03 con 100 vehículos; Firefox, probado por José Vargas, y Chrome para Android simulado en local) |
 
 Este documento registra los casos del [plan de pruebas](SIM-04_Plan_de_Pruebas.md) que solo se pueden medir en la versión publicada o con otros dispositivos: CP-REN-01, CP-REN-02, CP-REN-03, CP-USA-03, CP-COM-04 y CP-COM-05. Se miden en `https://micrologist-equipo09.vercel.app` con la cuenta de la Empresa A. Las capturas van en `Evidencias de sistema/Aplicación/Capturas`, con el nombre del caso (por ejemplo, `SIM-17_CP-REN-01_login_1.png`).
 
@@ -84,10 +84,14 @@ El turno anulado queda a la vista en el día 03-12-2026, como todos los turnos a
 | Edge | 158 | Computador | ✅ Sí | Observación menor: al cargar, la consola muestra un aviso de React por atributos distintos. No afecta el uso. |
 | Safari | WebKit 26 | Computador | ✅ Sí | — |
 | Safari para iPhone | iOS 27 | iPhone 17 | ✅ Sí | — |
-| Firefox | — | Computador | — | — |
-| Chrome para Android | — | Celular | — | — |
+| Firefox | 161.0.1 (64 bits) | Computador | ✅ Sí | — |
+| Chrome para Android | — | Celular | ⏳ Falta un teléfono real | Simulado en local con un Pixel 7, sin problemas (ver abajo). |
 
 Edge y los dos Safari los probó José Vargas el 05-12-2026, con la cuenta de la Empresa A: inicio, registrar un vehículo, buscar por patente, conductores, documentos y turnos.
+
+Firefox lo probó José Vargas el 06-12-2026 en la versión publicada: inicio, registrar el vehículo FIRE-11, buscarlo, editarlo, conductores, documentos, turnos, desactivar FIRE-11 y cerrar sesión ([vehículo editado](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-COM-04_firefox_vehiculo.png>), [versión](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-COM-04_firefox_version.png>)).
+
+Chrome para Android todavía no se prueba en un teléfono real. Como avance, el 06-12-2026 se recorrió el mismo flujo en local con un Pixel 7 simulado (Android 14, pantalla de 412 × 839, con el motor de Edge 158, que es el mismo de Chrome): iniciar sesión, abrir el menú del celular, registrar ANDR-22, buscarlo, editarlo, conductores, documentos, turnos, desactivarlo y cerrar sesión. Pasaron los 10 pasos, sin errores en la consola y sin que la página se saliera de la pantalla ([menú](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-COM-04_android_simulado_menu.png>), [vehículo registrado](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-COM-04_android_simulado_registro.png>)). Un celular simulado no reemplaza uno real, así que el caso sigue parcial.
 
 ---
 
@@ -144,7 +148,7 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 | CP-REN-02 | ✅ Aprobado: 1,16 s como máximo al registrar y 0,84 s al editar (sección 2) |
 | CP-REN-03 | ✅ Aprobado con 100 vehículos: contenido principal de `/vehiculos` en 2,31 s, y buscar y filtrar en 611 ms como máximo (medianas, sección 6) |
 | CP-USA-03 (Lighthouse y teclado en Inicio y Turnos) | 🟡 Teclado aprobado en Inicio y Turnos (sección 3); falta Lighthouse |
-| CP-COM-04 | 🟡 Edge, Safari y Safari para iPhone aprobados (sección 4); faltan Firefox y Chrome para Android |
+| CP-COM-04 | 🟡 Edge, Safari, Safari para iPhone y Firefox aprobados (sección 4); falta Chrome en un Android real, que ya se simuló sin problemas |
 | CP-COM-05 (Outlook) | ✅ Aprobado: completo y legible en Outlook, en el computador y en el celular (sección 5) |
 
 CP-REN-02, CP-REN-03, CP-COM-05 y los avances de CP-USA-03 y CP-COM-04 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
@@ -157,8 +161,10 @@ CP-REN-02, CP-REN-03, CP-COM-05 y los avances de CP-USA-03 y CP-COM-04 ya están
 - [x] Tiempo de guardar (CP-REN-02) y recorrido con el teclado de Inicio y Turnos (CP-USA-03), el 03-12-2026 (secciones 2 y 3).
 - [x] Edge y Safari (CP-COM-04) y Outlook (CP-COM-05), revisados por José Vargas el 05-12-2026 (secciones 4 y 5).
 - [x] CP-REN-03 con 100 vehículos, la noche del 05 al 06-12-2026, con sus capturas (sección 6).
-- [ ] Lighthouse (CP-REN-01 y CP-USA-03), y Firefox y Chrome para Android (CP-COM-04), con sus capturas.
+- [x] Firefox (CP-COM-04), revisado por José Vargas el 06-12-2026, y Chrome para Android simulado en local, con sus capturas (sección 4).
+- [ ] Lighthouse (CP-REN-01 y CP-USA-03) y Chrome en un Android real (CP-COM-04), con sus capturas.
 - [x] Vehículos SIMR-01 a SIMR-05 desactivados.
+- [x] Vehículo FIRE-11, de la prueba de Firefox, desactivado.
 - [x] Los 100 vehículos de prueba de CP-REN-03 borrados (sección 6).
 - [x] CP-REN-02 y el avance de CP-USA-03 al día en SIM-04.
 - [x] CP-COM-05 y el avance de CP-COM-04 al día en SIM-04.
