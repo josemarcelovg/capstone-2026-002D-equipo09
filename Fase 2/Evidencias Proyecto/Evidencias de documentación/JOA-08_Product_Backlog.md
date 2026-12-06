@@ -5,9 +5,9 @@
 | **Tarea** | [JOA-08] Construir y priorizar el Product Backlog |
 | **Responsable** | Joaquín Orellana (Product Owner) |
 | **Revisión** | José Vargas y Simón Jofré |
-| **Estado** | Aprobado por el equipo. Alcance de la entrega final terminado: 17 de 24 ítems |
+| **Estado** | Aprobado por el equipo. Los 24 ítems están terminados; falta la prueba con usuarios (SIM-16), que no es un ítem del backlog |
 | **Fecha** | 12-10-2026 (actualizado el 28-10-2026) |
-| **Actualización** | 23-11-2026 (turnos y resumen de la flota integrados, faltan sus pruebas) |
+| **Actualización** | 06-12-2026 (turnos, resumen de la flota e ingresos terminados) |
 
 Este documento reúne todo lo que MicroLogist debe hacer, ordenado por prioridad. Parte de la [Product Vision](JOA-04_Product_Vision.md) y de las reglas de [JOA-01](JOA-01_Reglas_Modulo_Vehiculos.md). De aquí salen los ítems de cada Sprint Backlog (SIM-06) y los casos del plan de pruebas (SIM-04). Lo marcado como **[POR CONFIRMAR]** todavía no es una decisión del equipo.
 
@@ -35,7 +35,7 @@ Este backlog contiene funcionalidades del producto. Las tareas de documentación
 
 ## 2. Backlog priorizado
 
-Estado al 23-11-2026.
+Estado al 06-12-2026.
 
 | Prioridad | ID | Ítem | Módulo | Etapa | Estado |
 |---|---|---|---|---|---|
@@ -56,13 +56,13 @@ Estado al 23-11-2026.
 | 15 | PB-14 | Datos de contacto de la empresa | Empresa | MVP completo | Terminado |
 | 16 | PB-15 | Aviso por correo antes del vencimiento | Avisos | MVP completo | Terminado |
 | 17 | PB-16 | Avisos sin duplicados y con registro de envíos | Avisos | MVP completo | Terminado |
-| 18 | PB-17 | Asignar turno | Turnos | Defensa de título | En curso |
-| 19 | PB-18 | Ver turnos por fecha | Turnos | Defensa de título | En curso |
-| 20 | PB-19 | Editar o anular turno | Turnos | Defensa de título | En curso |
-| 21 | PB-20 | Resumen de la flota | Inicio | Defensa de título | En curso |
-| 22 | PB-21 | Activar el módulo de ingresos | Ingresos | Opcional | Pendiente |
-| 23 | PB-22 | Registrar ingreso | Ingresos | Opcional | Pendiente |
-| 24 | PB-23 | Ver ingresos por período | Ingresos | Opcional | Pendiente |
+| 18 | PB-17 | Asignar turno | Turnos | Defensa de título | Terminado |
+| 19 | PB-18 | Ver turnos por fecha | Turnos | Defensa de título | Terminado |
+| 20 | PB-19 | Editar o anular turno | Turnos | Defensa de título | Terminado |
+| 21 | PB-20 | Resumen de la flota | Inicio | Defensa de título | Terminado |
+| 22 | PB-21 | Activar el módulo de ingresos | Ingresos | Opcional | Terminado |
+| 23 | PB-22 | Registrar ingreso | Ingresos | Opcional | Terminado |
+| 24 | PB-23 | Ver ingresos por período | Ingresos | Opcional | Terminado |
 
 ### Avance
 
@@ -74,9 +74,10 @@ Estado al 23-11-2026.
 - **Avisos por correo (PB-15 y PB-16): terminado.** Están el proceso diario que llama Vercel Cron, el envío con Resend y el registro en `aviso_enviado`, según las reglas de [JOA-13](JOA-13_Reglas_Alertas_Vencimiento.md) (SIM-11, PR #55), con un reintento inmediato si el envío falla (PR #74) y el correo con el diseño de la aplicación (PR #94). Sus reglas tienen pruebas unitarias y con la base de datos (CP-INT-24 a CP-INT-34, PR #68, #70 y #74), y el 15-11-2026 aprobaron CP-FUN-27 y CP-FUN-28 con un envío real en producción (SIM-11, sección 5).
 - **Despliegue (SIM-10):** a pedido de la profesora (05-11-2026), una GitHub Action ejecuta las pruebas, también las de integración con PostgreSQL (PR #71), y publica en Vercel en cada push a `main` (PR #62).
 - **Entrega final (semana 15): terminada.** Todo el alcance aprobado en el PR #50 está terminado y publicado. La presentación de la Evaluación Final de la Fase 2 ante la comisión es el 17-11-2026 ([JOA-19](JOA-19_Guion_Entrega_Final.md)).
-- **Turnos (PB-17 a PB-19): en curso.** Están las reglas ([JOA-14](JOA-14_Reglas_Modulo_Turnos.md)), la validación con sus pruebas (JOA-51, PR #118), la tabla con su migración (JOS-19, PR #119), aplicada en desarrollo y en producción el 22-11-2026, el acceso a datos con sus pruebas de integración (JOS-20, PR #121) y las pantallas (JOA-52, PR #123). Pasan a Terminado cuando aprueben sus casos de prueba (SIM-14 y SIM-15).
-- **Resumen de la flota (PB-20): en curso.** Están las reglas ([JOA-50](JOA-50_Reglas_Resumen_Flota.md), PR #117) y la pantalla de Inicio (JOS-21, PR #122). Pasa a Terminado cuando aprueben sus casos de prueba (SIM-14 y SIM-15).
-- **Siguen:** probar turnos y el resumen de la flota (SIM-14 y SIM-15) y la prueba con usuarios (SIM-16), para la defensa de título (apartado "Para la defensa de título").
+- **Turnos (PB-17 a PB-19): terminado.** Están las reglas ([JOA-14](JOA-14_Reglas_Modulo_Turnos.md)), la validación con sus pruebas (JOA-51, PR #118), la tabla con su migración (JOS-19, PR #119), aplicada en desarrollo y en producción el 22-11-2026, el acceso a datos con sus pruebas de integración (JOS-20, PR #121) y las pantallas (JOA-52, PR #123). El 03-12-2026 aprobaron los 14 criterios de JOA-14 con las dos empresas (SIM-15, PR #129).
+- **Resumen de la flota (PB-20): terminado.** Están las reglas ([JOA-50](JOA-50_Reglas_Resumen_Flota.md), PR #117) y la pantalla de Inicio (JOS-21, PR #122). El 03-12-2026 aprobó los 11 criterios de JOA-50 (SIM-15).
+- **Ingresos (PB-21 a PB-23): terminado, como módulo opcional.** Están las reglas y el módulo ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md), PR #142), que viene desactivado y cada empresa activa desde "Mi empresa". El 06-12-2026 aprobó los 8 criterios de JOA-56 con la Empresa A, la B y una empresa nueva (JOS-29, PR #145); los dos errores que aparecieron (ERR-05 y ERR-06) quedaron cerrados, y sus dos observaciones se corrigieron en JOS-31 (PR #147).
+- **Sigue:** la prueba con usuarios (SIM-16, CP-USA-01 y CP-USA-02), que está preparada y todavía no tiene sus sesiones registradas, y la defensa de título (apartado "Para la defensa de título").
 
 ### Alcance de la entrega final (semana 15)
 
@@ -96,7 +97,7 @@ En la revisión del 28-10-2026 la profesora adelantó la entrega final a la sema
 | Resumen de la flota | PB-20 | Nunca se confirmó que entrara en el MVP. |
 | Ingresos | PB-21 a PB-23 | Son opcionales. |
 
-Los ítems que quedan fuera siguen en este backlog con sus criterios (sección 7).
+Los ítems que quedaron fuera siguieron en este backlog con sus criterios (secciones 5 y 6) y se terminaron después, para la defensa de título.
 
 ### Para la defensa de título
 
@@ -111,8 +112,10 @@ La presentación del 17-11-2026 es la Evaluación Final de la Fase 2; el proyect
 
 | Se evalúa según el tiempo | Ítems | Por qué |
 |---|---|---|
-| Ingresos | PB-21 a PB-23 | Son opcionales y todavía no tienen reglas: primero habría que resolver sus **[POR CONFIRMAR]**. |
+| Ingresos | PB-21 a PB-23 | Son opcionales y todavía no tenían reglas: primero había que resolver sus **[POR CONFIRMAR]**, lo que se hizo en [JOA-56](JOA-56_Reglas_Modulo_Ingresos.md). |
 | El correo de aviso en Outlook | CP-COM-05 | Ya se revisó en Gmail, en computador y en celular. |
+
+**Cómo quedó al 06-12-2026:** turnos y el resumen de la flota están terminados (SIM-15), los ingresos también, como módulo opcional (JOS-29), y el correo en Outlook se aprobó el 05-12-2026 (CP-COM-05, SIM-17). Falta la prueba con usuarios (SIM-16).
 
 ### Por qué este orden
 
@@ -397,7 +400,7 @@ Lo pidió la profesora en la revisión del 28-10-2026 (SIM-06, sección 6). Es d
 
 **Criterios de aceptación:**
 
-1. Puedo activar o desactivar el módulo desde los datos de mi empresa. Que venga desactivado por defecto está **[POR CONFIRMAR]**.
+1. Puedo activar o desactivar el módulo desde los datos de mi empresa. Viene desactivado por defecto (JOA-56).
 2. Con el módulo desactivado, no aparece en el menú ni se puede entrar a sus pantallas.
 3. Desactivarlo no borra los ingresos ya registrados.
 
@@ -407,7 +410,7 @@ Lo pidió la profesora en la revisión del 28-10-2026 (SIM-06, sección 6). Es d
 
 **Criterios de aceptación:**
 
-1. Puedo registrar un ingreso con fecha y monto en pesos. Si se asocia a un vehículo, a un servicio o a ambos está **[POR CONFIRMAR]**.
+1. Puedo registrar un ingreso con fecha y monto en pesos. Puedo asociarlo a un vehículo, si quiero, y describir el servicio en un texto libre (JOA-56).
 2. Sirve para distintos tipos de empresa: recaudación diaria en transporte urbano o ingreso por servicio en turismo y viajes particulares.
 3. El monto debe ser un número mayor que cero.
 4. Puedo corregir o anular un ingreso registrado por error.
@@ -431,7 +434,6 @@ Lo pidió la profesora en la revisión del 28-10-2026 (SIM-06, sección 6). Es d
 - Varios usuarios por empresa con roles (por ejemplo, un operador que no puede desactivar).
 - Registro público, para que una empresa se inscriba sola. Queda fuera del MVP (acordado el 27-10-2026; JOA-01, sección 2.3).
 - Reportes y analítica.
-- Turnos (PB-17 a PB-19), resumen de la flota (PB-20) e ingresos (PB-21 a PB-23). Quedan fuera de la entrega final de la semana 15 (sección 2, aprobado en el PR #50); sus ítems se mantienen en este backlog. Turnos se entrega para la defensa de título, junto con el resumen de la flota si alcanza el tiempo, y los ingresos se evalúan según el tiempo (sección 2, "Para la defensa de título").
 
 **Fuera de alcance** (no se hará, sección 1.4 de JOA-01): GPS y seguimiento de rutas, aplicación móvil nativa, avisos por WhatsApp, SMS o notificaciones push, pagos y facturación, integraciones con organismos externos e inteligencia artificial.
 
@@ -441,7 +443,7 @@ Lo pidió la profesora en la revisión del 28-10-2026 (SIM-06, sección 6). Es d
 
 - **Estimación:** se estima con tallas XS a XL al planificar cada iteración (acordado el 27-10-2026). La talla de cada tarea queda en el campo *Size* del tablero.
 - **Sprints:** los sprints duran 2 semanas, igual que las iteraciones del tablero (acordado el 27-10-2026). La asignación de ítems a cada sprint se registra en el Sprint Backlog (SIM-06).
-- **Reglas de cada módulo:** conductores, documentos, turnos e ingresos necesitan un documento de reglas como JOA-01 antes de desarrollarse. Ahí se resuelven los **[POR CONFIRMAR]** de sus ítems. Conductores (PB-08 a PB-10): resueltos en [JOA-09](JOA-09_Reglas_Modulo_Conductores.md). Documentos (PB-11 a PB-13): resueltos en [JOA-10](JOA-10_Reglas_Modulo_Documentos.md). Avisos (PB-14 a PB-16): resueltos en [JOA-13](JOA-13_Reglas_Alertas_Vencimiento.md). Turnos (PB-17 a PB-19): resueltos en [JOA-14](JOA-14_Reglas_Modulo_Turnos.md). Resumen de la flota (PB-20): en [JOA-50](JOA-50_Reglas_Resumen_Flota.md).
+- **Reglas de cada módulo:** conductores, documentos, turnos e ingresos necesitan un documento de reglas como JOA-01 antes de desarrollarse. Ahí se resuelven los **[POR CONFIRMAR]** de sus ítems. Conductores (PB-08 a PB-10): resueltos en [JOA-09](JOA-09_Reglas_Modulo_Conductores.md). Documentos (PB-11 a PB-13): resueltos en [JOA-10](JOA-10_Reglas_Modulo_Documentos.md). Avisos (PB-14 a PB-16): resueltos en [JOA-13](JOA-13_Reglas_Alertas_Vencimiento.md). Turnos (PB-17 a PB-19): resueltos en [JOA-14](JOA-14_Reglas_Modulo_Turnos.md). Resumen de la flota (PB-20): en [JOA-50](JOA-50_Reglas_Resumen_Flota.md). Ingresos (PB-21 a PB-23): resueltos en [JOA-56](JOA-56_Reglas_Modulo_Ingresos.md).
 
 ---
 
@@ -469,6 +471,7 @@ Lo pidió la profesora en la revisión del 28-10-2026 (SIM-06, sección 6). Es d
 | 16-11-2026 | El equipo confirma lo que se entrega para la defensa de título: turnos (PB-17 a PB-19) pasan a la nueva etapa "Defensa de título", junto con la prueba con usuarios (CP-USA-01 y 02). El resumen de la flota, los ingresos y el correo en Outlook se evalúan según el tiempo (sección 2). |
 | 21-11-2026 | PB-17 a PB-19 pasan a En curso: validación (JOA-51, PR #118) y tabla (JOS-19, PR #119). PB-20 pasa de "Trabajo futuro" a "Defensa de título", si alcanza el tiempo, con sus reglas en JOA-50 (PR #113 y #117). Se quita la etapa "Trabajo futuro", que queda sin ítems. |
 | 23-11-2026 | PB-20 pasa a En curso: pantalla de Inicio (JOS-21, PR #122). PB-17 a PB-19 siguen En curso, ahora con el acceso a datos (JOS-20, PR #121) y las pantallas (JOA-52, PR #123). Pasan a Terminado cuando aprueben sus casos de prueba (SIM-14 y SIM-15). |
+| 06-12-2026 | PB-17 a PB-20 pasan a Terminado: el 03-12-2026 aprobaron los 25 criterios de JOA-14 y JOA-50 (SIM-15, PR #129). PB-21 a PB-23 pasan a Terminado como módulo opcional: reglas y módulo en JOA-56 (PR #142), 8 de 8 criterios aprobados en JOS-29 (PR #145) y observaciones corregidas en JOS-31 (PR #147). Se quitan los **[POR CONFIRMAR]** de PB-21 y PB-22 con las decisiones de JOA-56, sin cambiar su numeración, y se saca de la sección 7 la línea de turnos, resumen e ingresos, que ya no son trabajo futuro. La prueba con usuarios (SIM-16) sigue pendiente. |
 
 ---
 

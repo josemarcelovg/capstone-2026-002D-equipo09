@@ -5,7 +5,7 @@
 | **Tarea** | [JOA-56] Definir campos y reglas del módulo de ingresos y construirlo |
 | **Responsable** | Joaquín Orellana (Product Owner) |
 | **Revisión** | José Vargas (modelo de datos) y Simón Jofré (implementación y pruebas) |
-| **Estado** | Propuesta: construido en un PR aparte. Se integra a producción cuando la prueba con usuarios (SIM-16) tenga sus sesiones |
+| **Estado** | Terminado: en producción desde el 06-12-2026 (PR #142). Aprobó sus 8 criterios en [JOS-29](JOS-29_Pruebas_Modulo_Ingresos.md) y sus dos observaciones se corrigieron en JOS-31 (PR #147) |
 | **Fecha** | 06-12-2026 |
 
 Este documento fija las reglas de los ítems opcionales **PB-21**, **PB-22** y **PB-23** del [Product Backlog](JOA-08_Product_Backlog.md) y cierra sus **[POR CONFIRMAR]** y los de la tabla `ingreso` del [modelo de datos](JOS-04_Modelo_de_Datos.md) (secciones 3.8 y 6), con las propuestas que ya estaban en JOS-04. Sigue el mismo formato que [JOA-14](JOA-14_Reglas_Modulo_Turnos.md).
@@ -98,5 +98,5 @@ Formulario con fecha, monto, vehículo (opcional) y descripción (opcional). En 
 - Migración `20261206120000_ingresos`: tabla `ingreso` con `empresa_id`, FK compuesta al vehículo, `CHECK (monto > 0)`, índice `(empresa_id, fecha)` y RLS; columna `empresa.modulo_ingresos`.
 - `src/lib/ingresos.ts` (reglas y validación con Zod), `src/lib/ingresos-datos.ts` (acceso a datos, siempre filtrado por empresa) y `src/lib/ingresos-sesion.ts` (empresa de la sesión y módulo activo).
 - Pantallas en `src/app/ingresos` y la sección del módulo en `src/app/empresa`.
-- Pruebas: `tests/ingresos.test.ts` (15 unitarias) y `tests/integracion/ingresos.integration.test.ts` (7 con la base de datos, una por criterio y una de separación entre empresas).
+- Pruebas: `tests/ingresos.test.ts` (16 unitarias) y `tests/integracion/ingresos.integration.test.ts` (7 con la base de datos, una por criterio y una de separación entre empresas).
 - Casos manuales: CP-FUN-40 a 42 y CP-SEG-16 en [SIM-04](SIM-04_Plan_de_Pruebas.md).
