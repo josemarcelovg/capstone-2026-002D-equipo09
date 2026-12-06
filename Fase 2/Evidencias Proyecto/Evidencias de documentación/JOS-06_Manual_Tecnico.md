@@ -5,7 +5,7 @@
 | **Tarea** | [JOS-06] Redactar manual técnico |
 | **Responsable** | José Vargas (Developer). Aportan Simón Jofré y Joaquín Orellana. |
 | **Revisión** | Simón Jofré y Joaquín Orellana |
-| **Versión** | 0.3.2 |
+| **Versión** | 0.4 |
 | **Fecha** | 16-10-2026 (actualizado el 06-12-2026) |
 
 Este manual explica **cómo está construido MicroLogist y cómo se instala, configura, despliega y mantiene**. Está pensado para quien desarrolla o administra el sistema: el equipo, la profesora o quien continúe el proyecto. No es el manual de usuario: no explica cómo usar las pantallas.
@@ -16,9 +16,9 @@ Se actualiza en cada entrega (sección 12). Lo que todavía no está decidido o 
 
 ## 1. Resumen del sistema
 
-MicroLogist es una aplicación web para pequeñas y medianas empresas de transporte de pasajeros: centraliza vehículos, conductores, turnos y documentos, y avisa por correo antes de que venzan los documentos.
+MicroLogist es una aplicación web para pequeñas y medianas empresas de transporte de pasajeros: centraliza vehículos, conductores, turnos y documentos, avisa por correo antes de que venzan los documentos y tiene un módulo opcional de ingresos.
 
-| Módulo | Estado al 22-11-2026 (según el [Product Backlog](JOA-08_Product_Backlog.md), sección 2) |
+| Módulo | Estado al 06-12-2026 (historias del [Product Backlog](JOA-08_Product_Backlog.md), sección 2) |
 |---|---|
 | Inicio y cierre de sesión, y separación de datos entre empresas (PB-01 a PB-03) | Terminado, con Supabase Auth ([SIM-02](SIM-02_Inicio_de_Sesion.md)) |
 | Vehículos: registrar, listar, buscar, editar, desactivar y reactivar (PB-04 a PB-07) | Terminado |
@@ -27,9 +27,9 @@ MicroLogist es una aplicación web para pequeñas y medianas empresas de transpo
 | Documentos con vencimiento, en su listado y en la ficha del vehículo y del conductor (PB-11 a PB-13) | Terminado (SIM-12) |
 | Datos de contacto de la empresa, "Mi empresa" (PB-14) | Terminado (SIM-12) |
 | Avisos por correo con Resend y Vercel Cron (PB-15 y PB-16) | Terminado: probado con un envío real en producción el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.md), sección 5) |
-| Turnos: asignar, ver por día, filtrar, editar y anular (PB-17 a PB-19) | Implementado para la defensa de título: reglas ([JOA-14](JOA-14_Reglas_Modulo_Turnos.md)), tabla (JOS-19), validación (JOA-51), acceso a datos (JOS-20) y pantallas (JOA-52). Falta probarlo con las dos empresas ficticias (SIM-15) |
-| Resumen de la flota en la pantalla de inicio (PB-20) | Implementado para la defensa de título: reglas ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)) y pantalla (JOS-21). Falta probarlo (SIM-15) |
-| Ingresos (PB-21 a PB-23) | Opcional: fuera de la entrega final |
+| Turnos: asignar, ver por día, filtrar, editar y anular (PB-17 a PB-19) | Terminado: reglas ([JOA-14](JOA-14_Reglas_Modulo_Turnos.md)), tabla (JOS-19), validación (JOA-51), acceso a datos (JOS-20) y pantallas (JOA-52). Probado el 03-12-2026 ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)) |
+| Resumen de la flota en la pantalla de inicio (PB-20) | Terminado: reglas ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)) y pantalla (JOS-21). Probado el 03-12-2026 (SIM-15) |
+| Ingresos (PB-21 a PB-23) | Terminado como módulo opcional, desactivado por defecto: cada empresa lo activa en Mi empresa (JOA-56). Probado el 06-12-2026 ([JOS-29](JOS-29_Pruebas_Modulo_Ingresos.md)) |
 
 La aplicación está publicada en `https://micrologist-equipo09.vercel.app` (sección 8.1). Los requisitos están en [JOA-01](JOA-01_Reglas_Modulo_Vehiculos.md), [JOA-05](JOA-05_Requisitos_No_Funcionales.md) y el [Product Backlog](JOA-08_Product_Backlog.md).
 
@@ -141,9 +141,11 @@ Aplicación/
 │   │   ├── conductores/          Igual que vehículos (/conductores)
 │   │   ├── documentos/           Igual que vehículos (/documentos)
 │   │   ├── turnos/               Vista del día y filtros (/turnos), asignar, editar y anular
-│   │   ├── empresa/              Mi empresa: datos de contacto (/empresa)
+│   │   ├── empresa/              Mi empresa: datos de contacto y módulo de ingresos (/empresa)
+│   │   ├── ingresos/             Módulo opcional (/ingresos): total por período, registrar, editar y anular
 │   │   ├── api/actividad/        La página avisa que sigue en uso (POST /api/actividad)
-│   │   └── api/avisos/           Proceso diario de avisos (GET /api/avisos, con CRON_SECRET)
+│   │   ├── api/avisos/           Proceso diario de avisos (GET /api/avisos, con CRON_SECRET)
+│   │   └── api/salud/            Revisión de la base para el monitor (GET /api/salud, sin sesión)
 │   ├── lib/
 │   │   ├── vehiculos.ts          Esquema Zod, tipos y formato de patente
 │   │   ├── vehiculos-datos.ts    Acceso a datos de vehículos (filtra por empresa)
@@ -159,7 +161,9 @@ Aplicación/
 │   │   ├── turnos-datos.ts       Acceso a datos de turnos (recibe la base; ver sección 2.2)
 │   │   ├── turnos-sesion.ts      Le pasa a turnos-datos.ts la base y la empresa de la sesión
 │   │   ├── resumen*.ts           Textos, enlaces y totales del resumen de la flota
+│   │   ├── ingresos*.ts          Esquema, período, datos y módulo de ingresos (como turnos)
 │   │   ├── avisos*.ts            Reglas y proceso diario de los avisos por correo
+│   │   ├── salud.ts              Revisión de la base para el monitor de disponibilidad
 │   │   ├── correo.ts             Envío con la API de Resend
 │   │   ├── rut.ts, fechas.ts     RUT chileno y fechas en hora de Chile
 │   │   └── prisma.ts             Cliente de Prisma para la aplicación
@@ -181,7 +185,7 @@ Aplicación/
 Convenciones:
 
 - **Nombres en español**, en el código y en la base de datos (`vehiculo`, `guardarVehiculo`). Código en camelCase; tablas y columnas en snake_case.
-- **Un módulo nuevo** (por ejemplo, ingresos) sigue el patrón de turnos: `src/lib/ingresos.ts` (esquema), `src/lib/ingresos-datos.ts` (acceso a datos, que recibe la base para probarlo con `tests/integracion/`) y `src/app/ingresos/` (pantallas y acciones).
+- **Un módulo nuevo** sigue el patrón de turnos, como se hizo con ingresos: `src/lib/ingresos.ts` (esquema), `src/lib/ingresos-datos.ts` (acceso a datos, que recibe la base para probarlo con `tests/integracion/`) y `src/app/ingresos/` (pantallas y acciones).
 - **Ramas y commits:** una rama por tarea (`jos-03-vehiculos-prisma`), commits que empiezan con el código de la tarea (`JOS-03: …`) y pull request revisado por otro integrante ([Definition of Done](SIM-05_Definition_of_Done.md)).
 
 ---
@@ -250,8 +254,8 @@ Reglas al cambiar el modelo:
 
 | Comando | Qué revisa |
 |---|---|
-| `npm test` | Pruebas automáticas con el runner de Node (`node --test`). Hoy son 148 en `tests/`: vehículos, conductores, Mi empresa, documentos y sus filtros, turnos, resumen de la flota, avisos, envío de correo, inicio de sesión, navegación, RUT, fechas y encabezados de seguridad. |
-| `npm run test:integracion` | Pruebas con la base de datos y con la aplicación levantada (72 en `tests/integracion/`: base de datos, turnos, resumen de la flota, avisos y aplicación). Usan el `.env`; las que necesitan la aplicación levantada o Supabase se saltan solas si faltan sus datos ([SIM-04](SIM-04_Plan_de_Pruebas.md), sección 6.6). |
+| `npm test` | Pruebas automáticas con el runner de Node (`node --test`). Hoy son 185 en `tests/`: vehículos, conductores, Mi empresa, documentos y sus filtros, turnos, resumen de la flota, ingresos, avisos, envío de correo, inicio de sesión, cierre por inactividad, navegación, salud de la base, RUT, fechas y encabezados de seguridad. |
+| `npm run test:integracion` | Pruebas con la base de datos y con la aplicación levantada (80 en `tests/integracion/`: base de datos, turnos, resumen de la flota, ingresos, avisos y aplicación). Usan el `.env`; las que necesitan la aplicación levantada o Supabase se saltan solas si faltan sus datos ([SIM-04](SIM-04_Plan_de_Pruebas.md), sección 6.6). |
 | `npm run test:rendimiento` | Tiempos de las consultas del listado y del proceso de avisos con 100 vehículos y 300 documentos ([SIM-04](SIM-04_Plan_de_Pruebas.md), sección 6.5). |
 | `npm run lint` | Reglas de ESLint de Next.js |
 | `npm run build` | Compila la aplicación; también revisa los tipos de TypeScript |
@@ -310,7 +314,7 @@ Implementados en [SIM-11](SIM-11_Alertas_por_Correo.md) (PB-15 y PB-16):
 ### 8.4 Operación diaria
 
 - **Registros de errores:** en desarrollo, en la terminal de `npm run dev`; en producción, en los logs de Vercel. Las acciones registran el error con `console.error` y al usuario le muestran un mensaje sin detalles.
-- **Monitoreo de disponibilidad:** **[POR CONFIRMAR]** (RNF-DIS-01).
+- **Monitoreo de disponibilidad (RNF-DIS-01):** desde el 05-12-2026, un monitor de UptimeRobot revisa `/login` cada 5 minutos y avisa por correo si no responde (CP-REN-05). `/login` no usa la base de datos, así que ese monitor no ve sus fallas: el 06-12-2026 respondía bien mientras las demás páginas fallaban por una migración sin aplicar (ERR-05). Por eso existe `GET /api/salud` (JOS-32): lee cada tabla con todas las columnas que espera la aplicación y responde 200 con `{"estado":"ok"}`, o 503 con `{"estado":"sin base"}` si la base no responde o le falta una columna. No pide sesión ni devuelve datos. Para usarla, se agrega en UptimeRobot un segundo monitor HTTP(s) a `https://micrologist-equipo09.vercel.app/api/salud`, cada 5 minutos **[POR CONFIRMAR: lo crea José]**. El de `/login` se deja como está, porque con él se mide CP-REN-05.
 - **Dependencias:** la GitHub Action ejecuta `npm audit --omit=dev --audit-level=high` en cada PR y falla si aparece una vulnerabilidad alta o crítica en las dependencias de producción (RNF-SEG-10).
 
 ---
@@ -325,6 +329,7 @@ Implementados en [SIM-11](SIM-11_Alertas_por_Correo.md) (PB-15 y PB-16):
 | La empresa se toma de la sesión y todas las consultas filtran por ella | `src/lib/sesion.ts` y los `src/lib/*-datos.ts` |
 | Validación en el servidor con Zod | `src/lib/vehiculos.ts`, `src/lib/conductores.ts`, `src/lib/documentos.ts`, `src/lib/turnos.ts`, `src/lib/empresa.ts` y los `acciones.ts` |
 | El proceso de avisos solo se ejecuta con la clave `CRON_SECRET`; sin ella responde 401 | `src/app/api/avisos/route.ts`, `src/lib/avisos.ts` |
+| La ruta del monitor (`/api/salud`) no pide sesión, pero no devuelve datos ni detalles del error: solo `ok` o `sin base`, sin caché | `src/app/api/salud/route.ts`, `src/lib/salud.ts` |
 | Las vistas previas de los PR usan la base de desarrollo, nunca la de producción | Variables de Preview en Vercel (sección 5.1) |
 | Patente y RUT del conductor únicos por empresa, garantizados por la base de datos | Restricciones `(empresa_id, patente)` y `(empresa_id, rut)` |
 | Un vehículo o un conductor no tiene dos turnos en la misma fecha y jornada, y un turno no usa un vehículo o conductor de otra empresa, aunque la aplicación tenga un error | Índices únicos parciales y claves foráneas compuestas de `turno` ([JOS-04](JOS-04_Modelo_de_Datos.md), sección 3.6) |
@@ -384,6 +389,8 @@ Implementados en [SIM-11](SIM-11_Alertas_por_Correo.md) (PB-15 y PB-16):
 | 0.2.3 | 20-11-2026 | ERR-03 (JOA-55): Next.js 16.4.6 y `effect` 3.22.5 forzado con `overrides`, porque Prisma 7.10.1 trae una versión vulnerable (secciones 3 y 9). |
 | 0.3 | 22-11-2026 | JOS-22: turnos (JOS-19, JOA-51, JOS-20 y JOA-52) y resumen de la flota en Inicio (JOS-21) en las secciones 1, 2, 4, 7 y 9. Acceso a datos que recibe la base y `contextoDeLaSesion()` (sección 2.2). Docker es solo para desarrollo y el despliegue es con GitHub Actions y Vercel (secciones 3 y 8). Pruebas de rendimiento en la sección 7 y el `overrides` de `effect` en las mejoras pendientes. |
 | 0.3.1 | 02-12-2026 | ERR-04: `cross-spawn` 7.1.2 por un aviso crítico (sección 9). |
+| 0.3.2 | 06-12-2026 | JOS-28: la sesión se cierra después de 40 minutos sin usar la aplicación, con la cookie de actividad firmada y la variable `SECRETO_SESION` (secciones 4, 5.1 y 9). |
+| 0.4 | 06-12-2026 | Módulo de ingresos (JOA-56) y estado de turnos y del resumen de la flota al día (secciones 1 y 4). JOS-32: ruta `/api/salud` para un monitor que también revise la base de datos (secciones 4, 8.4 y 9). Pruebas al día: 185 unitarias y 80 de integración (sección 7). |
 
 En cada entrega se actualizan las secciones 1, 5.1, 8 y 9, y se agrega una fila a esta tabla.
 
@@ -396,5 +403,6 @@ En cada entrega se actualizan las secciones 1, 5.1, 8 y 9, y se agrega una fila 
 - [x] Despliegue y operación con Vercel, Supabase y el servicio de correo, marcando lo pendiente (sección 8).
 - [x] Separado del manual de usuario y con historial para actualizarlo en cada entrega (sección 12).
 - [x] Turnos, resumen de la flota y Docker como entorno de desarrollo, para la defensa de título (JOS-22).
+- [x] Ingresos, cierre por inactividad y ruta de salud para el monitor (JOA-56, JOS-28 y JOS-32).
 - [ ] Aportes de Simón (inicio de sesión y plan de pruebas) y de Joaquín cuando correspondan.
 - [x] Revisión del equipo en el PR.

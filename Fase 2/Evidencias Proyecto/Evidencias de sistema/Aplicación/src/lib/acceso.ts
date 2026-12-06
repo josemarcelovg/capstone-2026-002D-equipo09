@@ -10,6 +10,9 @@ export const RUTA_LOGIN = "/login";
 // La llama Vercel Cron, que no tiene sesión: se protege con CRON_SECRET.
 export const RUTA_AVISOS = "/api/avisos";
 
+// La llama el monitor de disponibilidad, que no tiene sesión. No muestra datos (src/lib/salud.ts).
+export const RUTA_SALUD = "/api/salud";
+
 const esquemaCredenciales = z.object({
   correo: z
     .string({ error: "Ingresa tu correo." })
@@ -89,14 +92,15 @@ export function accesoDelEntorno() {
   });
 }
 
-// Decide si el proxy manda al login. Las acciones y la ruta de avisos revisan el acceso por su cuenta.
+// Decide si el proxy manda al login. Las acciones y la ruta de avisos revisan el acceso por su
+// cuenta, y la de salud no muestra datos.
 export function debeRedirigirAlLogin(solicitud: {
   ruta: string;
   conSesion: boolean;
   esAccion: boolean;
 }) {
   if (solicitud.conSesion || solicitud.esAccion) return false;
-  return ![RUTA_LOGIN, RUTA_AVISOS].some(
+  return ![RUTA_LOGIN, RUTA_AVISOS, RUTA_SALUD].some(
     (ruta) => solicitud.ruta === ruta || solicitud.ruta.startsWith(`${ruta}/`),
   );
 }

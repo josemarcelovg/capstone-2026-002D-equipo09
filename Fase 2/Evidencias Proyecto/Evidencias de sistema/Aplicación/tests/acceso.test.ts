@@ -134,3 +134,8 @@ test("deja pasar la ruta de los avisos, que se protege con CRON_SECRET (JOA-13),
   assert.equal(debeRedirigirAlLogin({ ruta: "/api/avisos-falso", conSesion: false, esAccion: false }), true);
   assert.equal(debeRedirigirAlLogin({ ruta: "/api/otra", conSesion: false, esAccion: false }), true);
 });
+
+test("deja pasar la ruta de salud del monitor, que no muestra datos, pero no otras parecidas", () => {
+  assert.equal(debeRedirigirAlLogin({ ruta: "/api/salud", conSesion: false, esAccion: false }), false);
+  assert.equal(debeRedirigirAlLogin({ ruta: "/api/saludable", conSesion: false, esAccion: false }), true);
+});
