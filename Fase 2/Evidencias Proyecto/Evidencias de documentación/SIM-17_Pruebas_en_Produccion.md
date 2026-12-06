@@ -5,10 +5,10 @@
 | **Tarea** | [SIM-17] Pruebas pendientes en producción: Lighthouse, tiempo de guardar, accesibilidad, otros navegadores y Outlook |
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | José Vargas y Joaquín Orellana |
-| **Estado** | En ejecución: CP-REN-02 y CP-COM-05 aprobados, el teclado de Inicio y Turnos aprobado (CP-USA-03), y Edge y Safari aprobados (CP-COM-04); faltan Lighthouse, Firefox y Chrome para Android |
-| **Fecha** | 03-12-2026 · actualizado el 05-12-2026 (Edge, Safari y Outlook, probados por José Vargas) |
+| **Estado** | En ejecución: CP-REN-02, CP-REN-03 y CP-COM-05 aprobados, el teclado de Inicio y Turnos aprobado (CP-USA-03), y Edge y Safari aprobados (CP-COM-04); faltan Lighthouse de CP-REN-01 y CP-USA-03, Firefox y Chrome para Android |
+| **Fecha** | 03-12-2026 · actualizado el 05-12-2026 (Edge, Safari y Outlook, probados por José Vargas) y el 06-12-2026 (CP-REN-03 con 100 vehículos) |
 
-Este documento registra los casos del [plan de pruebas](SIM-04_Plan_de_Pruebas.md) que solo se pueden medir en la versión publicada o con otros dispositivos: CP-REN-01, CP-REN-02, CP-USA-03, CP-COM-04 y CP-COM-05. Se miden en `https://micrologist-equipo09.vercel.app` con la cuenta de la Empresa A. Las capturas van en `Evidencias de sistema/Aplicación/Capturas`, con el nombre del caso (por ejemplo, `SIM-17_CP-REN-01_login_1.png`).
+Este documento registra los casos del [plan de pruebas](SIM-04_Plan_de_Pruebas.md) que solo se pueden medir en la versión publicada o con otros dispositivos: CP-REN-01, CP-REN-02, CP-REN-03, CP-USA-03, CP-COM-04 y CP-COM-05. Se miden en `https://micrologist-equipo09.vercel.app` con la cuenta de la Empresa A. Las capturas van en `Evidencias de sistema/Aplicación/Capturas`, con el nombre del caso (por ejemplo, `SIM-17_CP-REN-01_login_1.png`).
 
 ---
 
@@ -102,28 +102,66 @@ El correo se revisó en Gmail el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.
 
 ---
 
-## 6. Resultado
+## 6. CP-REN-03 · Vehículos con 100 vehículos en la empresa (meta: 2,5 s o menos para el contenido principal, y 1 s o menos para buscar y filtrar)
+
+**Cómo se midió**, la noche del 05 al 06-12-2026, con la cuenta de la Empresa A, en Chrome 158 del computador, en una ventana de incógnito:
+
+1. **Carga:** a las 23:11 del 05-12-2026 se ejecutó `prueba-100-vehiculos.sql` (JOS-27, [Base de datos](<../Evidencias de sistema/Base de datos/README.md>)) en Supabase > SQL Editor, en la base de producción. La comprobación del final dio activo 80, en_mantencion 10 e inactivo 10, con patentes RZ0001 a RZ0100 ([captura](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-REN-03_carga_100_vehiculos.png>)).
+2. **Contenido principal de `/vehiculos`:** Lighthouse 13.5.0, igual que en la sección 1 (*Navigation*, *Mobile* y solo *Performance*), con la sesión iniciada y "Clear storage" desmarcado. Se anotó el **Largest Contentful Paint** del informe de cada medición, guardado en JSON: a las 23:29, 23:32 y 23:32.
+3. **Búsqueda y filtros:** pestaña **Red**, filtro **Fetch/XHR**, sin limitar la red (*No throttling*) y con la vista de celular de DevTools (363 px de ancho). Se anotó la columna **Tiempo** de la solicitud `vehiculos?patente=…` que aparece al apretar "Buscar", con un filtro a la vez, entre las 23:58 del 05-12-2026 y las 00:42 del 06-12-2026.
+4. **Borrado:** al terminar se borraron los 100 vehículos. La comprobación dio 0 a las 00:49 del 06-12-2026 ([captura](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-REN-03_borrado.png>)).
+
+| Medición | 1 | 2 | 3 | Mediana | ¿Cumple? |
+|---|---|---|---|---|---|
+| Contenido principal de `/vehiculos` (LCP) | 2,31 s | 2,46 s | 1,34 s | 2,31 s | ✅ Sí |
+| Buscar la patente "RZ00" ([captura](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-REN-03_busqueda_rz00.png>)) | 611 ms | 450 ms | 614 ms | 611 ms | ✅ Sí |
+| Estado "En mantención" ([captura](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-REN-03_filtro_en_mantencion.png>)) | 388 ms | 362 ms | 340 ms | 362 ms | ✅ Sí |
+| "Incluir inactivos" ([captura](<../Evidencias de sistema/Aplicación/Capturas/SIM-17_CP-REN-03_filtro_incluir_inactivos.png>)) | 388 ms | 431 ms | 418 ms | 418 ms | ✅ Sí |
+
+**Observaciones:**
+
+- **El contenido principal fue el texto bajo el título** ("Registra y controla los vehículos de tu empresa."), no la lista de vehículos. Lighthouse decide por su cuenta cuál es el contenido principal.
+- **Mediciones anteriores del contenido principal:** antes de las tres de la tabla se hicieron 5, desde las 23:21, pero esos informes se cerraron sin guardarlos. En dos alcanzó a verse el LCP: 2,5 s en naranjo (o sea, algo más de 2,5 s, porque Lighthouse redondea) y 2,3 s. De las otras tres solo quedó el puntaje de rendimiento: 94, 90 y 96. Por eso se repitieron las tres mediciones, esta vez guardando cada informe. De esas tres no hay captura; los valores salen de los informes en JSON.
+- **Búsquedas con más de un filtro:** algunas búsquedas se hicieron sin querer con dos o tres filtros a la vez. No cuentan para la tabla, pero se anotan todas:
+
+  | Filtros | Tiempos |
+  |---|---|
+  | "RZ00" y "En mantención" | 333 y 505 ms |
+  | "En mantención" e "Incluir inactivos" | 480 ms |
+  | "RZ00" e "Incluir inactivos" | 1,29 s, 408 ms y 427 ms |
+  | "RZ00", Estado "Inactivo" e "Incluir inactivos" | 979, 392, 308, 317 y 433 ms |
+
+  La única sobre 1 s fue la primera de "RZ00" con "Incluir inactivos" (1,29 s). Al repetirla dos veces tardó 408 y 427 ms, y la mediana de las tres es 427 ms.
+- **El script de borrar no funcionó en el SQL Editor:** `prueba-100-vehiculos-borrar.sql` se detuvo en el primer borrado con el error 42P01, porque la tabla temporal `vehiculos_prueba` ya no existía. Al parecer, el SQL Editor no mantuvo juntos el `begin` y el `commit`, y la tabla, que se borra al terminar la transacción, desapareció apenas se creó. Los vehículos se borraron con una consulta equivalente sin tabla temporal: las mismas condiciones (Empresa A, patente RZ con 4 números y la observación de la prueba) y el mismo orden (avisos, documentos, turnos y vehículos). Queda para que José revise el script (JOS-27).
+
+---
+
+## 7. Resultado
 
 | Caso | Estado |
 |---|---|
 | CP-REN-01 | ⏳ Pendiente |
 | CP-REN-02 | ✅ Aprobado: 1,16 s como máximo al registrar y 0,84 s al editar (sección 2) |
+| CP-REN-03 | ✅ Aprobado con 100 vehículos: contenido principal de `/vehiculos` en 2,31 s, y buscar y filtrar en 611 ms como máximo (medianas, sección 6) |
 | CP-USA-03 (Lighthouse y teclado en Inicio y Turnos) | 🟡 Teclado aprobado en Inicio y Turnos (sección 3); falta Lighthouse |
 | CP-COM-04 | 🟡 Edge, Safari y Safari para iPhone aprobados (sección 4); faltan Firefox y Chrome para Android |
 | CP-COM-05 (Outlook) | ✅ Aprobado: completo y legible en Outlook, en el computador y en el celular (sección 5) |
 
-CP-REN-02, CP-COM-05 y los avances de CP-USA-03 y CP-COM-04 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
+CP-REN-02, CP-REN-03, CP-COM-05 y los avances de CP-USA-03 y CP-COM-04 ya están en SIM-04 (secciones 6 y 9). Los demás estados se copian cuando estén las mediciones.
 
 ---
 
-## 7. Checklist de SIM-17
+## 8. Checklist de SIM-17
 
-- [x] Pasos y tablas de cada caso (secciones 1 a 5).
+- [x] Pasos y tablas de cada caso (secciones 1 a 6).
 - [x] Tiempo de guardar (CP-REN-02) y recorrido con el teclado de Inicio y Turnos (CP-USA-03), el 03-12-2026 (secciones 2 y 3).
 - [x] Edge y Safari (CP-COM-04) y Outlook (CP-COM-05), revisados por José Vargas el 05-12-2026 (secciones 4 y 5).
+- [x] CP-REN-03 con 100 vehículos, la noche del 05 al 06-12-2026, con sus capturas (sección 6).
 - [ ] Lighthouse (CP-REN-01 y CP-USA-03), y Firefox y Chrome para Android (CP-COM-04), con sus capturas.
 - [x] Vehículos SIMR-01 a SIMR-05 desactivados.
+- [x] Los 100 vehículos de prueba de CP-REN-03 borrados (sección 6).
 - [x] CP-REN-02 y el avance de CP-USA-03 al día en SIM-04.
 - [x] CP-COM-05 y el avance de CP-COM-04 al día en SIM-04.
+- [x] CP-REN-03 al día en SIM-04.
 - [ ] Los demás estados al día en SIM-04.
 - [ ] Revisión de José y Joaquín en el PR.
