@@ -5,7 +5,10 @@ import { vehiculosParaIngresos } from "@/lib/ingresos-datos";
 import { contextoDeIngresos } from "@/lib/ingresos-sesion";
 import { IngresoForm } from "../ingreso-form";
 
-export const metadata: Metadata = { title: "Registrar ingreso" };
+// Con el módulo desactivado, la pestaña también dice "No encontrado".
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await contextoDeIngresos()) ? "Registrar ingreso" : "No encontrado" };
+}
 
 export default async function PaginaNuevoIngreso() {
   const contexto = await contextoDeIngresos();

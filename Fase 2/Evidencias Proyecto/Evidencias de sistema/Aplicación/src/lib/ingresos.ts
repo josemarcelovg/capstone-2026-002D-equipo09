@@ -154,9 +154,12 @@ export function totalDeIngresos(ingresos: { monto: number; anulado: boolean }[])
   return ingresos.reduce((total, ingreso) => (ingreso.anulado ? total : total + ingreso.monto), 0);
 }
 
-// "3 ingresos", "1 ingreso".
-export function textoCantidad(cantidad: number) {
-  return cantidad === 1 ? "1 ingreso" : `${cantidad} ingresos`;
+// "3 ingresos", "1 ingreso". Si en el período hay anulados, también se cuentan aparte, para que
+// "0 ingresos" no confunda cuando la lista muestra un anulado: "0 ingresos (1 anulado)".
+export function textoCantidad(cantidad: number, anulados = 0) {
+  const ingresos = cantidad === 1 ? "1 ingreso" : `${cantidad} ingresos`;
+  if (anulados <= 0) return ingresos;
+  return `${ingresos} (${anulados === 1 ? "1 anulado" : `${anulados} anulados`})`;
 }
 
 // Confirmación antes de anular (JOA-56, sección 3.3).

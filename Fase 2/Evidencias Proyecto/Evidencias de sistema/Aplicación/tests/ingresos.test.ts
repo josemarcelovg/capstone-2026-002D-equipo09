@@ -165,6 +165,13 @@ test("el total suma solo los ingresos que no están anulados (PB-23, criterio 1)
   assert.equal(textoCantidad(12), "12 ingresos");
 });
 
+test("los anulados del período se cuentan aparte", () => {
+  assert.equal(textoCantidad(0, 1), "0 ingresos (1 anulado)");
+  assert.equal(textoCantidad(3, 2), "3 ingresos (2 anulados)");
+  assert.equal(textoCantidad(1, 1), "1 ingreso (1 anulado)");
+  assert.equal(textoCantidad(2, 0), "2 ingresos");
+});
+
 test("los montos se muestran en pesos chilenos con punto de miles", () => {
   assert.equal(formatearPesos(150000), "$150.000");
   assert.equal(formatearPesos(1250000), "$1.250.000");
