@@ -10,7 +10,13 @@ import {
   validarCredenciales,
   type ErroresAcceso,
 } from "@/lib/acceso";
-import { COOKIE_ACTIVIDAD, opcionesCookieActividad } from "@/lib/inactividad";
+import {
+  COOKIE_ACTIVIDAD,
+  idDeSesionDelToken,
+  opcionesCookieActividad,
+  secretoDeActividad,
+  valorCookieActividad,
+} from "@/lib/inactividad";
 import { prisma } from "@/lib/prisma";
 import { crearClienteSupabase } from "@/lib/supabase";
 
@@ -30,6 +36,7 @@ export async function iniciarSesion(
   const acceso = accesoDelEntorno();
   if (acceso.modo !== "supabase") return { errores: { general: ERROR_GENERAL }, correo };
 
+  let cookieActividad: string;
   try {
     const supabase = await crearClienteSupabase(acceso.url, acceso.clave);
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -53,15 +60,25 @@ export async function iniciarSesion(
         correo,
       };
     }
+
+    // Desde aquí corren los 40 minutos sin uso que cierran la sesión (src/lib/inactividad.ts).
+    // La cookie va firmada y atada a esta sesión.
+    const sesion = idDeSesionDelToken(data.session.access_token);
+    const secreto = secretoDeActividad(process.env);
+    if (!sesion || !secreto) {
+      console.error("No se pudo firmar la cookie de actividad: falta la sesión o la clave.");
+      await supabase.auth.signOut({ scope: "local" });
+      return { errores: { general: ERROR_GENERAL }, correo };
+    }
+    cookieActividad = await valorCookieActividad(sesion, Date.now(), secreto);
   } catch (error) {
     console.error(error);
     return { errores: { general: ERROR_GENERAL }, correo };
   }
 
-  // Desde aquí corren los 40 minutos sin uso que cierran la sesión (src/lib/inactividad.ts).
   (await cookies()).set(
     COOKIE_ACTIVIDAD,
-    String(Date.now()),
+    cookieActividad,
     opcionesCookieActividad(process.env.NODE_ENV === "production"),
   );
   revalidatePath("/", "layout");
