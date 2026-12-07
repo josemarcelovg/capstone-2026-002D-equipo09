@@ -14,7 +14,7 @@ import { hayDocumentos, listarDocumentos } from "@/lib/documentos-datos";
 import { formatearFecha, hoyEnChile } from "@/lib/fechas";
 import { Encabezado, MensajeExito } from "../../encabezado";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CONTROL, TARJETA } from "../../estilos";
-import { IconoDocumento, IconoFlecha, IconoMas } from "../../iconos";
+import { IconoDescarga, IconoDocumento, IconoFlecha, IconoMas } from "../../iconos";
 import { BARRA_ESTADO } from "../../insignia";
 import { IconoEstadoDocumento, InsigniaVencimiento, tonoDocumento } from "../insignia-estado";
 
@@ -66,6 +66,12 @@ export default async function PaginaDocumentos({ searchParams }: PageProps<"/doc
 
   const documentos = await listarDocumentos({ estado, tipo, incluirInactivos });
   const sinRegistros = documentos.length === 0 && !(await hayDocumentos());
+  // La descarga lleva los mismos filtros que la pantalla.
+  const filtros = new URLSearchParams();
+  if (estado) filtros.set("estado", estado);
+  if (tipo) filtros.set("tipo", tipo);
+  if (incluirInactivos) filtros.set("inactivos", "1");
+  const enlaceExportar = `/documentos/exportar${filtros.size > 0 ? `?${filtros}` : ""}`;
 
   return (
     <>
@@ -73,6 +79,13 @@ export default async function PaginaDocumentos({ searchParams }: PageProps<"/doc
         titulo="Documentos"
         descripcion="Controla los vencimientos de los documentos de tus vehículos y conductores."
       >
+        {!sinRegistros && (
+          // Descarga directa (no es una página), por eso es un <a> y no un <Link>.
+          <a href={enlaceExportar} className={BOTON_SECUNDARIO} download>
+            <IconoDescarga className="size-4" />
+            Exportar a Excel
+          </a>
+        )}
         <Link href="/documentos/nuevo" className={BOTON_PRINCIPAL}>
           <IconoMas className="size-4" />
           Registrar documento

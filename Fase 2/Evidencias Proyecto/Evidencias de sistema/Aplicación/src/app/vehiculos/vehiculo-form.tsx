@@ -5,6 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 import { useEffect, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { llamarAlServidor, SIN_CONEXION } from "@/lib/guardado";
 import {
+  DESCRIPCION_ESTADO,
   ETIQUETA_ESTADO,
   ETIQUETA_TIPO,
   TIPOS,
@@ -166,6 +167,7 @@ export function VehiculoForm({
               <option value="activo">{ETIQUETA_ESTADO.activo}</option>
               <option value="en_mantencion">{ETIQUETA_ESTADO.en_mantencion}</option>
             </select>
+            <p className="mt-1 text-xs text-stone-600">{DESCRIPCION_ESTADO.en_mantencion}</p>
           </Campo>
         )}
 

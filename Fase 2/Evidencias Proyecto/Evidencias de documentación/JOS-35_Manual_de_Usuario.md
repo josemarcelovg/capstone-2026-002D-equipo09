@@ -39,7 +39,7 @@ Cada empresa ve **solo sus propios datos**. Nadie de otra empresa puede ver ni c
 
 Si el correo o la contraseña están mal, aparece **"Correo o contraseña incorrectos."**. El mensaje no dice cuál de los dos está mal, para proteger las cuentas. Si te equivocas muchas veces seguidas, la aplicación pide esperar unos minutos antes de intentarlo otra vez.
 
-**¿No tienes cuenta o no recuerdas la contraseña?** Pídesela al administrador de tu empresa, como dice la misma pantalla.
+**¿No tienes cuenta o no recuerdas la contraseña?** Escríbele al equipo de MicroLogist, como dice la misma pantalla: crea la cuenta de tu empresa o te ayuda a restablecer la contraseña.
 
 ### 2.2 Cerrar sesión
 
@@ -85,6 +85,8 @@ Es la primera pantalla después de iniciar sesión. Muestra:
 - **Documentos:** cuántos están **Vencidos** y cuántos **Por vencer**, y si alguno vence hoy.
 
 Cada fila se puede apretar: abre la lista correspondiente ya filtrada. Por ejemplo, **Vencidos** abre Documentos mostrando solo los vencidos.
+
+Bajo los vehículos, **¿Qué significa cada estado?** lo explica: **Activo** está en operación y se asigna a turnos; **En mantención** está en el taller o en panne y no se asigna hasta que vuelva a estar activo; **Inactivo** ya no opera (vendido o dado de baja), no recibe avisos y se guarda su historial.
 
 ---
 
@@ -191,6 +193,8 @@ Cuando renuevas un documento (por ejemplo, la nueva revisión técnica), **no re
 
 La lista se puede filtrar por **estado** (Vigentes, Por vencer, Vencidos o Todos), por **tipo de documento** y por **a quién pertenece** (vehículo o conductor).
 
+**Exportar a Excel** descarga la lista con los mismos filtros, con el estado y los días que faltan o que pasaron. Sirve para acreditar los documentos ante un cliente o en una fiscalización.
+
 ---
 
 ## 8. Avisos por correo
@@ -216,12 +220,14 @@ Un turno dice **qué vehículo sale, con qué conductor, qué día y en qué jor
 
 Entra a **Turnos**. Se muestra el día de hoy, separado por jornada. Con **Cambiar de día** eliges otra fecha. Una jornada sin turnos dice **"Sin turnos en esta jornada."**.
 
-Si el vehículo o el conductor de un turno ya no está activo, la tarjeta lo marca en rojo (por ejemplo, **Conductor inactivo**), para que reemplaces el turno a tiempo.
+Si el vehículo o el conductor de un turno ya no está activo, la tarjeta lo marca en rojo (por ejemplo, **Conductor inactivo**), para que reemplaces el turno a tiempo. También avisa **Vehículo con documentos vencidos** o **Conductor con documentos vencidos** si en la fecha del turno alguno de sus documentos ya venció.
+
+**Planilla para imprimir** muestra los turnos del día con el teléfono de cada conductor, los avisos y una columna en blanco para anotar la salida. Con **Imprimir** la sacas en papel o la guardas en PDF, para tenerla aunque se corte internet.
 
 ### 9.2 Asignar un turno
 
 1. Aprieta **Asignar turno**.
-2. Elige la **fecha**, la **Jornada**, el **Vehículo** y el **Conductor**. Solo aparecen los vehículos y conductores activos, y se marcan los que ya tienen un turno en esa fecha y jornada.
+2. Elige la **fecha**, la **Jornada**, el **Vehículo** y el **Conductor**. Solo aparecen los vehículos y conductores activos, y se marcan los que ya tienen un turno en esa fecha y jornada y los que tienen **documentos vencidos** en esa fecha. Si eliges uno con documentos vencidos aparece un aviso en amarillo: puedes asignarlo igual, pero revisa sus documentos antes de que salga.
 3. Aprieta **Asignar turno**. Aparece **"Turno asignado correctamente."**.
 
 Un mismo vehículo, o un mismo conductor, no puede tener dos turnos en la misma fecha y jornada: si lo intentas, el campo se marca en rojo y no se guarda.
@@ -276,7 +282,7 @@ Para quitarlo, aprieta **Desactivar** y confirma. **Desactivarlo no borra los in
 
 ![Ingresos del mes en curso con su total](<../Evidencias de sistema/Aplicación/Capturas/41-ingresos-mes-en-curso.png>)
 
-Por defecto se ve el **mes en curso hasta hoy**. Con **Desde** y **Hasta** eliges otro período, de hasta 366 días, y puedes filtrar por **vehículo**. Arriba se muestra el **total del período** y cuántos ingresos hay.
+Por defecto se ve el **mes en curso hasta hoy**. Con **Desde** y **Hasta** eliges otro período, de hasta 366 días, y puedes filtrar por **vehículo**. Arriba se muestra el **total del período** y cuántos ingresos hay. **Exportar a Excel** descarga los ingresos del período, con el total al final.
 
 ### 11.4 Corregir o anular un ingreso
 
@@ -289,7 +295,7 @@ Abre el ingreso para **corregirlo** y aprieta **Guardar cambios**. Si se registr
 | Lo que ves | Qué hacer |
 |---|---|
 | Un campo marcado en rojo con un mensaje | Corrige ese dato y vuelve a guardar. Lo demás que escribiste se conserva. |
-| "Correo o contraseña incorrectos." | Revisa que estén bien escritos. Si no recuerdas la contraseña, pídesela al administrador. |
+| "Correo o contraseña incorrectos." | Revisa que estén bien escritos. Si no recuerdas la contraseña, escríbele al equipo de MicroLogist. |
 | "Tu sesión se cerró porque pasaron 40 minutos…" | Inicia sesión de nuevo. Lo que ya habías guardado está a salvo. |
 | "No encontrado" | La dirección no existe, el registro es de otra empresa o el módulo está desactivado. Usa el enlace para volver. |
 | Un aviso de que no se pudo conectar o guardar | Revisa tu conexión a internet y vuelve a intentarlo en unos minutos. La aplicación no muestra detalles técnicos y no pierde lo que escribiste. |
@@ -322,6 +328,7 @@ No. Cada empresa ve solo lo suyo, y eso se comprobó en las pruebas con dos empr
 |---|---|---|
 | 1.0 | 06-12-2026 | Primera versión: todas las pantallas del sistema publicado, con turnos, resumen de la flota e ingresos. |
 | 1.1 | 06-12-2026 | Formulario de vehículos (JOS-37): el cursor parte en Patente, los ejemplos de Marca y Modelo dicen "Ej.:" y el mensaje de la patente explica el formato. |
+| 1.2 | 07-12-2026 | Mejoras de la prueba con usuarios (SIM-16): aviso de documentos vencidos en turnos, planilla para imprimir, exportar a Excel documentos e ingresos, qué significa cada estado del vehículo y a quién escribir si no tienes cuenta o contraseña. |
 
 ---
 

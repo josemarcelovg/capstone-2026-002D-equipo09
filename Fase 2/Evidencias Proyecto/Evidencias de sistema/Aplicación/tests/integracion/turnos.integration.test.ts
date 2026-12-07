@@ -127,6 +127,69 @@ async function errores(guardar: Promise<unknown>) {
 }
 
 describe("Acceso a datos de turnos", { skip: sinBase }, () => {
+  test("SIM-16 · avisa los documentos vencidos en la fecha de cada turno, en la vista, el filtro y las opciones", async () => {
+    await sinGuardar(async (tx) => {
+      const { contexto, bus, van, pedro, maria } = await empresaConFlota(tx, "Empresa A");
+      const documento = (datos: { vehiculoId?: string; conductorId?: string; tipo: "soap" | "licencia_conducir"; vence: string }) =>
+        tx.documento.create({
+          data: {
+            empresaId: contexto.empresaId,
+            tipo: datos.tipo,
+            vehiculoId: datos.vehiculoId,
+            conductorId: datos.conductorId,
+            fechaVencimiento: fechaParaBase(datos.vence),
+          },
+        });
+      // El SOAP del bus vence mañana: sirve mañana, pero no pasado mañana.
+      await documento({ vehiculoId: bus.id, tipo: "soap", vence: dia(1) });
+      // La licencia de Pedro venció ayer.
+      await documento({ conductorId: pedro.id, tipo: "licencia_conducir", vence: dia(-1) });
+
+      await crearTurno(contexto, datos({ fecha: dia(1), vehiculoId: bus.id, conductorId: maria.id }));
+      await crearTurno(contexto, datos({ fecha: dia(2), vehiculoId: bus.id, conductorId: pedro.id }));
+      await crearTurno(contexto, datos({ fecha: dia(2), jornada: "tarde", vehiculoId: van.id, conductorId: maria.id }));
+
+      const manana = await turnosDelDia(contexto, dia(1));
+      assert.deepEqual(
+        manana.map((turno) => [turno.vehiculo.documentosVencidos, turno.conductor.documentosVencidos]),
+        [[false, false]],
+      );
+      const pasado = await turnosDelDia(contexto, dia(2));
+      assert.deepEqual(
+        pasado.map((turno) => [turno.vehiculo.patente, turno.vehiculo.documentosVencidos, turno.conductor.documentosVencidos]),
+        [
+          ["BBCD12", true, true],
+          ["FGHJ34", false, false],
+        ],
+      );
+      // El filtro desde hoy calcula cada turno con su propia fecha.
+      const delBus = await turnosDesdeHoy(contexto, { vehiculoId: bus.id });
+      assert.deepEqual(
+        delBus.map((turno) => [turno.fecha, turno.vehiculo.documentosVencidos]),
+        [
+          [dia(1), false],
+          [dia(2), true],
+        ],
+      );
+      // La planilla y la ficha traen el RUT y el teléfono del conductor.
+      assert.equal(pasado[0].conductor.rut, "11111111-1");
+      assert.equal(pasado[0].conductor.telefono, "+56900000001");
+
+      // Las opciones del formulario avisan según la fecha elegida; sin fecha, según hoy.
+      const opciones = (fecha?: string) => opcionesDeTurno(contexto, { fecha, jornada: "noche" });
+      const vencidos = ({ vehiculos, conductores }: Awaited<ReturnType<typeof opciones>>) => [
+        vehiculos.filter((opcion) => opcion.documentosVencidos).map((opcion) => opcion.patente),
+        conductores.filter((opcion) => opcion.documentosVencidos).map((opcion) => opcion.nombre),
+      ];
+      assert.deepEqual(vencidos(await opciones(dia(1))), [[], ["Pedro Soto"]]);
+      assert.deepEqual(vencidos(await opciones(dia(2))), [["BBCD12"], ["Pedro Soto"]]);
+      assert.deepEqual(vencidos(await opciones()), [[], ["Pedro Soto"]]);
+
+      // Es un aviso: el turno con documentos vencidos se guardó igual.
+      assert.equal(await tx.turno.count({ where: { empresaId: contexto.empresaId } }), 3);
+    });
+  });
+
   test("PB-17 · crear guarda el turno, y la vista del día lo muestra por jornada con los anulados (JOA-14, criterios 1 y 5)", async () => {
     await sinGuardar(async (tx) => {
       const { contexto, bus, van, pedro, maria } = await empresaConFlota(tx, "Empresa A");

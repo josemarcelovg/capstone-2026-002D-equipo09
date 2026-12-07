@@ -81,7 +81,7 @@ export function FormularioLogin() {
         {enviando ? "Ingresando…" : "Ingresar"}
       </button>
       <p className="mt-3 text-center text-xs text-stone-500">
-        ¿Olvidaste tu contraseña? Pídele al administrador de tu empresa que la restablezca.
+        ¿Olvidaste tu contraseña? Escríbele al equipo de MicroLogist y te ayudamos a restablecerla.
       </p>
     </form>
   );

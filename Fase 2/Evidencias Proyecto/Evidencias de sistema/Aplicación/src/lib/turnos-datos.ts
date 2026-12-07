@@ -16,7 +16,7 @@ import type { Estado as EstadoVehiculo } from "./vehiculos.ts";
 // Reciben la base, la empresa y la fecha de hoy para poder probarlas con la base de datos;
 // la app las llama con contextoDeTurnos() (turnos-sesion.ts), que toma la empresa de la sesión.
 
-type BaseDeDatos = Pick<Prisma.TransactionClient, "turno" | "vehiculo" | "conductor">;
+type BaseDeDatos = Pick<Prisma.TransactionClient, "turno" | "vehiculo" | "conductor" | "documento">;
 
 export type ContextoTurnos = { db: BaseDeDatos; empresaId: string; hoy: string };
 
@@ -26,8 +26,22 @@ export type Turno = {
   jornada: Jornada;
   anulado: boolean;
   motivoAnulacion: string | null;
-  vehiculo: { id: string; patente: string; numeroInterno: string | null; estado: EstadoVehiculo };
-  conductor: { id: string; nombre: string; activo: boolean };
+  // documentosVencidos: tiene algún documento vencido en la fecha del turno (aviso, no bloquea).
+  vehiculo: {
+    id: string;
+    patente: string;
+    numeroInterno: string | null;
+    estado: EstadoVehiculo;
+    documentosVencidos: boolean;
+  };
+  conductor: {
+    id: string;
+    nombre: string;
+    rut: string;
+    telefono: string;
+    activo: boolean;
+    documentosVencidos: boolean;
+  };
 };
 
 const CAMPOS = {
@@ -37,13 +51,64 @@ const CAMPOS = {
   anulado: true,
   motivoAnulacion: true,
   vehiculo: { select: { id: true, patente: true, numeroInterno: true, estado: true } },
-  conductor: { select: { id: true, nombre: true, activo: true } },
+  conductor: { select: { id: true, nombre: true, rut: true, telefono: true, activo: true } },
 } satisfies Prisma.TurnoSelect;
 
 type Fila = Prisma.TurnoGetPayload<{ select: typeof CAMPOS }>;
 
-function aTurno({ fecha, ...turno }: Fila): Turno {
-  return { ...turno, fecha: fechaDesdeBase(fecha) };
+type Vencimientos = { vehiculoId: string | null; conductorId: string | null; fechaVencimiento: Date }[];
+
+// Documentos de esos vehículos y conductores que vencen antes de la fecha más lejana pedida.
+// Un documento que vence el mismo día del turno todavía sirve ese día (como en "Documentos").
+async function vencimientosAntesDe(
+  { db, empresaId }: Pick<ContextoTurnos, "db" | "empresaId">,
+  { vehiculoIds, conductorIds }: { vehiculoIds: string[]; conductorIds: string[] },
+  fechaMaxima: string,
+): Promise<Vencimientos> {
+  if (vehiculoIds.length === 0 && conductorIds.length === 0) return [];
+  return db.documento.findMany({
+    where: {
+      empresaId,
+      fechaVencimiento: { lt: fechaParaBase(fechaMaxima) },
+      OR: [{ vehiculoId: { in: vehiculoIds } }, { conductorId: { in: conductorIds } }],
+    },
+    select: { vehiculoId: true, conductorId: true, fechaVencimiento: true },
+  });
+}
+
+// ¿Tiene ese vehículo o conductor algún documento vencido en esa fecha?
+function vencidoEn(vencimientos: Vencimientos, dueno: { vehiculoId: string } | { conductorId: string }, fecha: string) {
+  const limite = fechaParaBase(fecha).getTime();
+  return vencimientos.some(
+    (documento) =>
+      documento.fechaVencimiento.getTime() < limite &&
+      ("vehiculoId" in dueno ? documento.vehiculoId === dueno.vehiculoId : documento.conductorId === dueno.conductorId),
+  );
+}
+
+// Convierte las filas y marca los vehículos y conductores con documentos vencidos en la fecha
+// de cada turno (aviso pedido en la prueba con usuarios, SIM-16).
+async function aTurnos(contexto: Pick<ContextoTurnos, "db" | "empresaId">, filas: Fila[]): Promise<Turno[]> {
+  if (filas.length === 0) return [];
+  const fechas = filas.map((fila) => fechaDesdeBase(fila.fecha));
+  const vencimientos = await vencimientosAntesDe(
+    contexto,
+    {
+      vehiculoIds: [...new Set(filas.map((fila) => fila.vehiculo.id))],
+      conductorIds: [...new Set(filas.map((fila) => fila.conductor.id))],
+    },
+    fechas.reduce((mayor, fecha) => (fecha > mayor ? fecha : mayor)),
+  );
+  return filas.map(({ vehiculo, conductor, ...turno }, indice) => {
+    const fecha = fechas[indice];
+    return {
+      ...turno,
+      // Reemplaza la fecha de la base (Date) por el texto AAAA-MM-DD.
+      fecha,
+      vehiculo: { ...vehiculo, documentosVencidos: vencidoEn(vencimientos, { vehiculoId: vehiculo.id }, fecha) },
+      conductor: { ...conductor, documentosVencidos: vencidoEn(vencimientos, { conductorId: conductor.id }, fecha) },
+    };
+  });
 }
 
 // Por fecha, jornada (mañana, tarde y noche) y patente.
@@ -77,14 +142,15 @@ export class TurnoNoValidoError extends Error {
 export class TurnoNoModificableError extends Error {}
 
 // Turnos de un día, incluidos los anulados, que se muestran tachados.
-export async function turnosDelDia({ db, empresaId }: ContextoTurnos, fecha: string): Promise<Turno[]> {
+export async function turnosDelDia(contexto: ContextoTurnos, fecha: string): Promise<Turno[]> {
+  const { db, empresaId } = contexto;
   if (!esFechaValida(fecha)) return [];
   const filas = await db.turno.findMany({
     where: { empresaId, fecha: fechaParaBase(fecha) },
     select: CAMPOS,
     orderBy: ORDEN_TURNOS,
   });
-  return filas.map(aTurno);
+  return aTurnos(contexto, filas);
 }
 
 export type FiltroTurnos = {
@@ -95,9 +161,10 @@ export type FiltroTurnos = {
 
 // Turnos desde hoy, de un vehículo o de un conductor. "Ocultar anulados" viene marcado por defecto.
 export async function turnosDesdeHoy(
-  { db, empresaId, hoy }: ContextoTurnos,
+  contexto: ContextoTurnos,
   { vehiculoId, conductorId, incluirAnulados = false }: FiltroTurnos,
 ): Promise<Turno[]> {
+  const { db, empresaId, hoy } = contexto;
   if ([vehiculoId, conductorId].some((id) => id !== undefined && !UUID.test(id))) return [];
   const filas = await db.turno.findMany({
     where: {
@@ -110,13 +177,13 @@ export async function turnosDesdeHoy(
     select: CAMPOS,
     orderBy: ORDEN_TURNOS,
   });
-  return filas.map(aTurno);
+  return aTurnos(contexto, filas);
 }
 
-export async function obtenerTurno({ db, empresaId }: ContextoTurnos, id: string): Promise<Turno | null> {
+export async function obtenerTurno(contexto: ContextoTurnos, id: string): Promise<Turno | null> {
   if (!UUID.test(id)) return null;
-  const fila = await db.turno.findFirst({ where: { id, empresaId }, select: CAMPOS });
-  return fila && aTurno(fila);
+  const fila = await contexto.db.turno.findFirst({ where: { id, empresaId: contexto.empresaId }, select: CAMPOS });
+  return fila && (await aTurnos(contexto, [fila]))[0];
 }
 
 // Turnos desde hoy que no están anulados. Se muestran al confirmar la desactivación de un
@@ -199,7 +266,7 @@ export async function crearTurno(contexto: ContextoTurnos, datos: DatosTurno): P
       data: { ...datosParaBase(datos), empresaId: contexto.empresaId },
       select: CAMPOS,
     });
-    return aTurno(fila);
+    return (await aTurnos(contexto, [fila]))[0];
   } catch (error) {
     // Alguien asignó el mismo vehículo o conductor al mismo tiempo: se muestra el mensaje del campo.
     if (codigoPrisma(error) === "P2002") await revisarAsignacion(contexto, datos);
@@ -236,7 +303,7 @@ export async function actualizarTurno(
       data: datosParaBase(datos),
       select: CAMPOS,
     });
-    return aTurno(fila);
+    return (await aTurnos(contexto, [fila]))[0];
   } catch (error) {
     if (codigoPrisma(error) === "P2025") return null;
     if (codigoPrisma(error) === "P2002") await revisarAsignacion(contexto, datos, actual);
@@ -259,7 +326,7 @@ export async function anularTurno(
       data: { anulado: true, motivoAnulacion: motivo },
       select: CAMPOS,
     });
-    return aTurno(fila);
+    return (await aTurnos(contexto, [fila]))[0];
   } catch (error) {
     if (codigoPrisma(error) === "P2025") return null;
     throw error;
@@ -267,14 +334,21 @@ export async function anularTurno(
 }
 
 export type OpcionesTurno = {
-  vehiculos: { id: string; patente: string; numeroInterno: string | null; activo: boolean; ocupado: boolean }[];
-  conductores: { id: string; nombre: string; rut: string; activo: boolean; ocupado: boolean }[];
+  vehiculos: {
+    id: string;
+    patente: string;
+    numeroInterno: string | null;
+    activo: boolean;
+    ocupado: boolean;
+    documentosVencidos: boolean;
+  }[];
+  conductores: { id: string; nombre: string; rut: string; activo: boolean; ocupado: boolean; documentosVencidos: boolean }[];
 };
 
 // Vehículos y conductores para el formulario: los activos, y si ya tienen turno en esa fecha y
 // jornada (JOA-14, sección 4). Al editar, se agregan los del turno aunque ya no estén activos.
 export async function opcionesDeTurno(
-  { db, empresaId }: ContextoTurnos,
+  { db, empresaId, hoy }: ContextoTurnos,
   { fecha, jornada, turnoId }: { fecha?: string; jornada?: Jornada; turnoId?: string } = {},
 ): Promise<OpcionesTurno> {
   const actual =
@@ -312,15 +386,26 @@ export async function opcionesDeTurno(
   const vehiculosOcupados = new Set(ocupados.map((turno) => turno.vehiculoId));
   const conductoresOcupados = new Set(ocupados.map((turno) => turno.conductorId));
 
+  // Documentos vencidos en la fecha elegida (o hoy, si todavía no se elige): se avisan en la
+  // lista para que no se asigne sin darse cuenta (SIM-16).
+  const fechaDelTurno = fecha && esFechaValida(fecha) ? fecha : hoy;
+  const vencimientos = await vencimientosAntesDe(
+    { db, empresaId },
+    { vehiculoIds: vehiculos.map((vehiculo) => vehiculo.id), conductorIds: conductores.map((conductor) => conductor.id) },
+    fechaDelTurno,
+  );
+
   return {
     vehiculos: vehiculos.map(({ estado, ...vehiculo }) => ({
       ...vehiculo,
       activo: estado === "activo",
       ocupado: vehiculosOcupados.has(vehiculo.id),
+      documentosVencidos: vencidoEn(vencimientos, { vehiculoId: vehiculo.id }, fechaDelTurno),
     })),
     conductores: conductores.map((conductor) => ({
       ...conductor,
       ocupado: conductoresOcupados.has(conductor.id),
+      documentosVencidos: vencidoEn(vencimientos, { conductorId: conductor.id }, fechaDelTurno),
     })),
   };
 }

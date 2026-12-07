@@ -6,6 +6,7 @@ import { useState, useTransition, type ChangeEvent, type FormEvent, type ReactNo
 import { llamarAlServidor, SIN_CONEXION } from "@/lib/guardado";
 import { formatearRut } from "@/lib/rut";
 import {
+  advertenciaDocumentos,
   ETIQUETA_JORNADA,
   JORNADAS,
   rangoDeFechasTurno,
@@ -45,9 +46,19 @@ function Campo({
   );
 }
 
-// Texto que acompaña a cada opción: si no está activo o si ya tiene turno en esa fecha y jornada.
-const notas = (activo: boolean, ocupado: boolean, inactivo: string) =>
-  `${activo ? "" : ` · ${inactivo}`}${ocupado ? " · Ya tiene turno" : ""}`;
+// Texto que acompaña a cada opción: si no está activo, si ya tiene turno en esa fecha y jornada
+// y si tiene documentos vencidos en esa fecha.
+const notas = (activo: boolean, ocupado: boolean, inactivo: string, documentosVencidos: boolean) =>
+  `${activo ? "" : ` · ${inactivo}`}${ocupado ? " · Ya tiene turno" : ""}${documentosVencidos ? " · Documentos vencidos" : ""}`;
+
+// Aviso en amarillo bajo la lista: no es un error, el turno se puede guardar igual.
+function Advertencia({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <p id={id} className="mt-1 rounded-md bg-amber-50 px-2 py-1 text-sm text-amber-900">
+      {children}
+    </p>
+  );
+}
 
 // Formulario para asignar o editar un turno.
 export function TurnoForm({
@@ -68,6 +79,10 @@ export function TurnoForm({
   opciones: OpcionesTurno;
 }) {
   const [errores, setErrores] = useState<ErroresTurno>({});
+  const [vehiculoElegido, setVehiculoElegido] = useState(vehiculoId);
+  const [conductorElegido, setConductorElegido] = useState(conductorId);
+  const vehiculoVencido = opciones.vehiculos.find((opcion) => opcion.id === vehiculoElegido)?.documentosVencidos;
+  const conductorVencido = opciones.conductores.find((opcion) => opcion.id === conductorElegido)?.documentosVencidos;
   const [guardando, iniciarGuardado] = useTransition();
   const [, iniciarConsulta] = useTransition();
   const router = useRouter();
@@ -114,7 +129,11 @@ export function TurnoForm({
     name: nombre,
     className: CONTROL,
     "aria-invalid": Boolean(errores[nombre]),
-    "aria-describedby": errores[nombre] ? `${nombre}-error` : undefined,
+    "aria-describedby": errores[nombre]
+      ? `${nombre}-error`
+      : (nombre === "vehiculoId" && vehiculoVencido) || (nombre === "conductorId" && conductorVencido)
+        ? `${nombre}-aviso`
+        : undefined,
   });
 
   return (
@@ -142,28 +161,42 @@ export function TurnoForm({
         </Campo>
 
         <Campo nombre="vehiculoId" etiqueta="Vehículo" error={errores.vehiculoId}>
-          <select {...control("vehiculoId")} defaultValue={vehiculoId}>
+          <select
+            {...control("vehiculoId")}
+            defaultValue={vehiculoId}
+            onChange={(evento) => setVehiculoElegido(evento.currentTarget.value)}
+          >
             <option value="">Selecciona el vehículo</option>
             {opciones.vehiculos.map((vehiculo) => (
               <option key={vehiculo.id} value={vehiculo.id}>
                 {formatearPatente(vehiculo.patente)}
                 {vehiculo.numeroInterno ? ` · N° ${vehiculo.numeroInterno}` : ""}
-                {notas(vehiculo.activo, vehiculo.ocupado, "No activo")}
+                {notas(vehiculo.activo, vehiculo.ocupado, "No activo", vehiculo.documentosVencidos)}
               </option>
             ))}
           </select>
+          {vehiculoVencido && !errores.vehiculoId && (
+            <Advertencia id="vehiculoId-aviso">{advertenciaDocumentos("vehiculo", fecha)}</Advertencia>
+          )}
         </Campo>
 
         <Campo nombre="conductorId" etiqueta="Conductor" error={errores.conductorId}>
-          <select {...control("conductorId")} defaultValue={conductorId}>
+          <select
+            {...control("conductorId")}
+            defaultValue={conductorId}
+            onChange={(evento) => setConductorElegido(evento.currentTarget.value)}
+          >
             <option value="">Selecciona el conductor</option>
             {opciones.conductores.map((conductor) => (
               <option key={conductor.id} value={conductor.id}>
                 {conductor.nombre} · {formatearRut(conductor.rut)}
-                {notas(conductor.activo, conductor.ocupado, "Inactivo")}
+                {notas(conductor.activo, conductor.ocupado, "Inactivo", conductor.documentosVencidos)}
               </option>
             ))}
           </select>
+          {conductorVencido && !errores.conductorId && (
+            <Advertencia id="conductorId-aviso">{advertenciaDocumentos("conductor", fecha)}</Advertencia>
+          )}
         </Campo>
       </div>
 

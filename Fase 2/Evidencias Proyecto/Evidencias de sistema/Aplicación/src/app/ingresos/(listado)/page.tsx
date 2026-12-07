@@ -15,7 +15,7 @@ import { contextoDeIngresos } from "@/lib/ingresos-sesion";
 import { formatearPatente } from "@/lib/vehiculos";
 import { Encabezado, MensajeExito } from "../../encabezado";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CONTROL, ETIQUETA_PATENTE, TARJETA } from "../../estilos";
-import { IconoIngreso, IconoMas } from "../../iconos";
+import { IconoDescarga, IconoIngreso, IconoMas } from "../../iconos";
 import { Insignia } from "../../insignia";
 
 // Con el módulo desactivado, la pestaña también dice "No encontrado".
@@ -50,11 +50,22 @@ export default async function PaginaIngresos({ searchParams }: PageProps<"/ingre
     vehiculosParaIngresos(contexto),
   ]);
   const filtrando = Boolean(vehiculoId);
+  // La descarga lleva el mismo período y vehículo que la pantalla.
+  const filtros = new URLSearchParams({ desde: periodo.desde, hasta: periodo.hasta });
+  if (vehiculoId) filtros.set("vehiculo", vehiculoId);
+  const enlaceExportar = `/ingresos/exportar?${filtros}`;
   const patenteFiltrada = vehiculos.find((vehiculo) => vehiculo.id === vehiculoId)?.patente;
 
   return (
     <>
       <Encabezado titulo="Ingresos" descripcion="Registra lo que recauda tu operación y revisa el total de un período.">
+        {ingresos.length > 0 && (
+          // Descarga directa (no es una página), por eso es un <a> y no un <Link>.
+          <a href={enlaceExportar} className={BOTON_SECUNDARIO} download>
+            <IconoDescarga className="size-4" />
+            Exportar a Excel
+          </a>
+        )}
         <Link href="/ingresos/nuevo" className={BOTON_PRINCIPAL}>
           <IconoMas className="size-4" />
           Registrar ingreso

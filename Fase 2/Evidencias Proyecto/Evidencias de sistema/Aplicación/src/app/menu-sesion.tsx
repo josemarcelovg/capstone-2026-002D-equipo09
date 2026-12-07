@@ -36,7 +36,7 @@ export async function MenuSesion() {
   return (
     <>
       {/* Celular */}
-      <header className="relative flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3 md:hidden">
+      <header className="relative flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3 md:hidden print:hidden">
         <Marca />
         <details className="group">
           <summary className={`${BOTON_SECUNDARIO} cursor-pointer list-none px-3 py-1.5`}>
@@ -51,7 +51,7 @@ export async function MenuSesion() {
       </header>
 
       {/* Computador */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-stone-200 bg-white px-4 py-6 md:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-stone-200 bg-white px-4 py-6 md:flex print:hidden">
         <Marca />
         <div className="mt-8 flex-1">
           <Navegacion moduloIngresos={usuario.moduloIngresos} />
