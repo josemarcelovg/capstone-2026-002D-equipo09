@@ -65,8 +65,8 @@ Las patentes empiezan con `SIM`, como pide la sección 4 de SIM-04 para los dato
 
 | Caso | Meta | Resultado | Estado |
 |---|---|---|---|
-| CP-USA-01 | Registrar el vehículo sin ayuda en menos de 2 minutos **[POR CONFIRMAR]** | — | ⏳ Pendiente |
-| CP-USA-02 | Al menos 3 de 4 dicen que sí **[POR CONFIRMAR]** | — | ⏳ Pendiente |
+| CP-USA-01 | Registrar el vehículo sin ayuda en menos de 2 minutos | — | ⏳ Pendiente |
+| CP-USA-02 | Al menos 3 de 4 dicen que sí | — | ⏳ Pendiente |
 
 ---
 

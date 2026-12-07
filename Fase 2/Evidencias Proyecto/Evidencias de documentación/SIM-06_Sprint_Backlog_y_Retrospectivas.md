@@ -6,7 +6,7 @@
 | **Responsable** | Simón Jofré (Scrum Master) |
 | **Revisión** | Joaquín Orellana (Product Owner) y José Vargas |
 | **Estado** | En curso: se actualiza al inicio y al cierre de cada iteración |
-| **Fecha** | 21-10-2026 (actualizado el 03-12-2026) |
+| **Fecha** | 21-10-2026 (actualizado el 06-12-2026) |
 
 Este documento registra qué tareas entraron en cada iteración (Sprint Backlog), cómo terminaron y qué aprendió el equipo en cada retrospectiva. Los datos salen del tablero del Project del equipo ("@josemarcelovg's Micrologist"), del historial de pull requests de GitHub y de los documentos [JOA-03](JOA-03_Validacion_Primera_Entrega.md) y [JOA-08](JOA-08_Product_Backlog.md). Los ítems del backlog se citan con su identificador `PB-xx`.
 
@@ -430,6 +430,20 @@ Las tallas siguen el criterio de la sección 7.
 | [SIM-18] Retrospectiva de la Iteración 5 | Datos, temas y propuesta en la sección 4.5. Falta confirmarla con el equipo. |
 | [SIM-15], [SIM-16], [SIM-17] y [JOA-54] | Pendientes. SIM-15 necesita los casos de SIM-14. |
 
+**Estado al 06-12-2026:**
+
+| Tarea | Estado |
+|---|---|
+| [SIM-14] Casos de prueba de turnos y del resumen | ✅ #128, 03-12. |
+| [SIM-15] Probar turnos y el resumen | ✅ #129, 03-12: 25 de 25 criterios aprobados. |
+| [SIM-17] Pruebas pendientes en producción | Casi terminada (#132, #133, #135, #137, #141, #146 y #150): CP-REN-01 a 04 y 06, CP-USA-03 y CP-COM-05 aprobados. Faltan Chrome en un Android real (CP-COM-04) y la disponibilidad de un mes (CP-REN-05). |
+| [SIM-16] Prueba con usuarios | Preparada (#131, 03-12); faltan las 4 sesiones, que hará Joaquín. Antes, JOS-37 corrige el formulario de vehículos. |
+| [SIM-18] Retrospectiva de la Iteración 5 | Datos y propuesta en la sección 4.5 (#130). Falta confirmarla con el equipo. |
+| [JOA-54] Guion y presentación de la defensa | Pendiente. |
+| Fuera del plan | Diario de la Fase 3 (JOS-24, #134); fallas de la base con la sesión iniciada y sesión vencida (#140); diseño nuevo de Inicio y conductores (JOS-25, #136) y panel crema (JOS-26, #138); script de 100 vehículos para CP-REN-03 (JOS-27, #139); cierre de sesión tras 40 minutos sin uso (JOS-28, #143 y #144); módulo de ingresos (JOA-56, #142), con sus pruebas (JOS-29, #145) y observaciones (JOS-31, #147); ruta de salud para el monitor (JOS-32, #148); documentos al día (JOS-33, #149, y JOS-36, #152); y manual de usuario (JOS-35, #151). |
+
+Con esto, SIM-04 queda en 93 de 98 casos aprobados. Quedan CP-USA-01 y 02 (SIM-16), CP-COM-04 y CP-REN-05 parciales, y CP-REN-07, que debe hacer otro integrante.
+
 **Si falta tiempo** (la fecha de la defensa está **[POR CONFIRMAR]** con la profesora): primero se sacan los filtros por vehículo y por conductor de turnos; después, el resumen de la flota (JOS-21). Turnos y la prueba con usuarios no se recortan, porque son lo comprometido para la defensa de título (JOA-08, sección 2). Ingresos (PB-21 a PB-23) queda fuera, salvo que la comisión lo pida.
 
 ---
@@ -454,6 +468,7 @@ Las tallas siguen el criterio de la sección 7.
 | 16-11-2026 | Cierre de la Iteración 4: datos al 15-11, retrospectiva (sección 4.4) y acciones de mejora 8 a 10. |
 | 20-11-2026 | Planificación de las iteraciones 5 (16-11 al 29-11) y 6 (30-11 al 13-12) para la defensa de título, con las 14 tarjetas del tablero (secciones 7 y 8); iteraciones 5 y 6 en el resumen y en la sección 1. |
 | 03-12-2026 | Cierre de la Iteración 5: datos, temas y propuesta de retrospectiva (sección 4.5), acciones 11 a 13 propuestas (sección 5), tallas de las iteraciones 5 y 6, y SIM-14, SIM-16 y SIM-17 pasan a la Iteración 6 (secciones 7 y 8). |
+| 06-12-2026 | Estado de la Iteración 6 al 06-12 (sección 8): SIM-14 y SIM-15 terminadas, SIM-17 casi terminada, SIM-16 y JOA-54 pendientes, y lo hecho fuera del plan (PR #128 a #152). |
 
 ---
 
