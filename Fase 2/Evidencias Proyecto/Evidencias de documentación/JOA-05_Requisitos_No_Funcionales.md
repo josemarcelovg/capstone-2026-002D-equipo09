@@ -5,12 +5,12 @@
 | **Tarea** | [JOA-05] Definir requisitos no funcionales verificables |
 | **Responsable** | Joaquín Orellana (Product Owner) |
 | **Revisión** | Simón Jofré (seguridad) y José Vargas (rendimiento y datos) |
-| **Estado** | Aprobado por el equipo. Umbrales confirmados el 06-12-2026 con lo medido en SIM-04 y SIM-17; solo falta la frecuencia del respaldo (sección 8) |
+| **Estado** | Aprobado por el equipo. Todos los umbrales confirmados el 06-12-2026, con lo medido en SIM-04 y SIM-17 (sección 8) |
 | **Fecha** | 12-10-2026 (actualizado el 28-10-2026 y el 06-12-2026: sesión de 40 minutos sin uso en RNF-SEG-06, umbrales confirmados y casos de prueba de cada tipo, JOS-38) |
 
 Los requisitos no funcionales dicen **cómo** debe comportarse MicroLogist: qué tan seguro, rápido, fácil de usar, compatible y disponible debe ser. Lo que el sistema hace está en las reglas de [JOA-01](JOA-01_Reglas_Modulo_Vehiculos.md) y en el Product Backlog (JOA-08).
 
-Cada requisito tiene un criterio que se puede medir y una forma concreta de comprobarlo. Mientras el equipo no los acordaba, los umbrales se marcaban como **[POR CONFIRMAR]**. Desde el 06-12-2026 están confirmados, salvo la frecuencia del respaldo (sección 8).
+Cada requisito tiene un criterio que se puede medir y una forma concreta de comprobarlo. Mientras el equipo no los acordaba, los umbrales se marcaban como **[POR CONFIRMAR]**. Desde el 06-12-2026 están todos confirmados (sección 8).
 
 ---
 
@@ -98,7 +98,7 @@ La disponibilidad depende de los planes gratuitos o de bajo costo de Vercel, Sup
 |---|---|---|---|---|
 | RNF-DIS-01 | La aplicación está disponible cuando el usuario la necesita. | La aplicación desplegada responde al menos el 99 % del tiempo en un mes. | Un monitor externo que revise la dirección cada 5 minutos (UptimeRobot, desde el 05-12-2026), o el historial de estado de los proveedores. | MVP |
 | RNF-DIS-02 | Lo que se guarda no se pierde. | 0 registros perdidos después de recargar la página, cerrar sesión o volver a desplegar la aplicación. | Guardar datos de prueba, volver a desplegar y comprobar que siguen ahí (JOA-01, criterios 7.5 y 7.9). | Primera entrega |
-| RNF-DIS-03 | Existe un respaldo de los datos. | Se puede respaldar y restaurar la base de datos. La frecuencia del respaldo está **[POR CONFIRMAR]** según el plan de Supabase. | Hacer un respaldo y restaurarlo en un proyecto de prueba. | MVP |
+| RNF-DIS-03 | Existe un respaldo de los datos. | Se puede respaldar y restaurar la base de datos. Se respalda a mano antes de aplicar cada migración en producción, una vez por semana y antes de la defensa, con `Base de datos/respaldo.ps1`. | Hacer un respaldo y restaurarlo en un proyecto de prueba. | MVP |
 | RNF-DIS-04 | Una falla de un servicio externo no rompe la aplicación. | Si la base de datos o el proveedor de correo no responden, el usuario ve un mensaje claro y no se pierden datos ya guardados. Los avisos que no se enviaron se reintentan una vez de inmediato y, si vuelven a fallar, al día siguiente (JOA-13). | Simular la falla en un entorno de prueba, con variables de entorno inválidas. | MVP |
 | RNF-DIS-05 | Cualquier integrante puede levantar el proyecto. | Siguiendo el README, una persona clona el repositorio y ejecuta la aplicación en menos de 15 minutos. | Otro integrante lo hace en un computador distinto al de quien escribió el README. | Primera entrega |
 
@@ -137,7 +137,7 @@ Requisitos que ya tienen un criterio de aceptación en la sección 7 de JOA-01, 
 | Quién lo confirma | Qué se acordó |
 |---|---|
 | **Simón** (seguridad) | Nada. El 27-10-2026 se acordaron la duración de la sesión (RNF-SEG-06) y el nivel de vulnerabilidades aceptado (RNF-SEG-10); el largo mínimo de la contraseña ya había quedado en 8 caracteres en SIM-02. |
-| **José** (rendimiento y datos) | RNF-REN-01 a RNF-REN-04, confirmados el 06-12-2026 después de cumplirlos en la versión publicada (CP-REN-01 a CP-REN-04). Falta la frecuencia del respaldo (RNF-DIS-03) **[POR CONFIRMAR]**: el respaldo y la restauración ya se probaron (CP-REN-06). |
+| **José** (rendimiento y datos) | RNF-REN-01 a RNF-REN-04, confirmados el 06-12-2026 después de cumplirlos en la versión publicada (CP-REN-01 a CP-REN-04). La frecuencia del respaldo (RNF-DIS-03), también el 06-12-2026: a mano antes de aplicar cada migración en producción, una vez por semana y antes de la defensa. El respaldo y la restauración se probaron en CP-REN-06. |
 | **Los tres** | Confirmados el 06-12-2026 (JOS-38): las metas de la prueba con usuarios se mantienen, menos de 2 minutos y 3 de 4 que lo usarían (RNF-USA-01 y RNF-USA-02); contraste de 4,5:1 y Lighthouse con 90 o más (RNF-USA-06); 768 y 1280 px y la lista de navegadores (RNF-COM-02 a RNF-COM-04); Gmail y Outlook (RNF-COM-05); 99 % en un mes con un monitor cada 5 minutos (RNF-DIS-01); y 15 minutos para levantar el proyecto (RNF-DIS-05). |
 
 ---
@@ -146,6 +146,6 @@ Requisitos que ya tienen un criterio de aceptación en la sección 7 de JOA-01, 
 
 - [x] Requisitos de seguridad, rendimiento, usabilidad, compatibilidad (computador, tablet y celular) y disponibilidad (secciones 2 a 6).
 - [x] Cada requisito tiene un criterio medible y la forma de verificarlo.
-- [x] Umbrales confirmados el 06-12-2026, salvo la frecuencia del respaldo (sección 8).
+- [x] Todos los umbrales confirmados el 06-12-2026 (sección 8).
 - [x] Relación con los casos de prueba de SIM-04: por tipo de prueba en la sección 7 y por requisito en la sección 10 de SIM-04.
 - [x] Revisión de Simón (seguridad) y José (rendimiento y datos) en el PR.

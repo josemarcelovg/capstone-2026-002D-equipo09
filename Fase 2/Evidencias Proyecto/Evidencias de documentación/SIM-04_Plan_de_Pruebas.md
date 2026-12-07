@@ -396,7 +396,6 @@ Con esta tabla se completa la sección 7 de JOA-05: cada requisito tiene al meno
 
 ## 12. Pendientes
 
-- **Frecuencia del respaldo:** es el único umbral de JOA-05 que sigue **[POR CONFIRMAR]** (RNF-DIS-03). Los demás se confirmaron el 06-12-2026 (JOS-38), y el quinto tipo de prueba (sección 2), el 27-10-2026.
 - **Proponer agregar `npm run test:integracion`** a la sección 3.1 de la Definition of Done (SIM-05), junto a `npm test`.
 - **Pruebas de rendimiento en la versión publicada:** las consultas de la base y el proceso de avisos ya tienen pruebas automáticas (sección 6.5). En `https://micrologist-equipo09.vercel.app` se aprobaron el tiempo de guardar (CP-REN-02) el 03-12-2026, y la pantalla con 100 vehículos (CP-REN-03) y Lighthouse de CP-REN-01 el 06-12-2026 (SIM-17).
 - **Política de contenido con nonce:** la CSP de CP-SEG-14 todavía no restringe los scripts, para no interferir con Next.js. Restringirlos requiere generar un nonce en el proxy en cada solicitud.
