@@ -65,7 +65,7 @@ export function esquemaVehiculo(anioActual = new Date().getFullYear()) {
         z
           .string()
           .min(1, patenteVacia)
-          .regex(PATENTE, "La patente debe tener el formato BBCD12 o AB1234."),
+          .regex(PATENTE, "La patente debe tener 4 letras y 2 números (BBCD12) o 2 letras y 4 números (AB1234)."),
       ),
     tipo: z.enum(TIPOS, { error: "Selecciona el tipo de vehículo." }),
     marca: texto(2, 50, "Ingresa la marca (entre 2 y 50 caracteres)."),

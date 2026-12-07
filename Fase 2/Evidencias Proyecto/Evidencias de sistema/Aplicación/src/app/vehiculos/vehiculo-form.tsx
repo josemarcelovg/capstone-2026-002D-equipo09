@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
-import { useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { llamarAlServidor, SIN_CONEXION } from "@/lib/guardado";
 import {
   ETIQUETA_ESTADO,
@@ -59,6 +59,12 @@ export function VehiculoForm({
 }) {
   const [errores, setErrores] = useState<ErroresVehiculo>({});
   const [guardando, iniciarGuardado] = useTransition();
+
+  // Al registrar, el cursor parte en la patente para escribir al tiro. Va en un efecto porque
+  // autoFocus no se aplica cuando la página llega cargada desde el servidor.
+  useEffect(() => {
+    if (!vehiculo) document.getElementById("patente")?.focus();
+  }, [vehiculo]);
 
   function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -119,11 +125,12 @@ export function VehiculoForm({
         </Campo>
 
         <Campo nombre="marca" etiqueta="Marca" error={errores.marca}>
-          <input {...control("marca")} placeholder="Mercedes-Benz" maxLength={50} />
+          {/* "Ej.:" para que el ejemplo no parezca un dato ya escrito. */}
+          <input {...control("marca")} placeholder="Ej.: Hyundai" maxLength={50} />
         </Campo>
 
         <Campo nombre="modelo" etiqueta="Modelo" error={errores.modelo}>
-          <input {...control("modelo")} placeholder="Sprinter 515" maxLength={50} />
+          <input {...control("modelo")} placeholder="Ej.: County" maxLength={50} />
         </Campo>
 
         <Campo nombre="anio" etiqueta="Año" error={errores.anio}>

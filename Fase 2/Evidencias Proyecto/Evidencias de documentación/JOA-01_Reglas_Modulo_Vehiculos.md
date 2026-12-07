@@ -6,7 +6,7 @@
 | **Responsable** | Joaquín Orellana (Product Owner) |
 | **Revisión** | José Vargas (modelo de datos) y Simón Jofré (acceso y pruebas) |
 | **Estado** | Aprobado por el equipo e implementado en la primera entrega (SIM-03: 14 de 14 criterios) |
-| **Fecha** | 24-09-2026 (actualizado el 28-10-2026) |
+| **Fecha** | 24-09-2026 (actualizado el 28-10-2026 y el 06-12-2026: mensaje de la patente más claro, JOS-37) |
 
 Este documento fija las reglas que necesitan **JOS-02** (modelo de datos), **JOS-03** (lógica de vehículos), **JOA-02** (interfaz), **SIM-02** (acceso) y **SIM-03** (pruebas). Lo marcado como **[POR CONFIRMAR]** todavía no es una decisión del equipo.
 
@@ -180,7 +180,7 @@ Mensajes sugeridos:
 | Caso | Mensaje |
 |---|---|
 | Patente vacía | "Ingresa la patente del vehículo." |
-| Patente con formato inválido | "La patente debe tener el formato BBCD12 o AB1234." |
+| Patente con formato inválido | "La patente debe tener 4 letras y 2 números (BBCD12) o 2 letras y 4 números (AB1234)." |
 | Patente duplicada | "Ya tienes un vehículo registrado con la patente BBCD-12." |
 | Año fuera de rango | "El año debe estar entre 1980 y 2027." |
 | Capacidad inválida | "La capacidad debe ser un número entre 1 y 100." |
