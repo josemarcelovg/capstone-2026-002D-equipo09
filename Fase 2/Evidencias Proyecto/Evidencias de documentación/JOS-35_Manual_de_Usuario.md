@@ -5,7 +5,7 @@
 | **Tarea** | [JOS-35] Redactar el manual de usuario |
 | **Responsable** | José Vargas (Developer) |
 | **Revisión** | Joaquín Orellana (Product Owner) y Simón Jofré |
-| **Versión** | 1.0 |
+| **Versión** | 1.1 |
 | **Fecha** | 06-12-2026 |
 
 Este manual explica **cómo usar MicroLogist**, pantalla por pantalla. Está pensado para la persona responsable de la flota en una empresa de transporte de pasajeros, que no necesita saber nada de programación. Cómo está construido el sistema y cómo se instala está en el [manual técnico](JOS-06_Manual_Tecnico.md).
@@ -99,9 +99,9 @@ Cada fila se puede apretar: abre la lista correspondiente ya filtrada. Por ejemp
 
 | Campo | Cómo se llena |
 |---|---|
-| **Patente** | Formato `BBCD12` o `AB1234`. Se escribe en mayúsculas sola, y puedes escribirla con o sin guion. No se puede repetir dentro de la empresa. |
+| **Patente** | 4 letras y 2 números (`BBCD12`) o 2 letras y 4 números (`AB1234`). Ojo con la letra O y el número 0. Se escribe en mayúsculas sola, y puedes escribirla con o sin guion. No se puede repetir dentro de la empresa. |
 | **Tipo** | Bus, Minibús, Van, Furgón, Automóvil u Otro. |
-| **Marca** y **Modelo** | Por ejemplo, Mercedes-Benz y Sprinter 515. |
+| **Marca** y **Modelo** | Por ejemplo, Hyundai y County. El texto en gris que dice "Ej.:" es solo un ejemplo: hay que escribir la marca y el modelo. |
 | **Año** | Desde 1980 hasta el año próximo. |
 | **Capacidad de pasajeros** | Un número entero. |
 | **Número interno** (opcional) | El número con que la empresa identifica el vehículo. |
@@ -321,6 +321,7 @@ No. Cada empresa ve solo lo suyo, y eso se comprobó en las pruebas con dos empr
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 06-12-2026 | Primera versión: todas las pantallas del sistema publicado, con turnos, resumen de la flota e ingresos. |
+| 1.1 | 06-12-2026 | Formulario de vehículos (JOS-37): el cursor parte en Patente, los ejemplos de Marca y Modelo dicen "Ej.:" y el mensaje de la patente explica el formato. |
 
 ---
 

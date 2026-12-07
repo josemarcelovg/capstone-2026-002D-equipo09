@@ -60,7 +60,7 @@ test("rechaza patentes vacías o con formato inválido", () => {
   assert.equal(errores({ patente: " - " }).patente, "Ingresa la patente del vehículo.");
   assert.equal(
     errores({ patente: "ABC123" }).patente,
-    "La patente debe tener el formato BBCD12 o AB1234.",
+    "La patente debe tener 4 letras y 2 números (BBCD12) o 2 letras y 4 números (AB1234).",
   );
 });
 
