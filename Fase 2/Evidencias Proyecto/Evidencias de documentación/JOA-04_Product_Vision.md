@@ -5,8 +5,8 @@
 | **Tarea** | [JOA-04] Redactar Product Vision |
 | **Responsable** | Joaquín Orellana (Product Owner) |
 | **Validación** | José Vargas y Simón Jofré |
-| **Estado** | Aprobado por el equipo; actualizado con el objetivo ajustado de la entrega final |
-| **Fecha** | 24-09-2026 · actualizado el 16-11-2026 (objetivo ajustado, resultado de los indicadores, fecha de la entrega final y lo que se entrega para la defensa de título) y el 21-11-2026 (resumen de la flota en el plan de la defensa) |
+| **Estado** | Aprobado por el equipo. Al 06-12-2026 todos los módulos están terminados; falta la prueba con usuarios |
+| **Fecha** | 24-09-2026 · actualizado el 16-11-2026 (objetivo ajustado, resultado de los indicadores, fecha de la entrega final y lo que se entrega para la defensa de título) el 21-11-2026 (resumen de la flota en el plan de la defensa) y el 06-12-2026 (turnos, resumen de la flota e ingresos terminados) |
 
 Este documento explica qué queremos lograr con MicroLogist, para quién es y por qué vale la pena. Sirve de base para el Product Backlog (JOA-08), los requisitos no funcionales (JOA-05) y la sección de innovación (JOA-07). Las reglas detalladas del primer módulo están en [JOA-01_Reglas_Modulo_Vehiculos.md](JOA-01_Reglas_Modulo_Vehiculos.md).
 
@@ -88,9 +88,9 @@ El producto partió pensando en micros y colectivos, pero el problema administra
 | **Conductores** | Datos de los conductores y sus licencias. | MVP |
 | **Documentos** | Revisión técnica, SOAP, permiso de circulación, licencias y otros, con su fecha de vencimiento. | MVP |
 | **Avisos por correo** | Correo automático antes de que venza un documento. | MVP |
-| **Turnos** | Asignar vehículo y conductor por fecha y jornada. | MVP; se entrega para la defensa de título (sección 6.1) |
-| **Resumen de la flota** | Pantalla de inicio con los vehículos por estado y los documentos vencidos y por vencer ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)). | Defensa de título, si alcanza el tiempo |
-| **Ingresos** | Registro de ingresos, activable según el tipo de empresa. | Opcional |
+| **Turnos** | Asignar vehículo y conductor por fecha y jornada. | MVP; terminado para la defensa de título (sección 6.1) |
+| **Resumen de la flota** | Pantalla de inicio con los vehículos por estado y los documentos vencidos y por vencer ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)). | Defensa de título; terminado |
+| **Ingresos** | Registro de ingresos, activable según el tipo de empresa. | Opcional; terminado. Viene desactivado y cada empresa lo activa desde "Mi empresa" ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md)) |
 
 ### 5.2 Lo que lo hace distinto
 
@@ -117,17 +117,19 @@ Desarrollar y validar una plataforma web simple que centralice la gestión de ve
 - **El conductor asignado al vehículo** (PB-24) se agrega, a pedido de la profesora.
 - **La validación con usuarios** queda pendiente: el sistema se probó con dos empresas ficticias, pero todavía no con responsables de empresas reales (indicadores 1 y 5 de la sección 6.2). Se hará para la defensa de título.
 
+**Cómo quedó al 06-12-2026:** turnos y el resumen de la flota están en producción desde el 22-11-2026 y el 03-12-2026 aprobaron sus 25 criterios ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)). Los ingresos también se terminaron, como módulo opcional: están en producción desde el 06-12-2026 y aprobaron sus 8 criterios ([JOS-29](JOS-29_Pruebas_Modulo_Ingresos.md)). Con eso está completa la parte de *desarrollar* del objetivo general. La parte de *validar* depende de la prueba con usuarios ([SIM-16](SIM-16_Prueba_con_Usuarios.md)), que está preparada pero todavía no tiene sesiones.
+
 ### 6.2 Indicadores propuestos
 
-Las metas las acordó el equipo; las que dependen de personas se miden en la prueba con usuarios (SIM-04, CP-USA-01 y 02). La última columna dice cómo está cada una al 16-11-2026: 3 de 5 cumplidas y 2 sin medir.
+Las metas las acordó el equipo; las que dependen de personas se miden en la prueba con usuarios (SIM-04, CP-USA-01 y 02). La última columna dice cómo está cada una al 06-12-2026: 3 de 5 cumplidas y 2 sin medir, igual que el 16-11-2026.
 
-| Indicador | Meta propuesta | Resultado al 16-11-2026 |
+| Indicador | Meta propuesta | Resultado al 06-12-2026 |
 |---|---|---|
-| Tiempo para registrar un vehículo | Menos de 2 minutos para un usuario nuevo. | ⏳ Sin medir: necesita a alguien que no conozca la aplicación (CP-USA-01, [SIM-04](SIM-04_Plan_de_Pruebas.md)). Se mide para la defensa de título. |
+| Tiempo para registrar un vehículo | Menos de 2 minutos para un usuario nuevo. | ⏳ Sin medir: necesita a alguien que no conozca la aplicación (CP-USA-01, [SIM-04](SIM-04_Plan_de_Pruebas.md)). Se mide en la prueba con usuarios ([SIM-16](SIM-16_Prueba_con_Usuarios.md)), que está preparada. |
 | Documentos que vencen sin aviso previo | Cero, en las pruebas del módulo de avisos. | ✅ Cero: CP-INT-24 a CP-INT-34 con la base de datos, y CP-FUN-27 y CP-FUN-28 con un envío real ([SIM-11](SIM-11_Alertas_por_Correo.md)). |
 | Separación de datos entre empresas | Ningún acceso cruzado en las pruebas (SIM-03). | ✅ Ninguno, con dos empresas y también con solicitudes alteradas ([SIM-03](SIM-03_Pruebas_Primera_Entrega.md) y [SIM-12](SIM-12_Pruebas_Documentos_Empresa_y_Conductor.md)). |
 | Uso en celular | Los flujos principales funcionan en una pantalla de 360 px de ancho. | ✅ Sin desplazamiento horizontal a 360 px (SIM-03 y SIM-12, criterio 15 de JOA-10). |
-| Opinión de usuarios en la validación | Al menos 3 de 4 usuarios de prueba dicen que lo usarían. | ⏳ Sin medir: falta la prueba con usuarios (CP-USA-02). Se mide para la defensa de título. |
+| Opinión de usuarios en la validación | Al menos 3 de 4 usuarios de prueba dicen que lo usarían. | ⏳ Sin medir: falta la prueba con usuarios (CP-USA-02). Se mide en la prueba con usuarios ([SIM-16](SIM-16_Prueba_con_Usuarios.md)), que está preparada. |
 
 ---
 
@@ -139,8 +141,8 @@ Las metas las acordó el equipo; las que dependen de personas se miden en la pru
 |---|---|
 | **Primera entrega** | Inicio de sesión y registro, listado y edición de vehículos, con datos separados por empresa. |
 | **MVP completo** | Conductores, documentos, avisos por correo y turnos. Para la entrega final se ajustó (03-11-2026, sección 6.1): conductores con su vehículo asignado, documentos y avisos por correo; turnos se entrega para la defensa de título. |
-| **Defensa de título** | Turnos y la prueba con usuarios (confirmado por el equipo el 16-11-2026; [JOA-08](JOA-08_Product_Backlog.md), sección 2). También el resumen de la flota, si alcanza el tiempo ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)). Los ingresos se evalúan según el tiempo. |
-| **Opcional** | Ingresos, según el avance y el tipo de empresa. |
+| **Defensa de título** | Turnos y la prueba con usuarios (confirmado por el equipo el 16-11-2026; [JOA-08](JOA-08_Product_Backlog.md), sección 2). También el resumen de la flota, si alcanza el tiempo ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)). Los ingresos se evalúan según el tiempo. **Al 06-12-2026:** turnos, el resumen de la flota y los ingresos están terminados; falta la prueba con usuarios. |
+| **Opcional** | Ingresos, según el avance y el tipo de empresa. Se terminó para la defensa de título y viene desactivado ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md)). |
 | **Evolución futura** | Varios usuarios por empresa con roles, reportes, analítica y otras mejoras. Fuera del plazo del capstone. |
 
 ### 7.2 Hitos del cronograma (18 semanas)

@@ -23,8 +23,8 @@ Este documento reúne todo lo que MicroLogist debe hacer, ordenado por prioridad
 |---|---|
 | **Primera entrega** | Iniciar sesión y registrar, listar y editar vehículos con datos separados por empresa. |
 | **MVP completo** | Conductores, documentos, conductor asignado al vehículo, datos de la empresa y avisos por correo. Es lo que entra en la entrega final de la semana 15. |
-| **Defensa de título** | Turnos, que no entró en la entrega final de la semana 15 (confirmado por el equipo el 16-11-2026), y el resumen de la flota si alcanza el tiempo (plan de las iteraciones 5 y 6, SIM-06). |
-| **Opcional** | Ingresos. Se haría solo si el avance lo permitía; queda fuera de la entrega final (sección 7) y se evalúa para la defensa de título. |
+| **Defensa de título** | Turnos, que no entró en la entrega final de la semana 15 (confirmado por el equipo el 16-11-2026), y el resumen de la flota, que se sumó con el plan de las iteraciones 5 y 6 (SIM-06). Los dos están terminados. |
+| **Opcional** | Ingresos. Se haría solo si el avance lo permitía; quedó fuera de la entrega final y se terminó para la defensa de título, como un módulo que cada empresa activa ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md)). |
 
 - **Estado:** `Pendiente`, `En curso` o `Terminado`. Un ítem está terminado cuando cumple sus criterios de aceptación y la [Definition of Done](SIM-05_Definition_of_Done.md).
 - **Usuario:** en todas las historias es el dueño o responsable de la empresa (rol `admin`). En el MVP no hay otros roles y los conductores no inician sesión.
@@ -107,7 +107,7 @@ La presentación del 17-11-2026 es la Evaluación Final de la Fase 2; el proyect
 |---|---|---|
 | Turnos | PB-17 a PB-19 | Es lo que falta del objetivo de Fase 1 ([JOA-04](JOA-04_Product_Vision.md), sección 6.1). Sus reglas y criterios ya están escritos en [JOA-14](JOA-14_Reglas_Modulo_Turnos.md), que resuelve los **[POR CONFIRMAR]** de sus ítems. |
 | Prueba con usuarios | CP-USA-01 y CP-USA-02 ([SIM-04](SIM-04_Plan_de_Pruebas.md)) | Cierra el "validar" del objetivo y los dos indicadores sin medir de la Product Vision (sección 6.2). No es un ítem del backlog porque es una prueba. |
-| Resumen de la flota, si alcanza el tiempo | PB-20 | Responde a la necesidad 3 de la Product Vision. Se sumó con el plan de las iteraciones 5 y 6 (PR #113), con prioridad P1 y reglas en [JOA-50](JOA-50_Reglas_Resumen_Flota.md). Si falta tiempo, se recorta después de los filtros de turnos (SIM-06, sección 8). La pantalla ya está integrada (JOS-21, PR #122); falta probarla (SIM-15). |
+| Resumen de la flota, si alcanza el tiempo | PB-20 | Responde a la necesidad 3 de la Product Vision. Se sumó con el plan de las iteraciones 5 y 6 (PR #113), con prioridad P1 y reglas en [JOA-50](JOA-50_Reglas_Resumen_Flota.md). Si falta tiempo, se recorta después de los filtros de turnos (SIM-06, sección 8). La pantalla está integrada (JOS-21, PR #122) y aprobó sus 11 criterios en SIM-15. |
 | La retroalimentación de la Evaluación Final de la Fase 2 | — | Se agrega aquí cuando la comisión la entregue. |
 
 | Se evalúa según el tiempo | Ítems | Por qué |
@@ -369,7 +369,7 @@ Antes de desarrollar cada módulo hay que definir sus campos y reglas, como se h
 
 **Historia:** como responsable, quiero ver un resumen de mi flota al entrar, para saber de un vistazo qué necesita atención.
 
-Este ítem responde a la necesidad 3 de la Product Vision ("ver el estado de la flota de un vistazo"). Quedó fuera de la entrega final (PR #50) y entra en el plan de la defensa de título si alcanza el tiempo (sección 2). Sus reglas y sus 11 criterios detallados están en [JOA-50](JOA-50_Reglas_Resumen_Flota.md).
+Este ítem responde a la necesidad 3 de la Product Vision ("ver el estado de la flota de un vistazo"). Quedó fuera de la entrega final (PR #50), entró en el plan de la defensa de título (sección 2) y está terminado. Sus reglas y sus 11 criterios detallados están en [JOA-50](JOA-50_Reglas_Resumen_Flota.md).
 
 **Criterios de aceptación:**
 
@@ -471,7 +471,7 @@ Lo pidió la profesora en la revisión del 28-10-2026 (SIM-06, sección 6). Es d
 | 16-11-2026 | El equipo confirma lo que se entrega para la defensa de título: turnos (PB-17 a PB-19) pasan a la nueva etapa "Defensa de título", junto con la prueba con usuarios (CP-USA-01 y 02). El resumen de la flota, los ingresos y el correo en Outlook se evalúan según el tiempo (sección 2). |
 | 21-11-2026 | PB-17 a PB-19 pasan a En curso: validación (JOA-51, PR #118) y tabla (JOS-19, PR #119). PB-20 pasa de "Trabajo futuro" a "Defensa de título", si alcanza el tiempo, con sus reglas en JOA-50 (PR #113 y #117). Se quita la etapa "Trabajo futuro", que queda sin ítems. |
 | 23-11-2026 | PB-20 pasa a En curso: pantalla de Inicio (JOS-21, PR #122). PB-17 a PB-19 siguen En curso, ahora con el acceso a datos (JOS-20, PR #121) y las pantallas (JOA-52, PR #123). Pasan a Terminado cuando aprueben sus casos de prueba (SIM-14 y SIM-15). |
-| 06-12-2026 | PB-17 a PB-20 pasan a Terminado: el 03-12-2026 aprobaron los 25 criterios de JOA-14 y JOA-50 (SIM-15, PR #129). PB-21 a PB-23 pasan a Terminado como módulo opcional: reglas y módulo en JOA-56 (PR #142), 8 de 8 criterios aprobados en JOS-29 (PR #145) y observaciones corregidas en JOS-31 (PR #147). Se quitan los **[POR CONFIRMAR]** de PB-21 y PB-22 con las decisiones de JOA-56, sin cambiar su numeración, y se saca de la sección 7 la línea de turnos, resumen e ingresos, que ya no son trabajo futuro. La prueba con usuarios (SIM-16) sigue pendiente. |
+| 06-12-2026 | PB-17 a PB-20 pasan a Terminado: el 03-12-2026 aprobaron los 25 criterios de JOA-14 y JOA-50 (SIM-15, PR #129). PB-21 a PB-23 pasan a Terminado como módulo opcional: reglas y módulo en JOA-56 (PR #142), 8 de 8 criterios aprobados en JOS-29 (PR #145) y observaciones corregidas en JOS-31 (PR #147). Se quitan los **[POR CONFIRMAR]** de PB-21 y PB-22 con las decisiones de JOA-56, sin cambiar su numeración, y se saca de la sección 7 la línea de turnos, resumen e ingresos, que ya no son trabajo futuro. La prueba con usuarios (SIM-16) sigue pendiente. Después (JOS-36) se quitan los "si alcanza el tiempo" que quedaban en la tabla de etapas y en PB-20, y en la sección 2 se anota que el resumen ya se probó. |
 
 ---
 
