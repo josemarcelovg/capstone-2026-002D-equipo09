@@ -436,7 +436,7 @@ Las tallas siguen el criterio de la sección 7.
 |---|---|
 | [SIM-14] Casos de prueba de turnos y del resumen | ✅ #128, 03-12. |
 | [SIM-15] Probar turnos y el resumen | ✅ #129, 03-12: 25 de 25 criterios aprobados. |
-| [SIM-17] Pruebas pendientes en producción | Casi terminada (#132, #133, #135, #137, #141, #146, #150 y #155): CP-REN-01 a 04 y 06, CP-USA-03, CP-COM-04 (con Chrome en un Android real) y CP-COM-05 aprobados. Falta la disponibilidad de un mes (CP-REN-05), que se anota antes de la defensa. |
+| [SIM-17] Pruebas pendientes en producción | ✅ #132, #133, #135, #137, #141, #146, #150 y #155: CP-REN-01 a 04 y 06, CP-USA-03, CP-COM-04 (con Chrome en un Android real) y CP-COM-05 aprobados. La disponibilidad de un mes (CP-REN-05) no es parte de SIM-17: se anota en SIM-04 antes de la defensa. |
 | [SIM-16] Prueba con usuarios | Preparada (#131, 03-12); faltan las 4 sesiones, que hará Joaquín. Antes, JOS-37 corrige el formulario de vehículos. |
 | [SIM-18] Retrospectiva de la Iteración 5 | Datos y propuesta en la sección 4.5 (#130). Falta confirmarla con el equipo. |
 | [JOA-54] Guion y presentación de la defensa | Pendiente. |
