@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-16] Prueba con usuarios (CP-USA-01 y CP-USA-02) |
 | **Responsable** | Simón Jofré (Scrum Master), con Joaquín Orellana |
 | **Revisión** | José Vargas y Joaquín Orellana |
-| **Estado** | Primera ronda hecha el 06-12-2026 (recorrido libre y opinión). Falta la tarea cronometrada de CP-USA-01 |
-| **Fecha** | 03-12-2026 · actualizado el 06-12-2026 (primera ronda) |
+| **Estado** | Dos rondas hechas: recorrido libre y opinión (06-12-2026) y tarea cronometrada de CP-USA-01 con la pregunta de CP-USA-02 (segunda ronda). CP-USA-01 aprobado con observaciones; CP-USA-02 no aprobado |
+| **Fecha** | 03-12-2026 · actualizado el 06-12-2026 (primera ronda) y el 07-12-2026 (segunda ronda) |
 
 Este documento registra la prueba con usuarios del [plan de pruebas](SIM-04_Plan_de_Pruebas.md) (sección 6.4): si una persona que no conoce MicroLogist registra un vehículo sin ayuda en menos de 2 minutos (CP-USA-01, RNF-USA-01) y si lo usaría (CP-USA-02, RNF-USA-02). Los requisitos están en [JOA-05](JOA-05_Requisitos_No_Funcionales.md).
 
@@ -59,14 +59,33 @@ Las patentes empiezan con `SIM`, como pide la sección 4 de SIM-04 para los dato
 | Usuario 3 | 06-12-2026 | Por anotar | Dueño de 30 minibuses con problemas de mantención | No medido | No se hizo la tarea | "En mantención" es solo un estado; el conductor no reporta fallas; sin historial por patente ni mantención por kilómetro | No | Valora que un vehículo en mantención no se pueda asignar y que la revisión técnica vencida se vea en rojo |
 | Usuario 4 | 06-12-2026 | Por anotar | Dueño de 12 vans ejecutivas para empresas | No medido | No se hizo la tarea | Buscó un mapa; necesita servicios con cliente y hora, no jornadas; sin reportes en PDF o Excel; datos de ejemplo poco serios | Tal vez | La probaría una semana; le serviría exportar los documentos para acreditarlos ante sus clientes |
 
+**Segunda ronda: tarea cronometrada (CP-USA-01) y pregunta de CP-USA-02**
+
+Las mismas 4 personas, con la hoja de la sección 2, en la versión publicada. Se usa el tiempo medido con cronómetro; el que cada persona estimó se anota aparte, porque todos creyeron haberse demorado más.
+
+| Usuario | Hora | Dispositivo | Cómo llegó al formulario | Tiempo medido | Tiempo que estimó | ¿Lo logró? | Dudas o errores observados | ¿Lo usaría? | Comentarios |
+|---|---|---|---|---|---|---|---|---|---|
+| Usuario 1 | 23:03:10 | Computador | Botón de Inicio | 25,6 s | ~1 min 25 s | Sí | Preguntó si la patente va con guion o sin guion (la hoja dice SIMU-01 y el ejemplo del campo, BBCD12). La escribió con guion y se aceptó | Tal vez | "Registrar un bus es fácil, pero eso lo hago una vez. Lo que me importa es la plata y los papeles." |
+| Usuario 2 | 23:04:33 | Computador | Menú lateral | 19,5 s | ~40 s | Sí | Ninguna. Guardó con Enter; escribió SIMU02 y quedó como SIMU-02 | Tal vez | "Rápido, pero 65 buses uno por uno, no. Necesito cargarlos desde Excel." |
+| Usuario 3 | 23:05:00 | Celular | Botón de Inicio | 28,1 s | ~50 s | Sí | Preguntó "¿Dónde se guarda?": en el celular el botón quedaba abajo, después de cinco campos opcionales. La patente en minúsculas pasó sola a mayúsculas | No | "Fácil, pero no me resuelve las mantenciones." |
+| Usuario 4 | 23:05:38 | Celular | Botón "Menú" | 36,9 s | ~55 s | Sí, al segundo intento | Guardó sin elegir el tipo (quien dirigía la prueba le pidió hacerlo, para ver la validación). La pantalla subió al campo, mostró "Selecciona el tipo de vehículo." y no se perdió lo escrito. El mensaje rojo siguió visible después de elegir el tipo, hasta volver a guardar | Tal vez | "Se ve bien. Pero sin seguimiento en tiempo real ni reportes, no se la puedo ofrecer a mis clientes." |
+
 ---
 
 ## 4. Resultado
 
 | Caso | Meta | Resultado | Estado |
 |---|---|---|---|
-| CP-USA-01 | Registrar el vehículo sin ayuda en menos de 2 minutos | No medido: en la primera ronda las personas recorrieron la aplicación libremente, sin la hoja de la tarea ni cronómetro | ⏳ Pendiente: se hace en una segunda sesión con las mismas personas |
-| CP-USA-02 | Al menos 3 de 4 dicen que sí | 1 sí con condiciones, 2 tal vez y 1 no (primera ronda, 06-12-2026). Ninguno la pagaría hoy | ❌ No aprobado en la primera ronda. Se vuelve a preguntar al terminar la tarea de CP-USA-01, después de las mejoras de la sección 5 |
+| CP-USA-01 | Registrar el vehículo sin ayuda en menos de 2 minutos | Los 4 lo lograron sin ayuda: 19,5 s, 25,6 s, 28,1 s y 36,9 s (promedio 27,5 s; el más lento, un tercio del límite) | ✅ Aprobado, con las observaciones de abajo |
+| CP-USA-02 | Al menos 3 de 4 dicen que sí | Primera ronda: 1 sí con condiciones, 2 tal vez y 1 no. Segunda ronda, después de las mejoras: 0 sí, 3 tal vez y 1 no. Ninguno la pagaría hoy | ❌ No aprobado en ninguna de las dos rondas |
+
+**Observaciones de CP-USA-01, para no sobrevender el resultado:**
+
+- Las personas ya habían visto la aplicación en la primera ronda; la sección 1 pide personas que no la conozcan. Aun así, ninguna había registrado un vehículo antes.
+- Se usaron dos dispositivos (2 en computador y 2 en celular), no uno solo. A cambio, la tarea se probó en los dos.
+- El error del Usuario 4 lo pidió quien dirigía la prueba, así que su tiempo incluye un intento fallido a propósito. Igual quedó bajo el límite.
+
+**Por qué CP-USA-02 no se aprueba:** la tarea les pareció fácil a los cuatro, pero la respuesta a "¿lo usarías?" depende de lo que le falta a cada negocio (carga desde Excel, mantenciones, seguimiento en tiempo real y reportes, la plata), no de lo fácil que es usarla. Coincide con lo de la primera ronda (sección 5) y con la evolución futura.
 
 ---
 
@@ -91,6 +110,14 @@ Las patentes empiezan con `SIM`, como pide la sección 4 de SIM-04 para los dato
 | Usuarios 1 y 4: datos de ejemplo poco serios | Hay que revisar y corregir los datos de la Empresa A en producción antes de la defensa (José). |
 | Usuario 3: un vehículo en mantención no debe poder asignarse | Ya funciona así: los turnos solo permiten vehículos activos (JOA-14, criterio 2). |
 
+**Cambios hechos por la segunda ronda** (formulario del vehículo):
+
+| Observación | Cambio |
+|---|---|
+| Usuario 3: "¿Dónde se guarda?" en el celular | En el celular, "Registrar vehículo" y "Cancelar" quedan pegados abajo de la pantalla mientras se llena el formulario. |
+| Usuario 4: el mensaje de error sigue después de corregir | El mensaje de un campo se quita apenas se corrige, sin volver a guardar. |
+| Usuario 1: ¿la patente va con guion? | Bajo la patente dice "Con o sin guion, se guarda igual." |
+
 **Quedan como evolución futura:** adjuntar el PDF o la foto de cada documento, carga masiva por CSV, conductor con acceso desde el celular (chequeo de salida, marca de inicio y término), historial de mantención por patente y por kilómetro, GPS, servicios con cliente y hora, costos y combustible, y control de recaudación contra boletos.
 
 ---
@@ -105,7 +132,8 @@ Los vehículos SIMU-01 a SIMU-04 quedan en la Empresa A de producción. Como la 
 
 - [x] Pasos de la prueba y hoja de la tarea (secciones 1 y 2).
 - [x] Primera ronda con los 4 usuarios: recorrido libre y opinión (sección 3), 06-12-2026.
-- [ ] Segunda sesión con la tarea cronometrada de CP-USA-01 y la pregunta de CP-USA-02.
-- [ ] Resultado de CP-USA-01 y CP-USA-02 (sección 4), también en SIM-04 (secciones 6.4 y 9).
+- [x] Segunda sesión con la tarea cronometrada de CP-USA-01 y la pregunta de CP-USA-02 (sección 3).
+- [x] Resultado de CP-USA-01 y CP-USA-02 (sección 4), también en SIM-04 (secciones 6.4 y 9).
+- [x] Arreglos del formulario del vehículo por la segunda ronda (sección 5).
 - [ ] Vehículos SIMU-01 a SIMU-04 desactivados (sección 6).
 - [ ] Revisión de José y Joaquín en el PR.
