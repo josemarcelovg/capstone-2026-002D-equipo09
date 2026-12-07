@@ -5,7 +5,7 @@
 | **Tarea** | [JOS-06] Redactar manual técnico |
 | **Responsable** | José Vargas (Developer). Aportan Simón Jofré y Joaquín Orellana. |
 | **Revisión** | Simón Jofré y Joaquín Orellana |
-| **Versión** | 0.4 |
+| **Versión** | 0.4.1 |
 | **Fecha** | 16-10-2026 (actualizado el 06-12-2026) |
 
 Este manual explica **cómo está construido MicroLogist y cómo se instala, configura, despliega y mantiene**. Está pensado para quien desarrolla o administra el sistema: el equipo, la profesora o quien continúe el proyecto. No es el manual de usuario: no explica cómo usar las pantallas. Eso está en el [manual de usuario](JOS-35_Manual_de_Usuario.md).
@@ -314,7 +314,7 @@ Implementados en [SIM-11](SIM-11_Alertas_por_Correo.md) (PB-15 y PB-16):
 ### 8.4 Operación diaria
 
 - **Registros de errores:** en desarrollo, en la terminal de `npm run dev`; en producción, en los logs de Vercel. Las acciones registran el error con `console.error` y al usuario le muestran un mensaje sin detalles.
-- **Monitoreo de disponibilidad (RNF-DIS-01):** desde el 05-12-2026, un monitor de UptimeRobot revisa `/login` cada 5 minutos y avisa por correo si no responde (CP-REN-05). `/login` no usa la base de datos, así que ese monitor no ve sus fallas: el 06-12-2026 respondía bien mientras las demás páginas fallaban por una migración sin aplicar (ERR-05). Por eso existe `GET /api/salud` (JOS-32): lee cada tabla con todas las columnas que espera la aplicación y responde 200 con `{"estado":"ok"}`, o 503 con `{"estado":"sin base"}` si la base no responde o le falta una columna. No pide sesión ni devuelve datos. Para usarla, se agrega en UptimeRobot un segundo monitor HTTP(s) a `https://micrologist-equipo09.vercel.app/api/salud`, cada 5 minutos **[POR CONFIRMAR: lo crea José]**. El de `/login` se deja como está, porque con él se mide CP-REN-05.
+- **Monitoreo de disponibilidad (RNF-DIS-01):** desde el 05-12-2026, un monitor de UptimeRobot revisa `/login` cada 5 minutos y avisa por correo si no responde (CP-REN-05). `/login` no usa la base de datos, así que ese monitor no ve sus fallas: el 06-12-2026 respondía bien mientras las demás páginas fallaban por una migración sin aplicar (ERR-05). Por eso existe `GET /api/salud` (JOS-32): lee cada tabla con todas las columnas que espera la aplicación y responde 200 con `{"estado":"ok"}`, o 503 con `{"estado":"sin base"}` si la base no responde o le falta una columna. No pide sesión ni devuelve datos. José Vargas agregó en UptimeRobot un segundo monitor HTTP(s) a `https://micrologist-equipo09.vercel.app/api/salud`, que la revisa cada 5 minutos: si la base falla, la ruta responde 503 y el monitor la marca caída. En la captura del 06-12-2026 los dos monitores estaban arriba, con 100 % ([captura](<../Evidencias de sistema/Aplicación/Capturas/SIM-04_CP-REN-05_uptimerobot_2026-12-06.png>)). El de `/login` se deja como está, porque con él se mide CP-REN-05.
 - **Dependencias:** la GitHub Action ejecuta `npm audit --omit=dev --audit-level=high` en cada PR y falla si aparece una vulnerabilidad alta o crítica en las dependencias de producción (RNF-SEG-10).
 
 ---
@@ -391,6 +391,7 @@ Implementados en [SIM-11](SIM-11_Alertas_por_Correo.md) (PB-15 y PB-16):
 | 0.3.1 | 02-12-2026 | ERR-04: `cross-spawn` 7.1.2 por un aviso crítico (sección 9). |
 | 0.3.2 | 06-12-2026 | JOS-28: la sesión se cierra después de 40 minutos sin usar la aplicación, con la cookie de actividad firmada y la variable `SECRETO_SESION` (secciones 4, 5.1 y 9). |
 | 0.4 | 06-12-2026 | Módulo de ingresos (JOA-56) y estado de turnos y del resumen de la flota al día (secciones 1 y 4). JOS-32: ruta `/api/salud` para un monitor que también revise la base de datos (secciones 4, 8.4 y 9). Pruebas al día: 185 unitarias y 80 de integración (sección 7). |
+| 0.4.1 | 06-12-2026 | JOS-39: segundo monitor de UptimeRobot sobre `/api/salud` creado, con su captura (sección 8.4). |
 
 En cada entrega se actualizan las secciones 1, 5.1, 8 y 9, y se agrega una fila a esta tabla.
 
