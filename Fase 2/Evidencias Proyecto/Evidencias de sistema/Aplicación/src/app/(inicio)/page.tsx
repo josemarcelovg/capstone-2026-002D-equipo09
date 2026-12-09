@@ -14,7 +14,7 @@ import {
 } from "@/lib/resumen";
 import { resumenDeLaFlota } from "@/lib/resumen-datos";
 import { contextoDeLaSesion, usuarioDeLaSesion } from "@/lib/sesion";
-import { ESTADOS } from "@/lib/vehiculos";
+import { DESCRIPCION_ESTADO, ESTADOS } from "@/lib/vehiculos";
 import { BOTON_PRINCIPAL, TARJETA } from "../estilos";
 import { IconoBus, IconoDocumento, IconoFlecha, IconoMas, IconoReloj, IconoTurno, IconoVigente } from "../iconos";
 import { COLOR_ESTADO, type Tono } from "../insignia";
@@ -77,6 +77,17 @@ export default async function PaginaInicio() {
                   />
                 ))}
               </ul>
+              <details className="border-t border-stone-200 px-4 py-3 text-sm sm:px-5">
+                <summary className="cursor-pointer font-medium text-stone-700">¿Qué significa cada estado?</summary>
+                <dl className="mt-2 grid gap-1.5 text-stone-700">
+                  {ESTADOS.map((estado) => (
+                    <div key={estado}>
+                      <dt className="inline font-semibold">{ETIQUETA_VEHICULOS[estado]}:</dt>{" "}
+                      <dd className="inline">{DESCRIPCION_ESTADO[estado]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
             </div>
           )}
         </Bloque>

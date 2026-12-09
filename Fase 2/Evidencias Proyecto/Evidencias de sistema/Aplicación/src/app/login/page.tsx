@@ -78,7 +78,7 @@ export default async function PaginaLogin({ searchParams }: PageProps<"/login">)
           </div>
           <p className="mt-4 text-center text-sm text-stone-600">¿Necesitas una cuenta?</p>
           <p className="text-center text-sm font-semibold text-orange-800">
-            Pídesela al administrador de tu empresa
+            Escríbele al equipo de MicroLogist y creamos la de tu empresa
           </p>
           <p className="mt-8 text-center text-xs text-stone-500">© 2026 MicroLogist</p>
         </div>

@@ -5,6 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 import { useEffect, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { llamarAlServidor, SIN_CONEXION } from "@/lib/guardado";
 import {
+  DESCRIPCION_ESTADO,
   ETIQUETA_ESTADO,
   ETIQUETA_TIPO,
   TIPOS,
@@ -24,6 +25,7 @@ function Campo({
   error,
   opcional = false,
   ancho = false,
+  ayuda,
   children,
 }: {
   nombre: string;
@@ -31,6 +33,7 @@ function Campo({
   error?: string;
   opcional?: boolean;
   ancho?: boolean;
+  ayuda?: string;
   children: ReactNode;
 }) {
   return (
@@ -40,6 +43,11 @@ function Campo({
         {opcional && <span className="font-normal text-stone-500"> (opcional)</span>}
       </label>
       {children}
+      {ayuda && !error && (
+        <p id={`${nombre}-ayuda`} className="mt-1 text-xs text-stone-600">
+          {ayuda}
+        </p>
+      )}
       {error && (
         <p id={`${nombre}-error`} className="mt-1 text-sm text-red-700">
           {error}
@@ -91,6 +99,17 @@ export function VehiculoForm({
     });
   }
 
+  // Al corregir un campo se quita su mensaje de error, sin esperar a guardar otra vez.
+  function limpiarError(evento: FormEvent<HTMLFormElement>) {
+    const nombre = (evento.target as HTMLInputElement).name as keyof ErroresVehiculo;
+    if (!errores[nombre]) return;
+    setErrores((actuales) => {
+      const quedan = { ...actuales };
+      delete quedan[nombre];
+      return quedan;
+    });
+  }
+
   const control = (nombre: keyof DatosVehiculo) => ({
     id: nombre,
     name: nombre,
@@ -101,7 +120,7 @@ export function VehiculoForm({
   });
 
   return (
-    <form onSubmit={enviar} noValidate className="rounded-xl border border-stone-200 bg-white shadow-sm p-4 sm:p-6">
+    <form onSubmit={enviar} onChange={limpiarError} noValidate className="rounded-xl border border-stone-200 bg-white shadow-sm p-4 sm:p-6">
       {errores.general && (
         <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-800">
           {errores.general}
@@ -109,8 +128,18 @@ export function VehiculoForm({
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Campo nombre="patente" etiqueta="Patente" error={errores.patente}>
-          <CampoPatente {...control("patente")} placeholder="BBCD12" maxLength={10} />
+        <Campo
+          nombre="patente"
+          etiqueta="Patente"
+          error={errores.patente}
+          ayuda="Con o sin guion, se guarda igual."
+        >
+          <CampoPatente
+            {...control("patente")}
+            aria-describedby={errores.patente ? "patente-error" : "patente-ayuda"}
+            placeholder="BBCD12"
+            maxLength={10}
+          />
         </Campo>
 
         <Campo nombre="tipo" etiqueta="Tipo" error={errores.tipo}>
@@ -166,6 +195,7 @@ export function VehiculoForm({
               <option value="activo">{ETIQUETA_ESTADO.activo}</option>
               <option value="en_mantencion">{ETIQUETA_ESTADO.en_mantencion}</option>
             </select>
+            <p className="mt-1 text-xs text-stone-600">{DESCRIPCION_ESTADO.en_mantencion}</p>
           </Campo>
         )}
 
@@ -191,7 +221,8 @@ export function VehiculoForm({
         </Campo>
       </div>
 
-      <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      {/* En el celular los botones quedan pegados abajo, para no tener que buscar dónde se guarda. */}
+      <div className="sticky bottom-0 -mx-4 mt-6 flex flex-col-reverse gap-3 border-t border-stone-200 bg-white px-4 py-3 sm:static sm:mx-0 sm:flex-row sm:justify-end sm:border-0 sm:p-0">
         <Link
           href="/vehiculos"
           className={BOTON_SECUNDARIO}

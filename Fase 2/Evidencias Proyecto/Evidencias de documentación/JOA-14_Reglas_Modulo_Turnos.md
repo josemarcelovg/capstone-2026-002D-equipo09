@@ -48,6 +48,7 @@ Fuera de este módulo:
 | Dueño pasa a mantención o inactivo | Sus turnos futuros **no se anulan solos**. Se muestran con un aviso ("Vehículo en mantención", "Vehículo inactivo" o "Conductor inactivo") para reasignarlos. Al desactivar un vehículo o conductor con turnos futuros, el mensaje de confirmación indica cuántos tiene. | El responsable decide qué hacer. Anular en automático podría dejar jornadas sin cubrir sin que nadie se dé cuenta. |
 | Vista | **Por día**, en 3 bloques (mañana, tarde y noche). | Es la pregunta del día a día: "¿quién sale hoy?". Se ve bien en el celular. |
 | Implementación | Para la defensa de título, entre Simón y Joaquín (JOA-08, sección 2). | Depende de conductores (Iteración 4). |
+| Documentos vencidos (agregado el 07-12-2026, prueba con usuarios SIM-16) | Un vehículo o conductor con algún documento vencido en la fecha del turno se puede asignar, pero se avisa: en la lista del formulario ("Documentos vencidos"), bajo lo elegido, y en la tarjeta y la planilla del turno. Un documento que vence ese mismo día todavía sirve. | Una usuaria asignó un turno con un permiso y una licencia vencidos sin ningún aviso. Se avisa y no se bloquea, para no impedir reemplazos urgentes mientras se renueva un documento ya pagado. |
 
 ---
 

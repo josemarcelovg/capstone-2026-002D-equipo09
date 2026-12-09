@@ -140,6 +140,23 @@ export function IconoIngreso(props: PropsIcono) {
   );
 }
 
+export function IconoDescarga(props: PropsIcono) {
+  return (
+    <Icono {...props}>
+      <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" />
+    </Icono>
+  );
+}
+
+export function IconoImprimir(props: PropsIcono) {
+  return (
+    <Icono {...props}>
+      <path d="M7 9V4h10v5M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19 17h-2" />
+      <rect x="7" y="14" width="10" height="6" rx="1" />
+    </Icono>
+  );
+}
+
 export function IconoReloj(props: PropsIcono) {
   return (
     <Icono {...props}>
