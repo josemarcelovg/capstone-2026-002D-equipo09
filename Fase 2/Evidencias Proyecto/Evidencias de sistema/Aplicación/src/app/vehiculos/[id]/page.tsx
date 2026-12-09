@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { MENSAJES_MANTENCION } from "@/lib/mantenciones";
 import { textoTurnosFuturos } from "@/lib/turnos";
 import { contarTurnosDesdeHoy } from "@/lib/turnos-datos";
 import { contextoDeTurnos } from "@/lib/turnos-sesion";
@@ -14,7 +15,13 @@ import { IconoImprimir } from "../../iconos";
 import { BotonActivacion } from "../boton-activacion";
 import { InsigniaEstado } from "../insignia-estado";
 import { SeccionConductor } from "../seccion-conductor";
+import { SeccionMantenciones } from "../seccion-mantenciones";
 import { VehiculoForm } from "../vehiculo-form";
+
+const MENSAJES_MANTENCION_FICHA = new Map([
+  ["mantencion-registrada", MENSAJES_MANTENCION.registrada],
+  ["mantencion-anulada", MENSAJES_MANTENCION.anulada],
+]);
 
 // El título y la página usan la misma consulta.
 const buscarVehiculo = cache(obtenerVehiculo);
@@ -32,7 +39,8 @@ export default async function PaginaVehiculo({ params, searchParams }: PageProps
 
   const patente = formatearPatente(vehiculo.patente);
   const inactivo = vehiculo.estado === "inactivo";
-  const mensaje = mensajeDeDocumento((await searchParams).mensaje);
+  const parametro = (await searchParams).mensaje;
+  const mensaje = MENSAJES_MANTENCION_FICHA.get(String(parametro)) ?? mensajeDeDocumento(parametro);
   // Para la confirmación al desactivar: sus turnos no se anulan solos (JOA-14, criterio 11).
   const avisoTurnos = inactivo
     ? null
@@ -61,6 +69,8 @@ export default async function PaginaVehiculo({ params, searchParams }: PageProps
       <VehiculoForm vehiculo={vehiculo} conductores={(await opcionesDeDueno("conductor")).conductores} />
 
       <SeccionDocumentos dueno={{ tipo: "vehiculo", id: vehiculo.id, nombre: patente, activo: !inactivo }} />
+
+      <SeccionMantenciones vehiculoId={vehiculo.id} activo={!inactivo} />
 
       <SeccionConductor conductorId={vehiculo.conductorId} />
 
