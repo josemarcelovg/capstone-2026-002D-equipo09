@@ -124,10 +124,11 @@ Las mismas 4 personas, con la hoja de la sección 2, en la versión publicada. S
 |---|---|
 | Usuarios 1 y 2: "65 buses uno por uno, no", "si alguien me carga los buses" | "Cargar desde Excel" en Vehículos: se pegan las filas copiadas de Excel o se elige un CSV, se revisa cada fila y se registran todas juntas. |
 | Usuarios 2 y 4: acreditar los documentos ante los clientes | "Reporte para clientes" en la ficha del vehículo: sus documentos y los del conductor, con el estado a la fecha, para imprimir o guardar como PDF. |
+| Usuario 3: "no me resuelve las mantenciones"; sin historial por patente ni mantención por kilómetro | Historial de mantenciones en la ficha del vehículo, con próxima mantención por fecha o kilómetros, aviso en Inicio y lo gastado ([JOA-58](JOA-58_Historial_de_Mantenciones.md), con migración). |
 
 Si se vuelve a preguntar CP-USA-02 después de estos cambios, se anota como una tercera ronda, sin borrar las dos anteriores.
 
-**Quedan como evolución futura:** adjuntar el PDF o la foto de cada documento, conductor con acceso desde el celular (chequeo de salida, marca de inicio y término), historial de mantención por patente y por kilómetro, GPS, servicios con cliente y hora, costos y combustible, y control de recaudación contra boletos.
+**Quedan como evolución futura:** adjuntar el PDF o la foto de cada documento, conductor con acceso desde el celular (chequeo de salida, marca de inicio y término), reporte de fallas del conductor, GPS, servicios con cliente y hora, costos y combustible, y control de recaudación contra boletos.
 
 ---
 

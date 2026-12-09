@@ -136,6 +136,10 @@ Aprieta la patente en la lista. La ficha del vehículo muestra sus datos, sus **
 
 En la ficha del vehículo, **Reporte para clientes** muestra sus documentos y los de su conductor, con el estado de cada uno a la fecha. Arriba dice si la documentación está al día. Para enviarlo, aprieta **Imprimir** y elige «Guardar como PDF».
 
+### 5.3.2 Mantenciones
+
+En la ficha del vehículo, la sección **Mantenciones** guarda el historial. Con **Registrar mantención** anotas la fecha, si fue preventiva o correctiva, qué se hizo y, si quieres, los kilómetros, el costo y el taller. Si anotas cuándo toca la próxima (por fecha, por kilómetros o ambas), MicroLogist la muestra arriba de la sección y en **Inicio**, en "Mantenciones por hacer", cuando falten 15 días o 1.000 km, o si ya pasó. Si te equivocaste, **anula** la mantención y regístrala de nuevo: no se borra, queda tachada.
+
 ### 5.4 Desactivar y reactivar
 
 Si un vehículo se vendió o dejó de usarse, abre su ficha y aprieta **Desactivar vehículo**. La aplicación pide confirmar. **No se borra:** deja de aparecer en la lista y en los formularios, pero se conserva con su historial. Para verlo, marca **Incluir inactivos**; desde su ficha puedes apretar **Reactivar vehículo** cuando quieras.
