@@ -5,7 +5,7 @@
 | **Tarea** | [JOA-56] Definir campos y reglas del módulo de ingresos y construirlo |
 | **Responsable** | Joaquín Orellana (Product Owner) |
 | **Revisión** | José Vargas (modelo de datos) y Simón Jofré (implementación y pruebas) |
-| **Estado** | Terminado: en producción desde el 06-12-2026 (PR #142). Aprobó sus 8 criterios en [JOS-29](JOS-29_Pruebas_Modulo_Ingresos.md) y sus dos observaciones se corrigieron en JOS-31 (PR #147) |
+| **Estado** | **Retirado el 09-12-2026 (JOA-60, PR #161):** el equipo decidió quitar el módulo de la aplicación (pantallas, menú, opción en Mi empresa y pruebas). La tabla `ingreso` y la columna `empresa.modulo_ingresos` quedan en la base, sin uso, para no perder datos ni sumar una migración. Antes: terminado, en producción desde el 06-12-2026 (PR #142). Aprobó sus 8 criterios en [JOS-29](JOS-29_Pruebas_Modulo_Ingresos.md) y sus dos observaciones se corrigieron en JOS-31 (PR #147) |
 | **Fecha** | 06-12-2026 |
 
 Este documento fija las reglas de los ítems opcionales **PB-21**, **PB-22** y **PB-23** del [Product Backlog](JOA-08_Product_Backlog.md) y cierra sus **[POR CONFIRMAR]** y los de la tabla `ingreso` del [modelo de datos](JOS-04_Modelo_de_Datos.md) (secciones 3.8 y 6), con las propuestas que ya estaban en JOS-04. Sigue el mismo formato que [JOA-14](JOA-14_Reglas_Modulo_Turnos.md).

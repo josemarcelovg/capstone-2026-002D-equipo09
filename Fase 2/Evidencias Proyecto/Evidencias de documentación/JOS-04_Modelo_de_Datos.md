@@ -320,6 +320,8 @@ Restricción única: `(documento_id, fecha_vencimiento, dias_anticipacion)`. El 
 
 ### 3.8 `ingreso` · módulo opcional (PB-21 a PB-23, [JOA-56](JOA-56_Reglas_Modulo_Ingresos.md))
 
+**Sin uso desde el 09-12-2026:** el equipo quitó el módulo de la aplicación. La tabla y la columna `empresa.modulo_ingresos` se conservan, sin migración que las borre, para no perder datos.
+
 | Columna | Tipo | Obl. | Restricciones y reglas |
 |---|---|---|---|
 | `id` | `uuid` | Sí | PK. |

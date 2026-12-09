@@ -150,6 +150,7 @@ Si se vuelve a preguntar CP-USA-02 después de estos cambios, se anota como una 
 | Usuario 2: 130 conductores | "Cargar desde Excel" también en Conductores. |
 | Usuario 3: la ayuda del estado | La ayuda cambia con el estado elegido. |
 | Usuarios 1 y 4: datos de ejemplo | Limpieza en producción, a cargo del equipo (sección 6). |
+| Usuario 1: controlar los ingresos | No se aborda: el 09-12-2026 el equipo decidió quitar el módulo de ingresos de la aplicación (JOA-56). |
 
 **Quedan como evolución futura:** adjuntar el PDF o la foto de cada documento, conductor con acceso desde el celular (chequeo de salida, marca de inicio y término), reporte de fallas del conductor, GPS, servicios con cliente y hora, costos y combustible, y control de recaudación contra boletos.
 

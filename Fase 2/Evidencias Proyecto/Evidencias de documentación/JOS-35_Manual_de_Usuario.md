@@ -25,7 +25,7 @@ MicroLogist ordena en un solo lugar los vehículos, los conductores, los turnos 
 - La dirección de la aplicación: `https://micrologist-equipo09.vercel.app`.
 - Tu correo y tu contraseña. Las cuentas no se crean desde la aplicación: te las entrega el administrador.
 
-Cada empresa ve **solo sus propios datos**. Nadie de otra empresa puede ver ni cambiar tus vehículos, conductores, documentos, turnos o ingresos.
+Cada empresa ve **solo sus propios datos**. Nadie de otra empresa puede ver ni cambiar tus vehículos, conductores, documentos o turnos.
 
 ---
 
@@ -62,8 +62,7 @@ En el computador, el menú está a la izquierda:
 | Flota | **Conductores** | Registrar y controlar a los conductores (sección 6). |
 | Flota | **Turnos** | Ver quién sale cada día y asignar vehículo y conductor (sección 9). |
 | Flota | **Documentos** | Controlar los vencimientos (sección 7). |
-| Flota | **Ingresos** | Solo si la empresa activó este módulo (sección 11). |
-| Cuenta | **Mi empresa** | Datos de contacto de la empresa y módulos (sección 10). |
+| Cuenta | **Mi empresa** | Datos de contacto de la empresa (sección 10). |
 
 Abajo del menú aparece el nombre de tu empresa.
 
@@ -270,45 +269,9 @@ Aquí están los datos de contacto de la empresa:
 
 Aprieta **Guardar cambios** para guardar.
 
-En esta misma pantalla se **activa o desactiva el módulo de ingresos** (sección 11).
-
 ---
 
-## 11. Ingresos (módulo opcional)
-
-Sirve para llevar un control simple de lo que recauda la operación: la recaudación diaria de un vehículo o el ingreso de un servicio. **Viene desactivado**: solo lo ven las empresas que lo activan. No incluye pagos, facturación ni reportes avanzados.
-
-### 11.1 Activar o desactivar el módulo
-
-En **Mi empresa**, en la sección **Ingresos**, aprieta **Activar**. Desde ese momento aparece **Ingresos** en el menú.
-
-![Módulo de ingresos activado en Mi empresa](<../Evidencias de sistema/Aplicación/Capturas/34-ingresos-modulo-activado.png>)
-
-Para quitarlo, aprieta **Desactivar** y confirma. **Desactivarlo no borra los ingresos**: si lo activas de nuevo, vuelven a verse.
-
-### 11.2 Registrar un ingreso
-
-1. Entra a **Ingresos** y aprieta **Registrar ingreso**.
-2. Completa:
-   - **Fecha:** hoy o una fecha pasada, nunca futura.
-   - **Monto en pesos:** sin decimales, por ejemplo `150.000`. Puedes escribirlo con o sin puntos y con o sin signo `$`. Debe ser mayor que cero y hasta $999.999.999.
-   - **Vehículo** (opcional): para la recaudación de un vehículo. Déjalo en **Sin vehículo** si el ingreso es de la empresa.
-   - **Descripción** (opcional): por ejemplo, el servicio realizado o el recorrido.
-3. Aprieta **Registrar ingreso**. Aparece **"Ingreso registrado correctamente."**.
-
-### 11.3 Ver los ingresos de un período
-
-![Ingresos del mes en curso con su total](<../Evidencias de sistema/Aplicación/Capturas/41-ingresos-mes-en-curso.png>)
-
-Por defecto se ve el **mes en curso hasta hoy**. Con **Desde** y **Hasta** eliges otro período, de hasta 366 días, y puedes filtrar por **vehículo**. Arriba se muestra el **total del período** y cuántos ingresos hay. **Exportar a Excel** descarga los ingresos del período, con el total al final.
-
-### 11.4 Corregir o anular un ingreso
-
-Abre el ingreso para **corregirlo** y aprieta **Guardar cambios**. Si se registró por error, aprieta **Anular ingreso** y confirma; aparece **"Ingreso anulado."**. Un ingreso anulado **no se borra**: queda tachado en la lista, **no suma en el total** y ya no se puede modificar.
-
----
-
-## 12. Si algo sale mal
+## 11. Si algo sale mal
 
 | Lo que ves | Qué hacer |
 |---|---|
@@ -321,10 +284,10 @@ Abre el ingreso para **corregirlo** y aprieta **Guardar cambios**. Si se registr
 
 ---
 
-## 13. Preguntas frecuentes
+## 12. Preguntas frecuentes
 
-**¿Puedo borrar un vehículo, un conductor, un turno o un ingreso?**
-No. Se **desactivan** (vehículos y conductores) o se **anulan** (turnos e ingresos), para no perder el historial. Así se puede revisar después qué pasó.
+**¿Puedo borrar un vehículo, un conductor o un turno?**
+No. Se **desactivan** (vehículos y conductores) o se **anulan** (turnos), para no perder el historial. Así se puede revisar después qué pasó.
 
 **¿Varias personas de la empresa pueden usar la aplicación?**
 Sí: el administrador puede crear más de una cuenta para la empresa. Hoy todas las cuentas pueden hacer lo mismo; los usuarios con distintos permisos (por ejemplo, alguien que no pueda desactivar) están en la evolución futura del producto.
@@ -340,17 +303,18 @@ No. Cada empresa ve solo lo suyo, y eso se comprobó en las pruebas con dos empr
 
 ---
 
-## 14. Historial de cambios
+## 13. Historial de cambios
 
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 06-12-2026 | Primera versión: todas las pantallas del sistema publicado, con turnos, resumen de la flota e ingresos. |
 | 1.1 | 06-12-2026 | Formulario de vehículos (JOS-37): el cursor parte en Patente, los ejemplos de Marca y Modelo dicen "Ej.:" y el mensaje de la patente explica el formato. |
 | 1.2 | 07-12-2026 | Mejoras de la prueba con usuarios (SIM-16): aviso de documentos vencidos en turnos, planilla para imprimir, exportar a Excel documentos e ingresos, qué significa cada estado del vehículo y a quién escribir si no tienes cuenta o contraseña. |
+| 1.3 | 09-12-2026 | Tercera ronda de la prueba con usuarios (JOA-59): correo de soporte, documentos que faltan, carga de conductores desde Excel y registro de solo las filas correctas. Se quita el módulo de ingresos, por decisión del equipo. |
 
 ---
 
-## 15. Checklist de JOS-35
+## 14. Checklist de JOS-35
 
 - [x] Explica cada pantalla con los nombres de campos, botones y mensajes que muestra la aplicación.
 - [x] Incluye capturas de las pantallas principales.

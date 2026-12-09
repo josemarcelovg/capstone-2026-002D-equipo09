@@ -78,7 +78,7 @@ model Empresa {
   /// Recibe los avisos de vencimiento.
   emailContacto  String   @map("email_contacto") @db.VarChar(254)
   telefono       String?  @db.VarChar(20)
-  /// Módulo opcional de ingresos (PB-21). Viene desactivado; desactivarlo no borra los ingresos.
+  /// Módulo de ingresos (PB-21), quitado de la aplicación el 09-12-2026. La columna se conserva sin uso.
   moduloIngresos Boolean  @default(false) @map("modulo_ingresos")
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
@@ -251,7 +251,8 @@ model Turno {
   @@map("turno")
 }
 
-/// Ingreso de la operación (JOA-56): recaudación diaria o ingreso por servicio. No se borra: se anula.
+/// Ingreso de la operación (JOA-56). Sin uso desde el 09-12-2026: el módulo se quitó de la aplicación,
+/// pero la tabla se conserva para no perder datos.
 model Ingreso {
   id          String   @id @default(uuid()) @db.Uuid
   empresaId   String   @map("empresa_id") @db.Uuid
