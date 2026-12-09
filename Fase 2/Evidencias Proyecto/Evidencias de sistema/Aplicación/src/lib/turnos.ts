@@ -163,7 +163,8 @@ export const AVISO_DOCUMENTOS = {
 // Texto bajo la lista del formulario cuando lo elegido tiene documentos vencidos en esa fecha.
 export function advertenciaDocumentos(dueno: "vehiculo" | "conductor", fecha: string) {
   const quien = dueno === "vehiculo" ? "Este vehículo" : "Este conductor";
-  return `${quien} tiene documentos vencidos el ${formatearFecha(fecha)}. Puedes asignarlo, pero revisa sus documentos antes de que salga.`;
+  // "El día del turno" para que no se lea como que vencieron ese día (tercera ronda, SIM-16).
+  return `${quien} tendrá documentos vencidos el día del turno (${formatearFecha(fecha)}). Puedes asignarlo, pero revisa sus documentos antes de que salga.`;
 }
 
 // Texto para la confirmación al desactivar un vehículo o conductor con turnos desde hoy

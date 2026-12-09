@@ -42,13 +42,15 @@ export function FormularioImportar() {
     if (archivo) revisar(await leerArchivo(archivo));
   }
 
-  function registrar() {
+  function registrar(soloCorrectas = false) {
     iniciarGuardado(async () => {
       setResultado(
-        await llamarAlServidor(() => importarVehiculos(texto), { error: SIN_CONEXION }, unstable_rethrow),
+        await llamarAlServidor(() => importarVehiculos(texto, soloCorrectas), { error: SIN_CONEXION }, unstable_rethrow),
       );
     });
   }
+
+  const correctas = filas.length - conErrores;
 
   return (
     <div className="grid gap-4">
@@ -110,7 +112,7 @@ export function FormularioImportar() {
           <p className={`mt-1 text-sm ${listos ? "text-emerald-800" : "text-red-800"}`}>
             {listos
               ? `${filas.length} ${filas.length === 1 ? "vehículo listo" : "vehículos listos"} para registrar.`
-              : `${conErrores} de ${filas.length} filas tienen errores. Corrígelas en tu planilla y vuelve a pegarla: no se registra ningún vehículo hasta que todas estén bien.`}
+              : `${conErrores} de ${filas.length} filas tienen errores. Corrígelas en tu planilla y vuelve a pegarla, o registra solo las que están bien y carga las otras después.`}
           </p>
 
           <div className="mt-3 max-h-96 overflow-auto rounded-lg border border-stone-200">
@@ -152,11 +154,20 @@ export function FormularioImportar() {
             </table>
           </div>
 
-          <button type="button" onClick={registrar} disabled={!listos || guardando} className={`mt-4 ${BOTON_PRINCIPAL}`}>
-            {guardando
-              ? "Registrando…"
-              : `Registrar ${filas.length} ${filas.length === 1 ? "vehículo" : "vehículos"}`}
-          </button>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <button type="button" onClick={() => registrar()} disabled={!listos || guardando} className={BOTON_PRINCIPAL}>
+              {guardando
+                ? "Registrando…"
+                : listos
+                  ? `Registrar ${filas.length} ${filas.length === 1 ? "vehículo" : "vehículos"}`
+                  : `Corrige ${conErrores} ${conErrores === 1 ? "fila" : "filas"} para registrar todo`}
+            </button>
+            {!listos && correctas > 0 && (
+              <button type="button" onClick={() => registrar(true)} disabled={guardando} className={BOTON_SECUNDARIO}>
+                {`Registrar solo ${correctas === 1 ? "la fila correcta" : `las ${correctas} filas correctas`}`}
+              </button>
+            )}
+          </div>
         </section>
       )}
     </div>

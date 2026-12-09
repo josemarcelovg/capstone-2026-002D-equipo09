@@ -111,3 +111,24 @@ export async function actualizarConductor(
     throw error;
   }
 }
+
+// RUT de la planilla que la empresa ya tiene registrados (para la carga masiva).
+export async function rutsRegistrados(ruts: string[]): Promise<{ rut: string; activo: boolean }[]> {
+  if (ruts.length === 0) return [];
+  const empresaId = await empresaDeLaSesion();
+  return prisma.conductor.findMany({ where: { empresaId, rut: { in: ruts } }, select: { rut: true, activo: true } });
+}
+
+// Registra todos los conductores de la lista o ninguno. Todos parten activos.
+export async function crearConductores(lista: DatosConductor[]): Promise<number> {
+  const empresaId = await empresaDeLaSesion();
+  try {
+    const { count } = await prisma.conductor.createMany({
+      data: lista.map((datos) => ({ ...datos, activo: true, empresaId })),
+    });
+    return count;
+  } catch (error) {
+    if (codigoPrisma(error) === "P2002") throw new RutDuplicadoError(false);
+    throw error;
+  }
+}

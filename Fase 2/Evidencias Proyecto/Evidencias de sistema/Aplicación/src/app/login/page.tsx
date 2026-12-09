@@ -3,6 +3,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { accesoDelEntorno } from "@/lib/acceso";
+import { CORREO_SOPORTE } from "@/lib/contacto";
 import { MINUTOS_SIN_USO, MOTIVO_INACTIVIDAD } from "@/lib/inactividad";
 import { usuarioDeLaSesion } from "@/lib/sesion";
 import { IconoEscudo } from "../iconos";
@@ -77,8 +78,10 @@ export default async function PaginaLogin({ searchParams }: PageProps<"/login">)
             <span aria-hidden="true" className="h-px flex-1 bg-stone-200" />
           </div>
           <p className="mt-4 text-center text-sm text-stone-600">¿Necesitas una cuenta?</p>
-          <p className="text-center text-sm font-semibold text-orange-800">
-            Escríbele al equipo de MicroLogist y creamos la de tu empresa
+          <p className="text-center text-sm text-stone-700">
+            Escríbenos a{" "}
+            <a href={`mailto:${CORREO_SOPORTE}`} className="font-semibold text-orange-800 underline">{CORREO_SOPORTE}</a>{" "}
+            y creamos la de tu empresa.
           </p>
           <p className="mt-8 text-center text-xs text-stone-500">© 2026 MicroLogist</p>
         </div>

@@ -12,7 +12,10 @@ import {
 } from "@/lib/documentos";
 import { hayDocumentos, listarDocumentos } from "@/lib/documentos-datos";
 import { formatearFecha, hoyEnChile } from "@/lib/fechas";
+import { documentosFaltantes } from "@/lib/faltantes-datos";
+import { contextoDeLaSesion } from "@/lib/sesion";
 import { Encabezado, MensajeExito } from "../../encabezado";
+import { AvisoFaltantes } from "../aviso-faltantes";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CONTROL, TARJETA } from "../../estilos";
 import { IconoDescarga, IconoDocumento, IconoFlecha, IconoMas } from "../../iconos";
 import { BARRA_ESTADO } from "../../insignia";
@@ -93,6 +96,8 @@ export default async function PaginaDocumentos({ searchParams }: PageProps<"/doc
       </Encabezado>
 
       {mensaje && <MensajeExito>{mensaje}</MensajeExito>}
+
+      <AvisoFaltantes faltantes={await documentosFaltantes(await contextoDeLaSesion())} className="mt-4" />
 
       {sinRegistros ? (
         <div className="mt-6 rounded-xl border-2 border-dashed border-stone-300 bg-white px-4 py-12 text-center">

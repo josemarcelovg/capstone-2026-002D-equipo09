@@ -22,7 +22,7 @@ Estas dos funciones salen de la [prueba con usuarios](SIM-16_Prueba_con_Usuarios
 | Columnas | La primera fila trae los títulos. Obligatorias: Patente, Tipo, Marca, Modelo, Año y Capacidad de pasajeros. Opcionales: Número interno, Color y Observaciones. El orden no importa, ni las mayúsculas o tildes, y se aceptan nombres comunes ("PPU", "Asientos", "N° interno"). Hay una plantilla para descargar. |
 | Validación | Cada fila se valida con las mismas reglas del formulario (JOS-37). El tipo acepta el nombre que se ve en pantalla (Bus, Minibús, Van, Furgón, Automóvil, Otro) y "Bus urbano" o "interurbano" como bus. "19 pasajeros" o "2.022" se leen como número. |
 | Repetidas | Una patente repetida dentro de la planilla o que la empresa ya tiene registrada es un error de esa fila. |
-| Todo o nada | Se muestra cada fila con "Bien" o con sus errores y su número de fila en la planilla. Solo se registra si todas están bien, y entonces se guardan todas juntas. Si algo falla, no se guarda ninguna. |
+| Todo o nada | Se muestra cada fila con "Bien" o con sus errores y su número de fila en la planilla. Por defecto solo se registra si todas están bien, y entonces se guardan todas juntas. Si algo falla, no se guarda ninguna. Desde la tercera ronda ([JOA-59](JOA-59_Arreglos_Tercera_Ronda.md)), con errores el botón dice "Corrige N filas para registrar todo" y se puede elegir "Registrar solo las N filas correctas"; el listado avisa cuántas quedaron fuera. |
 | Límite | Hasta 500 vehículos por carga. |
 | Lo que no carga | Los vehículos entran como activos y sin conductor. Conductores y documentos se agregan después en la ficha. |
 | Empresa | Los vehículos quedan en la empresa de la sesión. La revisión de patentes repetidas solo mira esa empresa. |

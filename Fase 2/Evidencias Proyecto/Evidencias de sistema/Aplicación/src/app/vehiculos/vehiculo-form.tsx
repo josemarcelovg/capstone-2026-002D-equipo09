@@ -12,6 +12,7 @@ import {
   validarVehiculo,
   type DatosVehiculo,
   type ErroresVehiculo,
+  type Estado,
   type Vehiculo,
 } from "@/lib/vehiculos";
 import { guardarVehiculo } from "./acciones";
@@ -67,6 +68,7 @@ export function VehiculoForm({
 }) {
   const [errores, setErrores] = useState<ErroresVehiculo>({});
   const [guardando, iniciarGuardado] = useTransition();
+  const [estado, setEstado] = useState<Estado>(vehiculo?.estado ?? "activo");
 
   // Al registrar, el cursor parte en la patente para escribir al tiro. Va en un efecto porque
   // autoFocus no se aplica cuando la página llega cargada desde el servidor.
@@ -191,11 +193,18 @@ export function VehiculoForm({
           <input type="hidden" name="estado" value="inactivo" />
         ) : (
           <Campo nombre="estado" etiqueta="Estado" error={errores.estado}>
-            <select {...control("estado")} defaultValue={vehiculo?.estado ?? "activo"}>
+            <select
+              {...control("estado")}
+              defaultValue={vehiculo?.estado ?? "activo"}
+              onChange={(evento) => setEstado(evento.currentTarget.value as Estado)}
+            >
               <option value="activo">{ETIQUETA_ESTADO.activo}</option>
               <option value="en_mantencion">{ETIQUETA_ESTADO.en_mantencion}</option>
             </select>
-            <p className="mt-1 text-xs text-stone-600">{DESCRIPCION_ESTADO.en_mantencion}</p>
+            {/* Explica el estado elegido, no siempre "En mantención" (tercera ronda, SIM-16). */}
+            <p className="mt-1 text-xs text-stone-600">
+              <span className="font-semibold">{ETIQUETA_ESTADO[estado]}:</span> {DESCRIPCION_ESTADO[estado]}
+            </p>
           </Campo>
         )}
 

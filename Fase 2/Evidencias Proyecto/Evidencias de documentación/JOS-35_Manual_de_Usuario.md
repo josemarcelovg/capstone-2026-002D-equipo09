@@ -39,7 +39,7 @@ Cada empresa ve **solo sus propios datos**. Nadie de otra empresa puede ver ni c
 
 Si el correo o la contraseña están mal, aparece **"Correo o contraseña incorrectos."**. El mensaje no dice cuál de los dos está mal, para proteger las cuentas. Si te equivocas muchas veces seguidas, la aplicación pide esperar unos minutos antes de intentarlo otra vez.
 
-**¿No tienes cuenta o no recuerdas la contraseña?** Escríbele al equipo de MicroLogist, como dice la misma pantalla: crea la cuenta de tu empresa o te ayuda a restablecer la contraseña.
+**¿No tienes cuenta o no recuerdas la contraseña?** Escribe a **contacto@micrologist.cl**, el correo que aparece en la misma pantalla: el equipo crea la cuenta de tu empresa o te ayuda a restablecer la contraseña.
 
 ### 2.2 Cerrar sesión
 
@@ -118,7 +118,7 @@ Si falta un dato o está mal escrito, el campo se marca en rojo con un mensaje q
 
 ### 5.1.1 Cargar varios vehículos desde Excel
 
-En Vehículos, aprieta **Cargar desde Excel**. Puedes descargar la plantilla o usar tu propia planilla, siempre que la primera fila tenga los títulos Patente, Tipo, Marca, Modelo, Año y Capacidad de pasajeros (Número interno, Color y Observaciones son opcionales). Selecciona las filas en Excel con sus títulos, cópialas y pégalas en el cuadro, o elige el archivo CSV. La aplicación revisa cada fila y te dice cuáles tienen errores y por qué. Cuando todas están bien, aprieta **Registrar** y se guardan todas juntas. Si alguna tiene un error, no se guarda ninguna hasta que la corrijas. Después asigna el conductor y los documentos desde la ficha de cada vehículo.
+En Vehículos, aprieta **Cargar desde Excel**. Puedes descargar la plantilla o usar tu propia planilla, siempre que la primera fila tenga los títulos Patente, Tipo, Marca, Modelo, Año y Capacidad de pasajeros (Número interno, Color y Observaciones son opcionales). Selecciona las filas en Excel con sus títulos, cópialas y pégalas en el cuadro, o elige el archivo CSV. La aplicación revisa cada fila y te dice cuáles tienen errores y por qué. Cuando todas están bien, aprieta **Registrar** y se guardan todas juntas. Si alguna tiene un error, el botón dice **Corrige N filas para registrar todo**: puedes corregirlas en tu planilla y volver a pegarla, o apretar **Registrar solo las N filas correctas** y cargar las otras después. El listado te dice cuántas quedaron fuera. Después asigna el conductor y los documentos desde la ficha de cada vehículo.
 
 ### 5.2 Buscar y filtrar
 
@@ -160,6 +160,10 @@ Si un vehículo se vendió o dejó de usarse, abre su ficha y aprieta **Desactiv
    - **Correo** (opcional).
 3. Aprieta **Registrar conductor**. Aparece **"Conductor registrado correctamente."**.
 
+### 6.1.1 Cargar varios conductores desde Excel
+
+En Conductores, aprieta **Cargar desde Excel**. Funciona igual que la de vehículos (sección 5.1.1): la primera fila lleva los títulos Nombre, RUT y Teléfono (Correo es opcional), cada fila se revisa con las mismas reglas del formulario y puedes registrar todas o solo las correctas. Un RUT que ya tienes registrado se marca como error; si ese conductor está desactivado, reactívalo desde su ficha.
+
 ### 6.2 Buscar, editar, desactivar y reactivar
 
 - **Buscar:** por nombre o por RUT (por ejemplo, `Juan` o `12.345.678-9`).
@@ -194,6 +198,8 @@ El estado se calcula solo cada día: no hay que cambiarlo a mano.
 5. **Fecha de vencimiento:** el último día válido, en formato `DD-MM-AAAA`.
 6. **Observaciones** (opcional).
 7. Aprieta **Registrar documento**. Aparece **"Documento registrado correctamente."**.
+
+**Documentos que faltan:** si un vehículo que no está inactivo no tiene revisión técnica, SOAP o permiso de circulación, o un conductor activo no tiene licencia, Inicio y Documentos muestran un aviso ámbar. **Ver cuáles faltan** abre la lista, y cada botón (por ejemplo **+ SOAP**) abre este formulario con el vehículo y el tipo ya elegidos.
 
 Cada vehículo o conductor tiene **uno solo de cada tipo**, salvo "Otro". Si intentas registrar otra revisión técnica para el mismo vehículo, la aplicación te lo impide: en ese caso hay que **renovar** la que ya existe.
 

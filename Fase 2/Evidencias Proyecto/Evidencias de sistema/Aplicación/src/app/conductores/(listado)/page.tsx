@@ -19,6 +19,20 @@ const MENSAJES = new Map([
   ["reactivado", "Conductor reactivado."],
 ]);
 
+// Mensaje después de cargar conductores desde una planilla.
+function mensajeImportados(cantidad: string, omitidas: string) {
+  const n = Number.parseInt(cantidad, 10);
+  const fuera = Number.parseInt(omitidas, 10);
+  const registrados =
+    !Number.isInteger(n) || n < 1
+      ? "Conductores registrados correctamente."
+      : n === 1
+        ? "Se registró 1 conductor."
+        : `Se registraron ${n} conductores.`;
+  if (!Number.isInteger(fuera) || fuera < 1) return registrados;
+  return `${registrados} ${fuera === 1 ? "1 fila con error quedó fuera" : `${fuera} filas con error quedaron fuera`}: corrígelas y cárgalas solas.`;
+}
+
 const primero = (valor: string | string[] | undefined) =>
   (Array.isArray(valor) ? valor[0] : valor) ?? "";
 
@@ -49,7 +63,9 @@ export default async function PaginaConductores({ searchParams }: PageProps<"/co
   const incluirInactivos = primero(parametros.inactivos) === "1";
   const sinConductor = Number(primero(parametros.sinConductor));
   const mensaje = [
-    MENSAJES.get(primero(parametros.mensaje)),
+    primero(parametros.mensaje) === "importados"
+      ? mensajeImportados(primero(parametros.cantidad), primero(parametros.omitidas))
+      : MENSAJES.get(primero(parametros.mensaje)),
     primero(parametros.mensaje) === "desactivado" && Number.isInteger(sinConductor) && sinConductor > 0
       ? textoVehiculosSinConductor(sinConductor)
       : undefined,
@@ -64,6 +80,9 @@ export default async function PaginaConductores({ searchParams }: PageProps<"/co
   return (
     <>
       <Encabezado titulo="Conductores" descripcion="Registra y controla a los conductores de tu empresa.">
+        <Link href="/conductores/importar" className={BOTON_SECUNDARIO}>
+          Cargar desde Excel
+        </Link>
         <Link href="/conductores/nuevo" className={BOTON_PRINCIPAL}>
           <IconoMas className="size-4" />
           Registrar conductor
@@ -78,10 +97,15 @@ export default async function PaginaConductores({ searchParams }: PageProps<"/co
             <IconoConductor className="size-6" />
           </span>
           <p className="mt-3 font-medium text-stone-800">Aún no tienes conductores registrados</p>
-          <Link href="/conductores/nuevo" className={`mt-4 ${BOTON_PRINCIPAL}`}>
-            <IconoMas className="size-4" />
-            Registrar conductor
-          </Link>
+          <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link href="/conductores/nuevo" className={BOTON_PRINCIPAL}>
+              <IconoMas className="size-4" />
+              Registrar conductor
+            </Link>
+            <Link href="/conductores/importar" className={BOTON_SECUNDARIO}>
+              Cargar varios desde Excel
+            </Link>
+          </div>
         </div>
       ) : (
         <>

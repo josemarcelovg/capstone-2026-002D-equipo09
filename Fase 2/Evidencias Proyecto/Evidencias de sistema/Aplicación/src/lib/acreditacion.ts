@@ -1,11 +1,11 @@
-import { calcularEstado, type EstadoDocumento } from "./documentos.ts";
+import { calcularEstado, type EstadoDocumento, type TipoDocumento } from "./documentos.ts";
 
 // Reporte de documentos de un vehículo y su conductor, para acreditarlo ante un cliente
 // (prueba con usuarios, SIM-16, Usuario 4; reglas en JOA-57).
 
 // Documentos que se esperan en Chile para un vehículo de transporte y para su conductor.
-export const OBLIGATORIOS_VEHICULO = ["revision_tecnica", "soap", "permiso_circulacion"] as const;
-export const OBLIGATORIOS_CONDUCTOR = ["licencia_conducir"] as const;
+export const OBLIGATORIOS_VEHICULO: readonly TipoDocumento[] = ["revision_tecnica", "soap", "permiso_circulacion"];
+export const OBLIGATORIOS_CONDUCTOR: readonly TipoDocumento[] = ["licencia_conducir"];
 
 type DocumentoResumido = { tipo: string; fechaVencimiento: string };
 
