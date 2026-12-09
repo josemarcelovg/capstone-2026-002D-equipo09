@@ -10,6 +10,7 @@ import {
   validarCredenciales,
   type ErroresAcceso,
 } from "@/lib/acceso";
+import { CORREO_SOPORTE } from "@/lib/contacto";
 import {
   COOKIE_ACTIVIDAD,
   idDeSesionDelToken,
@@ -56,7 +57,7 @@ export async function iniciarSesion(
     if (!perfil) {
       await supabase.auth.signOut({ scope: "local" });
       return {
-        errores: { general: "Tu cuenta no tiene una empresa asignada. Contacta al equipo de MicroLogist." },
+        errores: { general: `Tu cuenta no tiene una empresa asignada. Escríbenos a ${CORREO_SOPORTE}.` },
         correo,
       };
     }

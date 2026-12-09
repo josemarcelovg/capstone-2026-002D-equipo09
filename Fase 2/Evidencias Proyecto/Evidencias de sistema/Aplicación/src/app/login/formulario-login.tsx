@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { CORREO_SOPORTE } from "@/lib/contacto";
 import { BOTON_PRINCIPAL, CONTROL } from "../estilos";
 import { IconoOjo, IconoOjoTachado } from "../iconos";
 import { iniciarSesion, type EstadoLogin } from "./acciones";
@@ -81,7 +82,11 @@ export function FormularioLogin() {
         {enviando ? "Ingresando…" : "Ingresar"}
       </button>
       <p className="mt-3 text-center text-xs text-stone-500">
-        ¿Olvidaste tu contraseña? Escríbele al equipo de MicroLogist y te ayudamos a restablecerla.
+        ¿Olvidaste tu contraseña? Escríbenos a{" "}
+        <a href={`mailto:${CORREO_SOPORTE}`} className="font-medium text-orange-800 underline">
+          {CORREO_SOPORTE}
+        </a>{" "}
+        y te ayudamos a restablecerla.
       </p>
     </form>
   );

@@ -14,9 +14,11 @@ import {
 } from "@/lib/resumen";
 import { describirProxima } from "@/lib/mantenciones";
 import { mantencionesPendientes } from "@/lib/mantenciones-datos";
+import { documentosFaltantes } from "@/lib/faltantes-datos";
 import { resumenDeLaFlota } from "@/lib/resumen-datos";
 import { contextoDeLaSesion, usuarioDeLaSesion } from "@/lib/sesion";
 import { DESCRIPCION_ESTADO, ESTADOS, formatearPatente } from "@/lib/vehiculos";
+import { AvisoFaltantes } from "../documentos/aviso-faltantes";
 import { BOTON_PRINCIPAL, TARJETA } from "../estilos";
 import { IconoBus, IconoDocumento, IconoFlecha, IconoMas, IconoReloj, IconoTurno, IconoVigente } from "../iconos";
 import { COLOR_ESTADO, type Tono } from "../insignia";
@@ -32,6 +34,7 @@ export default async function PaginaInicio() {
   const { vehiculos, documentos } = await resumenDeLaFlota(contexto);
   const situacion = situacionDocumentos(documentos);
   const pendientes = await mantencionesPendientes(contexto);
+  const faltantes = await documentosFaltantes(contexto);
 
   return (
     <>
@@ -96,6 +99,7 @@ export default async function PaginaInicio() {
         </Bloque>
 
         <Bloque titulo="Documentos" Icono={IconoDocumento}>
+          <AvisoFaltantes faltantes={faltantes} className="mb-3" />
           {situacion === "sin-documentos" && (
             <SinDatos mensaje={MENSAJES_RESUMEN.sinDocumentos} href="/documentos/nuevo" boton="Registrar documento" />
           )}

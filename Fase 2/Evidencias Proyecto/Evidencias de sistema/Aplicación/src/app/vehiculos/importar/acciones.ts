@@ -21,15 +21,18 @@ export async function revisarPlanilla(texto: string): Promise<ResultadoImportaci
   }
 }
 
-// Registra todos los vehículos de la planilla, o ninguno si alguna fila tiene un error.
-export async function importarVehiculos(texto: string): Promise<ResultadoImportacion> {
+// Registra los vehículos de la planilla. Por defecto, todos o ninguno si alguna fila tiene un
+// error; con soloCorrectas, registra las filas que están bien y omite las demás (tercera ronda).
+export async function importarVehiculos(texto: string, soloCorrectas = false): Promise<ResultadoImportacion> {
   const revision = await revisarPlanilla(texto);
   if (revision.error || !revision.filas) return revision;
-  if (revision.filas.some((fila) => !fila.datos)) return revision;
+  const correctas = revision.filas.filter((fila) => fila.datos);
+  const omitidas = revision.filas.length - correctas.length;
+  if (correctas.length === 0 || (omitidas > 0 && soloCorrectas !== true)) return revision;
 
   let cantidad: number;
   try {
-    cantidad = await crearVehiculos(revision.filas.map((fila) => fila.datos!));
+    cantidad = await crearVehiculos(correctas.map((fila) => fila.datos!));
   } catch (error) {
     unstable_rethrow(error);
     if (error instanceof PatenteDuplicadaError) {
@@ -41,5 +44,5 @@ export async function importarVehiculos(texto: string): Promise<ResultadoImporta
   }
 
   revalidatePath("/vehiculos");
-  redirect(`/vehiculos?mensaje=importados&cantidad=${cantidad}`);
+  redirect(`/vehiculos?mensaje=importados&cantidad=${cantidad}&omitidas=${omitidas}`);
 }

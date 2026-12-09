@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-16] Prueba con usuarios (CP-USA-01 y CP-USA-02) |
 | **Responsable** | Simón Jofré (Scrum Master), con Joaquín Orellana |
 | **Revisión** | José Vargas y Joaquín Orellana |
-| **Estado** | Dos rondas hechas: recorrido libre y opinión (06-12-2026) y tarea cronometrada de CP-USA-01 con la pregunta de CP-USA-02 (segunda ronda). CP-USA-01 aprobado con observaciones; CP-USA-02 no aprobado |
-| **Fecha** | 03-12-2026 · actualizado el 06-12-2026 (primera ronda) y el 07-12-2026 (segunda ronda) |
+| **Estado** | Tres rondas hechas: recorrido libre y opinión (06-12-2026), tarea cronometrada de CP-USA-01 con la pregunta de CP-USA-02 (segunda ronda) y opinión después de JOA-57 (tercera ronda). CP-USA-01 aprobado con observaciones; CP-USA-02 sin aprobar hasta que el equipo decida cómo contar "la probaría" |
+| **Fecha** | 03-12-2026 · actualizado el 06-12-2026 (primera ronda), el 07-12-2026 (segunda ronda) y el 09-12-2026 (tercera ronda) |
 
 Este documento registra la prueba con usuarios del [plan de pruebas](SIM-04_Plan_de_Pruebas.md) (sección 6.4): si una persona que no conoce MicroLogist registra un vehículo sin ayuda en menos de 2 minutos (CP-USA-01, RNF-USA-01) y si lo usaría (CP-USA-02, RNF-USA-02). Los requisitos están en [JOA-05](JOA-05_Requisitos_No_Funcionales.md).
 
@@ -70,6 +70,17 @@ Las mismas 4 personas, con la hoja de la sección 2, en la versión publicada. S
 | Usuario 3 | 23:05:00 | Celular | Botón de Inicio | 28,1 s | ~50 s | Sí | Preguntó "¿Dónde se guarda?": en el celular el botón quedaba abajo, después de cinco campos opcionales. La patente en minúsculas pasó sola a mayúsculas | No | "Fácil, pero no me resuelve las mantenciones." |
 | Usuario 4 | 23:05:38 | Celular | Botón "Menú" | 36,9 s | ~55 s | Sí, al segundo intento | Guardó sin elegir el tipo (quien dirigía la prueba le pidió hacerlo, para ver la validación). La pantalla subió al campo, mostró "Selecciona el tipo de vehículo." y no se perdió lo escrito. El mensaje rojo siguió visible después de elegir el tipo, hasta volver a guardar | Tal vez | "Se ve bien. Pero sin seguimiento en tiempo real ni reportes, no se la puedo ofrecer a mis clientes." |
 
+**Tercera ronda: opinión después de la carga desde Excel y el reporte para clientes**
+
+Las mismas 4 personas volvieron a usar la versión publicada, que ya tenía la carga de vehículos desde Excel y el reporte para clientes ([JOA-57](JOA-57_Carga_Masiva_y_Reporte_para_Clientes.md)). El historial de mantenciones ([JOA-58](JOA-58_Historial_de_Mantenciones.md)) todavía no estaba publicado, así que el Usuario 3 no lo vio.
+
+| Usuario | ¿Lo usaría? | Qué pidió u observó |
+|---|---|---|
+| Usuario 1 | La probaría | Quiere controlar los ingresos; no encontró un correo de contacto; siguen los datos de ejemplo poco serios. |
+| Usuario 2 | La probaría en serio | Cargar sus 130 conductores desde Excel; poder registrar solo las filas buenas de la planilla; el botón desactivado no decía qué corregir; el aviso del turno con documentos vencidos debería ser opcional y más claro; no veía qué documentos faltan (un vehículo sin revisión técnica no aparecía); faltan datos de la operación. |
+| Usuario 3 | No | El estado de mantención se sigue cambiando a mano; sin historial, taller ni aviso por kilómetros (lo trae JOA-58, que no vio); el conductor no puede reportar fallas; la ayuda del estado siempre hablaba de "En mantención". |
+| Usuario 4 | La probaría | Un reporte de toda la flota con su logo y envío automático; los datos de ejemplo salen en el reporte; puntualidad de los servicios. |
+
 ---
 
 ## 4. Resultado
@@ -77,7 +88,7 @@ Las mismas 4 personas, con la hoja de la sección 2, en la versión publicada. S
 | Caso | Meta | Resultado | Estado |
 |---|---|---|---|
 | CP-USA-01 | Registrar el vehículo sin ayuda en menos de 2 minutos | Los 4 lo lograron sin ayuda: 19,5 s, 25,6 s, 28,1 s y 36,9 s (promedio 27,5 s; el más lento, un tercio del límite) | ✅ Aprobado, con las observaciones de abajo |
-| CP-USA-02 | Al menos 3 de 4 dicen que sí | Primera ronda: 1 sí con condiciones, 2 tal vez y 1 no. Segunda ronda, después de las mejoras: 0 sí, 3 tal vez y 1 no. Ninguno la pagaría hoy | ❌ No aprobado en ninguna de las dos rondas |
+| CP-USA-02 | Al menos 3 de 4 dicen que sí | Primera ronda: 1 sí con condiciones, 2 tal vez y 1 no. Segunda ronda, después de las mejoras: 0 sí, 3 tal vez y 1 no. Ninguno la pagaría hoy | ❌ No aprobado en las dos primeras rondas. Tercera ronda: 3 "la probaría" y 1 no. Si "la probaría" cuenta como sí lo decide el equipo; mientras tanto sigue sin aprobarse |
 
 **Observaciones de CP-USA-01, para no sobrevender el resultado:**
 
@@ -128,6 +139,18 @@ Las mismas 4 personas, con la hoja de la sección 2, en la versión publicada. S
 
 Si se vuelve a preguntar CP-USA-02 después de estos cambios, se anota como una tercera ronda, sin borrar las dos anteriores.
 
+**Después de la tercera ronda** ([JOA-59](JOA-59_Arreglos_Tercera_Ronda.md), 09-12-2026, sin cambios en la base de datos):
+
+| Observación | Cambio |
+|---|---|
+| Usuario 1: sin correo de contacto | Correo de soporte contacto@micrologist.cl en el inicio de sesión. |
+| Usuario 2: no se ve qué documentos faltan | Aviso en Inicio y en Documentos, y la lista "Documentos que faltan" con un botón para registrar cada uno. |
+| Usuario 2: el aviso del turno parecía un error | El aviso dice la fecha del turno y que se puede asignar igual. |
+| Usuario 2: con errores en la planilla no se podía avanzar | "Corrige N filas para registrar todo" y la opción "Registrar solo las N filas correctas". |
+| Usuario 2: 130 conductores | "Cargar desde Excel" también en Conductores. |
+| Usuario 3: la ayuda del estado | La ayuda cambia con el estado elegido. |
+| Usuarios 1 y 4: datos de ejemplo | Limpieza en producción, a cargo del equipo (sección 6). |
+
 **Quedan como evolución futura:** adjuntar el PDF o la foto de cada documento, conductor con acceso desde el celular (chequeo de salida, marca de inicio y término), reporte de fallas del conductor, GPS, servicios con cliente y hora, costos y combustible, y control de recaudación contra boletos.
 
 ---
@@ -145,5 +168,7 @@ Los vehículos SIMU-01 a SIMU-04 quedan en la Empresa A de producción. Como la 
 - [x] Segunda sesión con la tarea cronometrada de CP-USA-01 y la pregunta de CP-USA-02 (sección 3).
 - [x] Resultado de CP-USA-01 y CP-USA-02 (sección 4), también en SIM-04 (secciones 6.4 y 9).
 - [x] Arreglos del formulario del vehículo por la segunda ronda (sección 5).
+- [x] Tercera ronda registrada (sección 3) y sus arreglos en JOA-59 (sección 5).
+- [ ] Decidir si "la probaría" cuenta como sí en CP-USA-02.
 - [ ] Vehículos SIMU-01 a SIMU-04 desactivados (sección 6).
 - [ ] Revisión de José y Joaquín en el PR.
