@@ -4,7 +4,6 @@ const SECCIONES = [
   { ruta: "/documentos", texto: "Volver al listado de documentos" },
   { ruta: "/conductores", texto: "Volver al listado de conductores" },
   { ruta: "/turnos", texto: "Volver a los turnos" },
-  { ruta: "/ingresos", texto: "Volver a los ingresos" },
 ] as const;
 
 const INICIO = { href: "/vehiculos", texto: "Volver al listado de vehículos" };

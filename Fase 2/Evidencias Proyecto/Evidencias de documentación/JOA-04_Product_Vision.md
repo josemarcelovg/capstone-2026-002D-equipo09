@@ -90,7 +90,7 @@ El producto partió pensando en micros y colectivos, pero el problema administra
 | **Avisos por correo** | Correo automático antes de que venza un documento. | MVP |
 | **Turnos** | Asignar vehículo y conductor por fecha y jornada. | MVP; terminado para la defensa de título (sección 6.1) |
 | **Resumen de la flota** | Pantalla de inicio con los vehículos por estado y los documentos vencidos y por vencer ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)). | Defensa de título; terminado |
-| **Ingresos** | Registro de ingresos, activable según el tipo de empresa. | Opcional; terminado. Viene desactivado y cada empresa lo activa desde "Mi empresa" ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md)) |
+| **Ingresos** | Registro de ingresos, activable según el tipo de empresa. | Retirado el 09-12-2026 por decisión del equipo; estuvo terminado como módulo opcional ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md)) |
 
 ### 5.2 Lo que lo hace distinto
 
@@ -142,7 +142,7 @@ Las metas las acordó el equipo; las que dependen de personas se miden en la pru
 | **Primera entrega** | Inicio de sesión y registro, listado y edición de vehículos, con datos separados por empresa. |
 | **MVP completo** | Conductores, documentos, avisos por correo y turnos. Para la entrega final se ajustó (03-11-2026, sección 6.1): conductores con su vehículo asignado, documentos y avisos por correo; turnos se entrega para la defensa de título. |
 | **Defensa de título** | Turnos y la prueba con usuarios (confirmado por el equipo el 16-11-2026; [JOA-08](JOA-08_Product_Backlog.md), sección 2). También el resumen de la flota, si alcanza el tiempo ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)). Los ingresos se evalúan según el tiempo. **Al 06-12-2026:** turnos, el resumen de la flota y los ingresos están terminados; falta la prueba con usuarios. |
-| **Opcional** | Ingresos, según el avance y el tipo de empresa. Se terminó para la defensa de título y viene desactivado ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md)). |
+| **Opcional** | Ingresos, según el avance y el tipo de empresa. Se terminó, pero el 09-12-2026 el equipo decidió quitarlo de la aplicación ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md)). |
 | **Evolución futura** | Varios usuarios por empresa con roles, reportes, analítica y otras mejoras. Fuera del plazo del capstone. |
 
 ### 7.2 Hitos del cronograma (18 semanas)

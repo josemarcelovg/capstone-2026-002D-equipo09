@@ -29,7 +29,7 @@ MicroLogist es una aplicación web para pequeñas y medianas empresas de transpo
 | Avisos por correo con Resend y Vercel Cron (PB-15 y PB-16) | Terminado: probado con un envío real en producción el 15-11-2026 ([SIM-11](SIM-11_Alertas_por_Correo.md), sección 5) |
 | Turnos: asignar, ver por día, filtrar, editar y anular (PB-17 a PB-19) | Terminado: reglas ([JOA-14](JOA-14_Reglas_Modulo_Turnos.md)), tabla (JOS-19), validación (JOA-51), acceso a datos (JOS-20) y pantallas (JOA-52). Probado el 03-12-2026 ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)) |
 | Resumen de la flota en la pantalla de inicio (PB-20) | Terminado: reglas ([JOA-50](JOA-50_Reglas_Resumen_Flota.md)) y pantalla (JOS-21). Probado el 03-12-2026 (SIM-15) |
-| Ingresos (PB-21 a PB-23) | Terminado como módulo opcional, desactivado por defecto: cada empresa lo activa en Mi empresa (JOA-56). Probado el 06-12-2026 ([JOS-29](JOS-29_Pruebas_Modulo_Ingresos.md)) |
+| Ingresos (PB-21 a PB-23) | Retirado el 09-12-2026 por decisión del equipo. La tabla `ingreso` queda en la base sin uso (JOA-56) |
 
 La aplicación está publicada en `https://micrologist-equipo09.vercel.app` (sección 8.1). Los requisitos están en [JOA-01](JOA-01_Reglas_Modulo_Vehiculos.md), [JOA-05](JOA-05_Requisitos_No_Funcionales.md) y el [Product Backlog](JOA-08_Product_Backlog.md).
 
@@ -141,8 +141,7 @@ Aplicación/
 │   │   ├── conductores/          Igual que vehículos (/conductores)
 │   │   ├── documentos/           Igual que vehículos (/documentos)
 │   │   ├── turnos/               Vista del día y filtros (/turnos), asignar, editar y anular
-│   │   ├── empresa/              Mi empresa: datos de contacto y módulo de ingresos (/empresa)
-│   │   ├── ingresos/             Módulo opcional (/ingresos): total por período, registrar, editar y anular
+│   │   ├── empresa/              Mi empresa: datos de contacto (/empresa)
 │   │   ├── api/actividad/        La página avisa que sigue en uso (POST /api/actividad)
 │   │   ├── api/avisos/           Proceso diario de avisos (GET /api/avisos, con CRON_SECRET)
 │   │   └── api/salud/            Revisión de la base para el monitor (GET /api/salud, sin sesión)
@@ -161,7 +160,6 @@ Aplicación/
 │   │   ├── turnos-datos.ts       Acceso a datos de turnos (recibe la base; ver sección 2.2)
 │   │   ├── turnos-sesion.ts      Le pasa a turnos-datos.ts la base y la empresa de la sesión
 │   │   ├── resumen*.ts           Textos, enlaces y totales del resumen de la flota
-│   │   ├── ingresos*.ts          Esquema, período, datos y módulo de ingresos (como turnos)
 │   │   ├── avisos*.ts            Reglas y proceso diario de los avisos por correo
 │   │   ├── salud.ts              Revisión de la base para el monitor de disponibilidad
 │   │   ├── correo.ts             Envío con la API de Resend
@@ -185,7 +183,7 @@ Aplicación/
 Convenciones:
 
 - **Nombres en español**, en el código y en la base de datos (`vehiculo`, `guardarVehiculo`). Código en camelCase; tablas y columnas en snake_case.
-- **Un módulo nuevo** sigue el patrón de turnos, como se hizo con ingresos: `src/lib/ingresos.ts` (esquema), `src/lib/ingresos-datos.ts` (acceso a datos, que recibe la base para probarlo con `tests/integracion/`) y `src/app/ingresos/` (pantallas y acciones).
+- **Un módulo nuevo** sigue el patrón de turnos, como se hizo con mantenciones: `src/lib/mantenciones.ts` (esquema), `src/lib/mantenciones-datos.ts` (acceso a datos, que recibe la base para probarlo con `tests/integracion/`) y `src/app/vehiculos/` (pantallas y acciones de mantenciones).
 - **Ramas y commits:** una rama por tarea (`jos-03-vehiculos-prisma`), commits que empiezan con el código de la tarea (`JOS-03: …`) y pull request revisado por otro integrante ([Definition of Done](SIM-05_Definition_of_Done.md)).
 
 ---

@@ -54,6 +54,13 @@ enum EstadoAviso {
 }
 
 /// Parte del día del turno, sin horario fijo.
+enum TipoMantencion {
+  preventiva
+  correctiva
+
+  @@map("tipo_mantencion")
+}
+
 enum Jornada {
   manana
   tarde
@@ -71,18 +78,19 @@ model Empresa {
   /// Recibe los avisos de vencimiento.
   emailContacto  String   @map("email_contacto") @db.VarChar(254)
   telefono       String?  @db.VarChar(20)
-  /// Módulo opcional de ingresos (PB-21). Viene desactivado; desactivarlo no borra los ingresos.
+  /// Módulo de ingresos (PB-21), quitado de la aplicación el 09-12-2026. La columna se conserva sin uso.
   moduloIngresos Boolean  @default(false) @map("modulo_ingresos")
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
 
-  usuarios    Usuario[]
-  vehiculos   Vehiculo[]
-  conductores Conductor[]
-  documentos  Documento[]
-  avisos      AvisoEnviado[]
-  turnos      Turno[]
-  ingresos    Ingreso[]
+  usuarios     Usuario[]
+  vehiculos    Vehiculo[]
+  conductores  Conductor[]
+  documentos   Documento[]
+  avisos       AvisoEnviado[]
+  turnos       Turno[]
+  ingresos     Ingreso[]
+  mantenciones Mantencion[]
 
   @@map("empresa")
 }
@@ -122,12 +130,13 @@ model Vehiculo {
   createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz
   updatedAt          DateTime       @updatedAt @map("updated_at") @db.Timestamptz
 
-  empresa    Empresa     @relation(fields: [empresaId], references: [id])
+  empresa     Empresa      @relation(fields: [empresaId], references: [id])
   /// El conductor tiene que ser de la misma empresa.
-  conductor  Conductor?  @relation(fields: [conductorId, empresaId], references: [id, empresaId], onDelete: Restrict, onUpdate: Restrict)
-  documentos Documento[]
-  turnos     Turno[]
-  ingresos   Ingreso[]
+  conductor   Conductor?   @relation(fields: [conductorId, empresaId], references: [id, empresaId], onDelete: Restrict, onUpdate: Restrict)
+  documentos  Documento[]
+  turnos      Turno[]
+  ingresos    Ingreso[]
+  mantencions Mantencion[]
 
   /// La patente no se repite dentro de una empresa, pero otra empresa sí puede tenerla.
   @@unique([empresaId, patente])
@@ -242,7 +251,8 @@ model Turno {
   @@map("turno")
 }
 
-/// Ingreso de la operación (JOA-56): recaudación diaria o ingreso por servicio. No se borra: se anula.
+/// Ingreso de la operación (JOA-56). Sin uso desde el 09-12-2026: el módulo se quitó de la aplicación,
+/// pero la tabla se conserva para no perder datos.
 model Ingreso {
   id          String   @id @default(uuid()) @db.Uuid
   empresaId   String   @map("empresa_id") @db.Uuid
@@ -264,4 +274,29 @@ model Ingreso {
   @@index([empresaId, fecha])
   @@index([vehiculoId])
   @@map("ingreso")
+}
+
+// Historial de mantenciones de un vehículo (JOA-58). No se borran: se anulan.
+model Mantencion {
+  id                 String         @id @default(uuid()) @db.Uuid
+  empresaId          String         @map("empresa_id") @db.Uuid
+  vehiculoId         String         @map("vehiculo_id") @db.Uuid
+  fecha              DateTime       @db.Date
+  tipo               TipoMantencion
+  descripcion        String         @db.VarChar(300)
+  kilometraje        Int?
+  costo              Int?
+  taller             String?        @db.VarChar(100)
+  proximaFecha       DateTime?      @map("proxima_fecha") @db.Date
+  proximoKilometraje Int?           @map("proximo_kilometraje")
+  anulada            Boolean        @default(false)
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+
+  empresa  Empresa  @relation(fields: [empresaId], references: [id])
+  vehiculo Vehiculo @relation(fields: [vehiculoId, empresaId], references: [id, empresaId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([empresaId, proximaFecha])
+  @@index([vehiculoId, fecha])
+  @@map("mantencion")
 }

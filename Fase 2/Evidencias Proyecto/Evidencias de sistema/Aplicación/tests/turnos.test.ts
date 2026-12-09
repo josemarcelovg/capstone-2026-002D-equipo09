@@ -168,7 +168,7 @@ test("avisa los documentos vencidos del vehículo y del conductor, salvo en un t
   );
   assert.equal(
     advertenciaDocumentos("conductor", "2026-10-28"),
-    "Este conductor tiene documentos vencidos el 28-10-2026. Puedes asignarlo, pero revisa sus documentos antes de que salga.",
+    "Este conductor tendrá documentos vencidos el día del turno (28-10-2026). Puedes asignarlo, pero revisa sus documentos antes de que salga.",
   );
 });
 

@@ -60,9 +60,9 @@ Estado al 06-12-2026.
 | 19 | PB-18 | Ver turnos por fecha | Turnos | Defensa de título | Terminado |
 | 20 | PB-19 | Editar o anular turno | Turnos | Defensa de título | Terminado |
 | 21 | PB-20 | Resumen de la flota | Inicio | Defensa de título | Terminado |
-| 22 | PB-21 | Activar el módulo de ingresos | Ingresos | Opcional | Terminado |
-| 23 | PB-22 | Registrar ingreso | Ingresos | Opcional | Terminado |
-| 24 | PB-23 | Ver ingresos por período | Ingresos | Opcional | Terminado |
+| 22 | PB-21 | Activar el módulo de ingresos | Ingresos | Opcional | Retirado (09-12-2026) |
+| 23 | PB-22 | Registrar ingreso | Ingresos | Opcional | Retirado (09-12-2026) |
+| 24 | PB-23 | Ver ingresos por período | Ingresos | Opcional | Retirado (09-12-2026) |
 
 ### Avance
 
@@ -76,7 +76,7 @@ Estado al 06-12-2026.
 - **Entrega final (semana 15): terminada.** Todo el alcance aprobado en el PR #50 está terminado y publicado. La presentación de la Evaluación Final de la Fase 2 ante la comisión es el 17-11-2026 ([JOA-19](JOA-19_Guion_Entrega_Final.md)).
 - **Turnos (PB-17 a PB-19): terminado.** Están las reglas ([JOA-14](JOA-14_Reglas_Modulo_Turnos.md)), la validación con sus pruebas (JOA-51, PR #118), la tabla con su migración (JOS-19, PR #119), aplicada en desarrollo y en producción el 22-11-2026, el acceso a datos con sus pruebas de integración (JOS-20, PR #121) y las pantallas (JOA-52, PR #123). El 03-12-2026 aprobaron los 14 criterios de JOA-14 con las dos empresas (SIM-15, PR #129).
 - **Resumen de la flota (PB-20): terminado.** Están las reglas ([JOA-50](JOA-50_Reglas_Resumen_Flota.md), PR #117) y la pantalla de Inicio (JOS-21, PR #122). El 03-12-2026 aprobó los 11 criterios de JOA-50 (SIM-15).
-- **Ingresos (PB-21 a PB-23): terminado, como módulo opcional.** Están las reglas y el módulo ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md), PR #142), que viene desactivado y cada empresa activa desde "Mi empresa". El 06-12-2026 aprobó los 8 criterios de JOA-56 con la Empresa A, la B y una empresa nueva (JOS-29, PR #145); los dos errores que aparecieron (ERR-05 y ERR-06) quedaron cerrados, y sus dos observaciones se corrigieron en JOS-31 (PR #147).
+- **Ingresos (PB-21 a PB-23): retirado el 09-12-2026.** El equipo decidió quitarlo de la aplicación porque se complicaba mantenerlo para la defensa; la tabla queda en la base sin uso. Antes estaba terminado como módulo opcional. Están las reglas y el módulo ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md), PR #142), que viene desactivado y cada empresa activa desde "Mi empresa". El 06-12-2026 aprobó los 8 criterios de JOA-56 con la Empresa A, la B y una empresa nueva (JOS-29, PR #145); los dos errores que aparecieron (ERR-05 y ERR-06) quedaron cerrados, y sus dos observaciones se corrigieron en JOS-31 (PR #147).
 - **Sigue:** la prueba con usuarios (SIM-16, CP-USA-01 y CP-USA-02), que está preparada y todavía no tiene sus sesiones registradas, y la defensa de título (apartado "Para la defensa de título").
 
 ### Alcance de la entrega final (semana 15)
@@ -472,6 +472,7 @@ Lo pidió la profesora en la revisión del 28-10-2026 (SIM-06, sección 6). Es d
 | 21-11-2026 | PB-17 a PB-19 pasan a En curso: validación (JOA-51, PR #118) y tabla (JOS-19, PR #119). PB-20 pasa de "Trabajo futuro" a "Defensa de título", si alcanza el tiempo, con sus reglas en JOA-50 (PR #113 y #117). Se quita la etapa "Trabajo futuro", que queda sin ítems. |
 | 23-11-2026 | PB-20 pasa a En curso: pantalla de Inicio (JOS-21, PR #122). PB-17 a PB-19 siguen En curso, ahora con el acceso a datos (JOS-20, PR #121) y las pantallas (JOA-52, PR #123). Pasan a Terminado cuando aprueben sus casos de prueba (SIM-14 y SIM-15). |
 | 06-12-2026 | PB-17 a PB-20 pasan a Terminado: el 03-12-2026 aprobaron los 25 criterios de JOA-14 y JOA-50 (SIM-15, PR #129). PB-21 a PB-23 pasan a Terminado como módulo opcional: reglas y módulo en JOA-56 (PR #142), 8 de 8 criterios aprobados en JOS-29 (PR #145) y observaciones corregidas en JOS-31 (PR #147). Se quitan los **[POR CONFIRMAR]** de PB-21 y PB-22 con las decisiones de JOA-56, sin cambiar su numeración, y se saca de la sección 7 la línea de turnos, resumen e ingresos, que ya no son trabajo futuro. La prueba con usuarios (SIM-16) sigue pendiente. Después (JOS-36) se quitan los "si alcanza el tiempo" que quedaban en la tabla de etapas y en PB-20, y en la sección 2 se anota que el resumen ya se probó. |
+| 09-12-2026 | PB-21 a PB-23 pasan a Retirado (JOA-60, PR #161): el equipo decide quitar el módulo de ingresos de la aplicación. Se quitan las pantallas, el menú, la opción en Mi empresa y sus pruebas; la tabla `ingreso` queda en la base sin uso (JOA-56). |
 
 ---
 

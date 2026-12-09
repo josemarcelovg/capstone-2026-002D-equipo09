@@ -12,9 +12,13 @@ import {
   textoVehiculosActivos,
   textoVencenHoy,
 } from "@/lib/resumen";
+import { describirProxima } from "@/lib/mantenciones";
+import { mantencionesPendientes } from "@/lib/mantenciones-datos";
+import { documentosFaltantes } from "@/lib/faltantes-datos";
 import { resumenDeLaFlota } from "@/lib/resumen-datos";
 import { contextoDeLaSesion, usuarioDeLaSesion } from "@/lib/sesion";
-import { DESCRIPCION_ESTADO, ESTADOS } from "@/lib/vehiculos";
+import { DESCRIPCION_ESTADO, ESTADOS, formatearPatente } from "@/lib/vehiculos";
+import { AvisoFaltantes } from "../documentos/aviso-faltantes";
 import { BOTON_PRINCIPAL, TARJETA } from "../estilos";
 import { IconoBus, IconoDocumento, IconoFlecha, IconoMas, IconoReloj, IconoTurno, IconoVigente } from "../iconos";
 import { COLOR_ESTADO, type Tono } from "../insignia";
@@ -29,6 +33,8 @@ export default async function PaginaInicio() {
   const { hoy } = contexto;
   const { vehiculos, documentos } = await resumenDeLaFlota(contexto);
   const situacion = situacionDocumentos(documentos);
+  const pendientes = await mantencionesPendientes(contexto);
+  const faltantes = await documentosFaltantes(contexto);
 
   return (
     <>
@@ -93,6 +99,7 @@ export default async function PaginaInicio() {
         </Bloque>
 
         <Bloque titulo="Documentos" Icono={IconoDocumento}>
+          <AvisoFaltantes faltantes={faltantes} className="mb-3" />
           {situacion === "sin-documentos" && (
             <SinDatos mensaje={MENSAJES_RESUMEN.sinDocumentos} href="/documentos/nuevo" boton="Registrar documento" />
           )}
@@ -131,6 +138,34 @@ export default async function PaginaInicio() {
             </div>
           )}
         </Bloque>
+
+        {pendientes.length > 0 && (
+          <div className="md:col-span-2">
+            <Bloque titulo="Mantenciones por hacer" Icono={IconoReloj}>
+              <ul className={`${TARJETA} divide-y divide-stone-100`}>
+                {pendientes.map(({ vehiculo, proxima }) => (
+                  <li key={vehiculo.id}>
+                    <Link
+                      href={`/vehiculos/${vehiculo.id}#mantenciones`}
+                      className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm hover:bg-orange-50/60 sm:px-5"
+                    >
+                      <span>
+                        <span className="font-semibold text-stone-900">{formatearPatente(vehiculo.patente)}</span>
+                        {vehiculo.numeroInterno && <span className="text-stone-600"> · N.º {vehiculo.numeroInterno}</span>}
+                        <span className="block text-stone-700">Toca {describirProxima(proxima)}</span>
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${proxima.estado === "atrasada" ? "bg-red-100 text-red-900" : "bg-amber-100 text-amber-900"}`}
+                      >
+                        {proxima.estado === "atrasada" ? "Atrasada" : "Pronto"}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Bloque>
+          </div>
+        )}
       </div>
     </>
   );

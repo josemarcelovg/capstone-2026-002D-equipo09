@@ -21,10 +21,6 @@ test("desde un documento, un conductor o un vehículo vuelve a su propio listado
     href: "/turnos",
     texto: "Volver a los turnos",
   });
-  assert.deepEqual(listadoParaVolver(`/ingresos/${ID}`), {
-    href: "/ingresos",
-    texto: "Volver a los ingresos",
-  });
   assert.deepEqual(listadoParaVolver(`/vehiculos/${ID}`), {
     href: "/vehiculos",
     texto: "Volver al listado de vehículos",

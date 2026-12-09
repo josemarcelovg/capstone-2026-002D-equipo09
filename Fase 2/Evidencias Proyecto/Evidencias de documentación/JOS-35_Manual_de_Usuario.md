@@ -25,7 +25,7 @@ MicroLogist ordena en un solo lugar los vehículos, los conductores, los turnos 
 - La dirección de la aplicación: `https://micrologist-equipo09.vercel.app`.
 - Tu correo y tu contraseña. Las cuentas no se crean desde la aplicación: te las entrega el administrador.
 
-Cada empresa ve **solo sus propios datos**. Nadie de otra empresa puede ver ni cambiar tus vehículos, conductores, documentos, turnos o ingresos.
+Cada empresa ve **solo sus propios datos**. Nadie de otra empresa puede ver ni cambiar tus vehículos, conductores, documentos o turnos.
 
 ---
 
@@ -39,7 +39,7 @@ Cada empresa ve **solo sus propios datos**. Nadie de otra empresa puede ver ni c
 
 Si el correo o la contraseña están mal, aparece **"Correo o contraseña incorrectos."**. El mensaje no dice cuál de los dos está mal, para proteger las cuentas. Si te equivocas muchas veces seguidas, la aplicación pide esperar unos minutos antes de intentarlo otra vez.
 
-**¿No tienes cuenta o no recuerdas la contraseña?** Escríbele al equipo de MicroLogist, como dice la misma pantalla: crea la cuenta de tu empresa o te ayuda a restablecer la contraseña.
+**¿No tienes cuenta o no recuerdas la contraseña?** Escribe a **contacto@micrologist.cl**, el correo que aparece en la misma pantalla: el equipo crea la cuenta de tu empresa o te ayuda a restablecer la contraseña.
 
 ### 2.2 Cerrar sesión
 
@@ -62,8 +62,7 @@ En el computador, el menú está a la izquierda:
 | Flota | **Conductores** | Registrar y controlar a los conductores (sección 6). |
 | Flota | **Turnos** | Ver quién sale cada día y asignar vehículo y conductor (sección 9). |
 | Flota | **Documentos** | Controlar los vencimientos (sección 7). |
-| Flota | **Ingresos** | Solo si la empresa activó este módulo (sección 11). |
-| Cuenta | **Mi empresa** | Datos de contacto de la empresa y módulos (sección 10). |
+| Cuenta | **Mi empresa** | Datos de contacto de la empresa (sección 10). |
 
 Abajo del menú aparece el nombre de tu empresa.
 
@@ -118,7 +117,7 @@ Si falta un dato o está mal escrito, el campo se marca en rojo con un mensaje q
 
 ### 5.1.1 Cargar varios vehículos desde Excel
 
-En Vehículos, aprieta **Cargar desde Excel**. Puedes descargar la plantilla o usar tu propia planilla, siempre que la primera fila tenga los títulos Patente, Tipo, Marca, Modelo, Año y Capacidad de pasajeros (Número interno, Color y Observaciones son opcionales). Selecciona las filas en Excel con sus títulos, cópialas y pégalas en el cuadro, o elige el archivo CSV. La aplicación revisa cada fila y te dice cuáles tienen errores y por qué. Cuando todas están bien, aprieta **Registrar** y se guardan todas juntas. Si alguna tiene un error, no se guarda ninguna hasta que la corrijas. Después asigna el conductor y los documentos desde la ficha de cada vehículo.
+En Vehículos, aprieta **Cargar desde Excel**. Puedes descargar la plantilla o usar tu propia planilla, siempre que la primera fila tenga los títulos Patente, Tipo, Marca, Modelo, Año y Capacidad de pasajeros (Número interno, Color y Observaciones son opcionales). Selecciona las filas en Excel con sus títulos, cópialas y pégalas en el cuadro, o elige el archivo CSV. La aplicación revisa cada fila y te dice cuáles tienen errores y por qué. Cuando todas están bien, aprieta **Registrar** y se guardan todas juntas. Si alguna tiene un error, el botón dice **Corrige N filas para registrar todo**: puedes corregirlas en tu planilla y volver a pegarla, o apretar **Registrar solo las N filas correctas** y cargar las otras después. El listado te dice cuántas quedaron fuera. Después asigna el conductor y los documentos desde la ficha de cada vehículo.
 
 ### 5.2 Buscar y filtrar
 
@@ -135,6 +134,10 @@ Aprieta la patente en la lista. La ficha del vehículo muestra sus datos, sus **
 ### 5.3.1 Reporte para clientes
 
 En la ficha del vehículo, **Reporte para clientes** muestra sus documentos y los de su conductor, con el estado de cada uno a la fecha. Arriba dice si la documentación está al día. Para enviarlo, aprieta **Imprimir** y elige «Guardar como PDF».
+
+### 5.3.2 Mantenciones
+
+En la ficha del vehículo, la sección **Mantenciones** guarda el historial. Con **Registrar mantención** anotas la fecha, si fue preventiva o correctiva, qué se hizo y, si quieres, los kilómetros, el costo y el taller. Si anotas cuándo toca la próxima (por fecha, por kilómetros o ambas), MicroLogist la muestra arriba de la sección y en **Inicio**, en "Mantenciones por hacer", cuando falten 15 días o 1.000 km, o si ya pasó. Si te equivocaste, **anula** la mantención y regístrala de nuevo: no se borra, queda tachada.
 
 ### 5.4 Desactivar y reactivar
 
@@ -155,6 +158,10 @@ Si un vehículo se vendió o dejó de usarse, abre su ficha y aprieta **Desactiv
    - **Teléfono**, de 9 dígitos, por ejemplo `9 1234 5678`.
    - **Correo** (opcional).
 3. Aprieta **Registrar conductor**. Aparece **"Conductor registrado correctamente."**.
+
+### 6.1.1 Cargar varios conductores desde Excel
+
+En Conductores, aprieta **Cargar desde Excel**. Funciona igual que la de vehículos (sección 5.1.1): la primera fila lleva los títulos Nombre, RUT y Teléfono (Correo es opcional), cada fila se revisa con las mismas reglas del formulario y puedes registrar todas o solo las correctas. Un RUT que ya tienes registrado se marca como error; si ese conductor está desactivado, reactívalo desde su ficha.
 
 ### 6.2 Buscar, editar, desactivar y reactivar
 
@@ -190,6 +197,8 @@ El estado se calcula solo cada día: no hay que cambiarlo a mano.
 5. **Fecha de vencimiento:** el último día válido, en formato `DD-MM-AAAA`.
 6. **Observaciones** (opcional).
 7. Aprieta **Registrar documento**. Aparece **"Documento registrado correctamente."**.
+
+**Documentos que faltan:** si un vehículo que no está inactivo no tiene revisión técnica, SOAP o permiso de circulación, o un conductor activo no tiene licencia, Inicio y Documentos muestran un aviso ámbar. **Ver cuáles faltan** abre la lista, y cada botón (por ejemplo **+ SOAP**) abre este formulario con el vehículo y el tipo ya elegidos.
 
 Cada vehículo o conductor tiene **uno solo de cada tipo**, salvo "Otro". Si intentas registrar otra revisión técnica para el mismo vehículo, la aplicación te lo impide: en ese caso hay que **renovar** la que ya existe.
 
@@ -260,45 +269,9 @@ Aquí están los datos de contacto de la empresa:
 
 Aprieta **Guardar cambios** para guardar.
 
-En esta misma pantalla se **activa o desactiva el módulo de ingresos** (sección 11).
-
 ---
 
-## 11. Ingresos (módulo opcional)
-
-Sirve para llevar un control simple de lo que recauda la operación: la recaudación diaria de un vehículo o el ingreso de un servicio. **Viene desactivado**: solo lo ven las empresas que lo activan. No incluye pagos, facturación ni reportes avanzados.
-
-### 11.1 Activar o desactivar el módulo
-
-En **Mi empresa**, en la sección **Ingresos**, aprieta **Activar**. Desde ese momento aparece **Ingresos** en el menú.
-
-![Módulo de ingresos activado en Mi empresa](<../Evidencias de sistema/Aplicación/Capturas/34-ingresos-modulo-activado.png>)
-
-Para quitarlo, aprieta **Desactivar** y confirma. **Desactivarlo no borra los ingresos**: si lo activas de nuevo, vuelven a verse.
-
-### 11.2 Registrar un ingreso
-
-1. Entra a **Ingresos** y aprieta **Registrar ingreso**.
-2. Completa:
-   - **Fecha:** hoy o una fecha pasada, nunca futura.
-   - **Monto en pesos:** sin decimales, por ejemplo `150.000`. Puedes escribirlo con o sin puntos y con o sin signo `$`. Debe ser mayor que cero y hasta $999.999.999.
-   - **Vehículo** (opcional): para la recaudación de un vehículo. Déjalo en **Sin vehículo** si el ingreso es de la empresa.
-   - **Descripción** (opcional): por ejemplo, el servicio realizado o el recorrido.
-3. Aprieta **Registrar ingreso**. Aparece **"Ingreso registrado correctamente."**.
-
-### 11.3 Ver los ingresos de un período
-
-![Ingresos del mes en curso con su total](<../Evidencias de sistema/Aplicación/Capturas/41-ingresos-mes-en-curso.png>)
-
-Por defecto se ve el **mes en curso hasta hoy**. Con **Desde** y **Hasta** eliges otro período, de hasta 366 días, y puedes filtrar por **vehículo**. Arriba se muestra el **total del período** y cuántos ingresos hay. **Exportar a Excel** descarga los ingresos del período, con el total al final.
-
-### 11.4 Corregir o anular un ingreso
-
-Abre el ingreso para **corregirlo** y aprieta **Guardar cambios**. Si se registró por error, aprieta **Anular ingreso** y confirma; aparece **"Ingreso anulado."**. Un ingreso anulado **no se borra**: queda tachado en la lista, **no suma en el total** y ya no se puede modificar.
-
----
-
-## 12. Si algo sale mal
+## 11. Si algo sale mal
 
 | Lo que ves | Qué hacer |
 |---|---|
@@ -311,10 +284,10 @@ Abre el ingreso para **corregirlo** y aprieta **Guardar cambios**. Si se registr
 
 ---
 
-## 13. Preguntas frecuentes
+## 12. Preguntas frecuentes
 
-**¿Puedo borrar un vehículo, un conductor, un turno o un ingreso?**
-No. Se **desactivan** (vehículos y conductores) o se **anulan** (turnos e ingresos), para no perder el historial. Así se puede revisar después qué pasó.
+**¿Puedo borrar un vehículo, un conductor o un turno?**
+No. Se **desactivan** (vehículos y conductores) o se **anulan** (turnos), para no perder el historial. Así se puede revisar después qué pasó.
 
 **¿Varias personas de la empresa pueden usar la aplicación?**
 Sí: el administrador puede crear más de una cuenta para la empresa. Hoy todas las cuentas pueden hacer lo mismo; los usuarios con distintos permisos (por ejemplo, alguien que no pueda desactivar) están en la evolución futura del producto.
@@ -330,17 +303,18 @@ No. Cada empresa ve solo lo suyo, y eso se comprobó en las pruebas con dos empr
 
 ---
 
-## 14. Historial de cambios
+## 13. Historial de cambios
 
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 06-12-2026 | Primera versión: todas las pantallas del sistema publicado, con turnos, resumen de la flota e ingresos. |
 | 1.1 | 06-12-2026 | Formulario de vehículos (JOS-37): el cursor parte en Patente, los ejemplos de Marca y Modelo dicen "Ej.:" y el mensaje de la patente explica el formato. |
 | 1.2 | 07-12-2026 | Mejoras de la prueba con usuarios (SIM-16): aviso de documentos vencidos en turnos, planilla para imprimir, exportar a Excel documentos e ingresos, qué significa cada estado del vehículo y a quién escribir si no tienes cuenta o contraseña. |
+| 1.3 | 09-12-2026 | Tercera ronda de la prueba con usuarios (JOA-59): correo de soporte, documentos que faltan, carga de conductores desde Excel y registro de solo las filas correctas. Se quita el módulo de ingresos, por decisión del equipo. |
 
 ---
 
-## 15. Checklist de JOS-35
+## 14. Checklist de JOS-35
 
 - [x] Explica cada pantalla con los nombres de campos, botones y mensajes que muestra la aplicación.
 - [x] Incluye capturas de las pantallas principales.

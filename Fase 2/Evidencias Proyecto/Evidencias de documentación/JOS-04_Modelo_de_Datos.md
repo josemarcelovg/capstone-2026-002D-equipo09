@@ -320,6 +320,8 @@ Restricción única: `(documento_id, fecha_vencimiento, dias_anticipacion)`. El 
 
 ### 3.8 `ingreso` · módulo opcional (PB-21 a PB-23, [JOA-56](JOA-56_Reglas_Modulo_Ingresos.md))
 
+**Sin uso desde el 09-12-2026:** el equipo quitó el módulo de la aplicación. La tabla y la columna `empresa.modulo_ingresos` se conservan, sin migración que las borre, para no perder datos.
+
 | Columna | Tipo | Obl. | Restricciones y reglas |
 |---|---|---|---|
 | `id` | `uuid` | Sí | PK. |
@@ -333,6 +335,26 @@ Restricción única: `(documento_id, fecha_vencimiento, dias_anticipacion)`. El 
 
 Índice `(empresa_id, fecha)` para ver los ingresos de un período (PB-23) e índice `(vehiculo_id)`. RLS activado, como las demás tablas. Migración `20261206120000_ingresos`, en un PR aparte que se integra cuando SIM-16 tenga sus sesiones.
 
+### 3.8.1 `mantencion` · historial de mantenciones ([JOA-58](JOA-58_Historial_de_Mantenciones.md))
+
+| Columna | Tipo | Obl. | Restricciones y reglas |
+|---|---|---|---|
+| `id` | `uuid` | Sí | PK. |
+| `empresa_id` | `uuid` | Sí | FK a `empresa`. |
+| `vehiculo_id` | `uuid` | Sí | FK compuesta `(vehiculo_id, empresa_id)` a `vehiculo`: siempre de la misma empresa. |
+| `fecha` | `date` | Sí | No posterior a hoy (se valida en la aplicación). |
+| `tipo` | `tipo_mantencion` | Sí | `preventiva` o `correctiva`. |
+| `descripcion` | `varchar(300)` | Sí | Qué se hizo. |
+| `kilometraje` | `integer` | No | Odómetro ese día. `CHECK (>= 0)`. |
+| `costo` | `integer` | No | Pesos, sin decimales. `CHECK (>= 0)`. |
+| `taller` | `varchar(100)` | No | |
+| `proxima_fecha` | `date` | No | `CHECK (proxima_fecha > fecha)`. |
+| `proximo_kilometraje` | `integer` | No | `CHECK (>= 0)`; mayor que `kilometraje` (aplicación). |
+| `anulada` | `boolean` | Sí | Por defecto `false`. Anular en vez de borrar. |
+| `created_at`, `updated_at` | `timestamptz` | Sí | |
+
+Índices `(empresa_id, proxima_fecha)` y `(vehiculo_id, fecha)`. RLS activado. Migración `20261209032000_mantenciones`: se aplica en producción antes de unir su PR (lección de ERR-05).
+
 ### 3.9 Valores permitidos (tipos `enum`)
 
 | Tipo | Valores | Estado |
@@ -343,6 +365,7 @@ Restricción única: `(documento_id, fecha_vencimiento, dias_anticipacion)`. El 
 | `tipo_documento` | `revision_tecnica`, `soap`, `permiso_circulacion`, `licencia_conducir`, `otro` | Implementado (JOA-10) |
 | `jornada` | `manana`, `tarde`, `noche` | Implementado (JOA-14, JOS-19) |
 | `estado_aviso` | `enviado`, `fallido` | Implementado (SIM-11) |
+| `tipo_mantencion` | `preventiva`, `correctiva` | Implementado (JOA-58) |
 
 El estado del documento (`vigente`, `por_vencer`, `vencido`) no es un tipo de la base de datos: se calcula (sección 3.5).
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { obtenerConductor } from "@/lib/conductores-datos";
-import { fichaDelDueno, mensajeDuenoInactivo, type DuenoDocumento } from "@/lib/documentos";
+import { fichaDelDueno, mensajeDuenoInactivo, tiposPara, type DuenoDocumento } from "@/lib/documentos";
 import { formatearPatente } from "@/lib/vehiculos";
 import { obtenerVehiculo } from "@/lib/vehiculos-datos";
 import { DocumentoForm } from "../documento-form";
@@ -40,7 +40,10 @@ async function duenoDeLaFicha(parametros: Parametros): Promise<DuenoDocumento | 
 }
 
 export default async function PaginaNuevoDocumento({ searchParams }: PageProps<"/documentos/nuevo">) {
-  const dueno = await duenoDeLaFicha(await searchParams);
+  const parametros = await searchParams;
+  const dueno = await duenoDeLaFicha(parametros);
+  // Desde "Documentos que faltan" llega el tipo elegido (tercera ronda, SIM-16).
+  const tipoInicial = dueno ? tiposPara(dueno.tipo).find((tipo) => tipo === primero(parametros.tipo)) : undefined;
   if (dueno === null) notFound();
 
   const volver = dueno
@@ -70,6 +73,7 @@ export default async function PaginaNuevoDocumento({ searchParams }: PageProps<"
         ) : (
           <DocumentoForm
             duenoFijo={dueno}
+            tipoInicial={tipoInicial}
             origen={dueno ? "ficha" : "listado"}
             {...await opcionesDeDueno(dueno?.tipo)}
           />

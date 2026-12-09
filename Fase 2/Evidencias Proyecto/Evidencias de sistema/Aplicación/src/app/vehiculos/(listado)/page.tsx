@@ -19,11 +19,18 @@ const MENSAJES = new Map([
   ["reactivado", "Vehículo reactivado."],
 ]);
 
-// "Se registraron 65 vehículos." después de la carga masiva.
-function mensajeImportados(cantidad: string) {
+// "Se registraron 64 vehículos. 1 fila con error quedó fuera…" después de la carga masiva.
+function mensajeImportados(cantidad: string, omitidas: string) {
   const n = Number.parseInt(cantidad, 10);
-  if (!Number.isInteger(n) || n < 1) return "Vehículos registrados correctamente.";
-  return n === 1 ? "Se registró 1 vehículo." : `Se registraron ${n} vehículos.`;
+  const fuera = Number.parseInt(omitidas, 10);
+  const registrados =
+    !Number.isInteger(n) || n < 1
+      ? "Vehículos registrados correctamente."
+      : n === 1
+        ? "Se registró 1 vehículo."
+        : `Se registraron ${n} vehículos.`;
+  if (!Number.isInteger(fuera) || fuera < 1) return registrados;
+  return `${registrados} ${fuera === 1 ? "1 fila con error quedó fuera" : `${fuera} filas con error quedaron fuera`}: corrígelas y cárgalas solas.`;
 }
 
 const primero = (valor: string | string[] | undefined) =>
@@ -36,7 +43,7 @@ export default async function PaginaVehiculos({ searchParams }: PageProps<"/vehi
   const incluirInactivos = primero(parametros.inactivos) === "1";
   const mensaje =
     primero(parametros.mensaje) === "importados"
-      ? mensajeImportados(primero(parametros.cantidad))
+      ? mensajeImportados(primero(parametros.cantidad), primero(parametros.omitidas))
       : MENSAJES.get(primero(parametros.mensaje));
 
   const vehiculos = await listarVehiculos({ patente, estado, incluirInactivos });

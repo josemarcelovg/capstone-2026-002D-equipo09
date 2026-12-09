@@ -73,7 +73,9 @@ export function DocumentoForm({
   vehiculos,
   conductores,
   origen,
+  tipoInicial,
 }: {
+  tipoInicial?: TipoDocumento;
   documento?: Documento;
   duenoFijo?: Pick<DuenoDocumento, "tipo" | "id">;
   vehiculos: OpcionDueno[];
@@ -85,7 +87,7 @@ export function DocumentoForm({
 
   const bloqueado: TipoDueno | undefined = documento?.dueno.tipo ?? duenoFijo?.tipo;
   const tipos = bloqueado ? tiposPara(bloqueado) : TIPOS_DOCUMENTO;
-  const [tipo, setTipo] = useState<TipoDocumento | "">(documento?.tipo ?? "");
+  const [tipo, setTipo] = useState<TipoDocumento | "">(documento?.tipo ?? tipoInicial ?? "");
   const [elegido, setElegido] = useState<TipoDueno | "">(bloqueado ?? "");
 
   // Si el tipo es de un solo dueño, se elige solo; con "otro" lo elige el usuario.
