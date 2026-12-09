@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { diasEntre, formatearFecha, leerFecha, sumarAnios } from "./fechas.ts";
-import { leerMonto, MONTO_MAXIMO } from "./ingresos.ts";
+import { leerMonto, MONTO_MAXIMO } from "./pesos.ts";
 
 // Reglas del historial de mantenciones (JOA-58): validación del formulario y cálculo de la
 // próxima mantención. No consulta la base de datos (eso está en mantenciones-datos.ts).

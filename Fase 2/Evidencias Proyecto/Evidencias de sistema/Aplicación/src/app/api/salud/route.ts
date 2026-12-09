@@ -15,7 +15,6 @@ export async function GET() {
     () => prisma.documento.findUnique(donde),
     () => prisma.avisoEnviado.findUnique(donde),
     () => prisma.turno.findUnique(donde),
-    () => prisma.ingreso.findUnique(donde),
   ]);
   return respuestaDeSalud(salud);
 }

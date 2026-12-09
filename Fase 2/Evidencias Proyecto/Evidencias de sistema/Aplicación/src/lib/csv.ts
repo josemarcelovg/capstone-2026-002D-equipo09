@@ -1,4 +1,4 @@
-// Archivos CSV para abrir en Excel (exportar documentos e ingresos). Excel en español usa
+// Archivos CSV para abrir en Excel (exportar documentos). Excel en español usa
 // punto y coma como separador, y necesita la marca BOM para leer bien las tildes y la ñ.
 
 export type Celda = string | number | null | undefined;

@@ -13,8 +13,6 @@ export type UsuarioDeLaSesion = {
   nombre: string;
   empresaId: string;
   empresaNombre: string;
-  /// Si la empresa usa el módulo opcional de ingresos (PB-21), para mostrarlo en el menú.
-  moduloIngresos: boolean;
   modo: "supabase" | "desarrollo";
 };
 
@@ -29,13 +27,12 @@ export const usuarioDeLaSesion = cache(async (): Promise<UsuarioDeLaSesion | nul
   if (acceso.modo === "desarrollo") {
     const empresa = await prisma.empresa.findUnique({
       where: { id: acceso.empresaId },
-      select: { nombre: true, moduloIngresos: true },
+      select: { nombre: true },
     });
     return {
       nombre: "Modo desarrollo",
       empresaId: acceso.empresaId,
       empresaNombre: empresa?.nombre ?? "Empresa de desarrollo",
-      moduloIngresos: empresa?.moduloIngresos ?? false,
       modo: "desarrollo",
     };
   }
@@ -46,7 +43,7 @@ export const usuarioDeLaSesion = cache(async (): Promise<UsuarioDeLaSesion | nul
 
   const perfil = await prisma.usuario.findUnique({
     where: { id: data.user.id },
-    select: { nombre: true, empresaId: true, empresa: { select: { nombre: true, moduloIngresos: true } } },
+    select: { nombre: true, empresaId: true, empresa: { select: { nombre: true } } },
   });
   if (!perfil) return null;
 
@@ -54,7 +51,6 @@ export const usuarioDeLaSesion = cache(async (): Promise<UsuarioDeLaSesion | nul
     nombre: perfil.nombre,
     empresaId: perfil.empresaId,
     empresaNombre: perfil.empresa.nombre,
-    moduloIngresos: perfil.empresa.moduloIngresos,
     modo: "supabase",
   };
 });

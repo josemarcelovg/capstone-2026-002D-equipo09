@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { formatearFecha } from "@/lib/fechas";
-import { formatearPesos } from "@/lib/ingresos";
+import { formatearPesos } from "@/lib/pesos";
 import {
   costoTotal,
   describirProxima,
