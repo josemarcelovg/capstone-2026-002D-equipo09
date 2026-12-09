@@ -54,6 +54,9 @@ try {
   $env:DESTINO_URL = $destino
   $url = $null
   Write-Host ""
+  # node escribe en UTF-8: sin esto, las tildes salen como simbolos raros en la consola de Windows.
+  $encodingAnterior = [Console]::OutputEncoding
+  [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
   node (Join-Path $aqui "respaldo.mjs") $archivo 2>&1 | ForEach-Object { "$_" }
   if ($LASTEXITCODE -ne 0) { throw "La comparacion encontro diferencias o hubo un error" }
   Write-Host ""
@@ -65,6 +68,7 @@ catch {
   Write-Host "ERROR: $($_.Exception.Message). Copia lo que salio arriba (sin contrasenas) para revisarlo."
 }
 finally {
+  if ($encodingAnterior) { [Console]::OutputEncoding = $encodingAnterior }
   Remove-Item Env:ORIGEN_URL, Env:DESTINO_URL, Env:DIRECT_URL -ErrorAction SilentlyContinue
   if ($delPortapapeles) { try { Set-Clipboard -Value " " } catch {} }
   npx prisma dev stop respaldo 2>&1 | Out-Null

@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-10] Desplegar la aplicación en Vercel |
 | **Responsable** | Simón Jofré (Scrum Master), con apoyo de José Vargas |
 | **Revisión** | José Vargas y Joaquín Orellana |
-| **Estado** | Publicada en Vercel con la GitHub Action (sección 4.5); faltan las comprobaciones de la sección 5 |
-| **Fecha** | 03-11-2026 (actualizado el 09-11-2026) |
+| **Estado** | Publicada en Vercel con la GitHub Action (sección 4.5); de las comprobaciones de la sección 5 solo falta la separación entre empresas en producción (CP-SEG-03 y CP-SEG-04) |
+| **Fecha** | 03-11-2026 (actualizado el 09-11-2026 y el 06-12-2026) |
 
 Este documento explica cómo se publica MicroLogist en Vercel, con un proyecto de Supabase para producción separado del de desarrollo (acordado el 27-10-2026, [JOS-02](JOS-02_Configuracion_Base_de_Datos.md), sección 3). Completa la sección 8.1 de [JOS-06](JOS-06_Manual_Tecnico.md) y es parte del alcance de la entrega final de la semana 15 ([JOA-08](JOA-08_Product_Backlog.md), sección 2).
 
@@ -142,8 +142,8 @@ Se registran en esta sección y en el plan de pruebas ([SIM-04](SIM-04_Plan_de_P
 | CP-SEG-11 | Entrar con `http://` y recorrer las páginas. | Redirige a `https://` y todas usan HTTPS. | ✅ 09-11-2026: `http://…/login` responde 308 hacia `https://…/login`, y las respuestas llevan HSTS (`max-age=63072000; includeSubDomains`) |
 | CP-INT-11 a 16 y 21 a 23 | Ejecutar `tests/integracion/aplicacion.integration.test.ts` contra la dirección de Vercel (comando abajo). | 9 de 9 aprobadas. | ✅ 09-11-2026: 9 de 9. CP-INT-13, CP-INT-15 y CP-INT-22 se ejecutaron con la clave pública de desarrollo; falta repetirlos con la de producción |
 | CP-SEG-03 y CP-SEG-04 | Iniciar sesión con la cuenta A y con la B. | Cada una ve solo lo suyo; un registro de la otra responde "No encontrado". | ⏳ |
-| CP-FUN-13 | Registrar un vehículo de prueba, volver a desplegar y revisarlo. | El vehículo sigue ahí. | ⏳ |
-| CP-REN-01 a CP-REN-03 | Lighthouse en modo móvil, 3 mediciones por pantalla. | Contenido principal en 2,5 s o menos (RNF-REN-01). | ⏳ |
+| CP-FUN-13 | Registrar un vehículo de prueba, volver a desplegar y revisarlo. | El vehículo sigue ahí. | ✅ 05-12-2026 (José Vargas): con la Empresa A siguen los vehículos del seed y los turnos cargados el 21-11, después de 5 publicaciones ([SIM-04](SIM-04_Plan_de_Pruebas.md)) |
+| CP-REN-01 a CP-REN-03 | Lighthouse en modo móvil, 3 mediciones por pantalla. | Contenido principal en 2,5 s o menos (RNF-REN-01). | ✅ En [SIM-17](SIM-17_Pruebas_en_Produccion.md): CP-REN-01 el 06-12-2026, con 2,2 s o menos en las tres páginas; CP-REN-02 el 03-12-2026; y CP-REN-03 con 100 vehículos, la noche del 05 al 06-12-2026 |
 
 Comando para las pruebas de integración contra producción, desde `Aplicación`. Sin `--env-file`, para no mezclar el `.env` de desarrollo:
 
