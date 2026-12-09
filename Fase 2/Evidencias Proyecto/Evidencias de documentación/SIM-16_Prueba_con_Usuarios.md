@@ -118,7 +118,16 @@ Las mismas 4 personas, con la hoja de la sección 2, en la versión publicada. S
 | Usuario 4: el mensaje de error sigue después de corregir | El mensaje de un campo se quita apenas se corrige, sin volver a guardar. |
 | Usuario 1: ¿la patente va con guion? | Bajo la patente dice "Con o sin guion, se guarda igual." |
 
-**Quedan como evolución futura:** adjuntar el PDF o la foto de cada documento, carga masiva por CSV, conductor con acceso desde el celular (chequeo de salida, marca de inicio y término), historial de mantención por patente y por kilómetro, GPS, servicios con cliente y hora, costos y combustible, y control de recaudación contra boletos.
+**Después de la segunda ronda** ([JOA-57](JOA-57_Carga_Masiva_y_Reporte_para_Clientes.md), 09-12-2026, sin cambios en la base de datos):
+
+| Observación | Cambio |
+|---|---|
+| Usuarios 1 y 2: "65 buses uno por uno, no", "si alguien me carga los buses" | "Cargar desde Excel" en Vehículos: se pegan las filas copiadas de Excel o se elige un CSV, se revisa cada fila y se registran todas juntas. |
+| Usuarios 2 y 4: acreditar los documentos ante los clientes | "Reporte para clientes" en la ficha del vehículo: sus documentos y los del conductor, con el estado a la fecha, para imprimir o guardar como PDF. |
+
+Si se vuelve a preguntar CP-USA-02 después de estos cambios, se anota como una tercera ronda, sin borrar las dos anteriores.
+
+**Quedan como evolución futura:** adjuntar el PDF o la foto de cada documento, conductor con acceso desde el celular (chequeo de salida, marca de inicio y término), historial de mantención por patente y por kilómetro, GPS, servicios con cliente y hora, costos y combustible, y control de recaudación contra boletos.
 
 ---
 

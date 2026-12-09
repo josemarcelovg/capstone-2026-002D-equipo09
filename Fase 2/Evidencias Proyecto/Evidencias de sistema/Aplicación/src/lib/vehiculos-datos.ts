@@ -124,3 +124,27 @@ export async function vehiculosDelConductor(
     orderBy: { patente: "asc" },
   });
 }
+
+// Cuáles de estas patentes ya tiene registradas la empresa (carga masiva).
+export async function patentesRegistradas(patentes: string[]): Promise<string[]> {
+  if (patentes.length === 0) return [];
+  const empresaId = await empresaDeLaSesion();
+  const filas = await prisma.vehiculo.findMany({
+    where: { empresaId, patente: { in: patentes } },
+    select: { patente: true },
+  });
+  return filas.map((fila) => fila.patente);
+}
+
+// Registra todos los vehículos de la planilla o ninguno.
+export async function crearVehiculos(lista: DatosVehiculo[]): Promise<number> {
+  const empresaId = await empresaDeLaSesion();
+  try {
+    const { count } = await prisma.vehiculo.createMany({
+      data: lista.map((datos) => ({ ...datos, conductorId: null, empresaId })),
+    });
+    return count;
+  } catch (error) {
+    throw traducir(error);
+  }
+}
