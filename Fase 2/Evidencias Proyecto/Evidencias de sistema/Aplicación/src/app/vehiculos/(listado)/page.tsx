@@ -19,6 +19,13 @@ const MENSAJES = new Map([
   ["reactivado", "Vehículo reactivado."],
 ]);
 
+// "Se registraron 65 vehículos." después de la carga masiva.
+function mensajeImportados(cantidad: string) {
+  const n = Number.parseInt(cantidad, 10);
+  if (!Number.isInteger(n) || n < 1) return "Vehículos registrados correctamente.";
+  return n === 1 ? "Se registró 1 vehículo." : `Se registraron ${n} vehículos.`;
+}
+
 const primero = (valor: string | string[] | undefined) =>
   (Array.isArray(valor) ? valor[0] : valor) ?? "";
 
@@ -27,7 +34,10 @@ export default async function PaginaVehiculos({ searchParams }: PageProps<"/vehi
   const patente = primero(parametros.patente);
   const estado = ESTADOS.find((opcion) => opcion === primero(parametros.estado));
   const incluirInactivos = primero(parametros.inactivos) === "1";
-  const mensaje = MENSAJES.get(primero(parametros.mensaje));
+  const mensaje =
+    primero(parametros.mensaje) === "importados"
+      ? mensajeImportados(primero(parametros.cantidad))
+      : MENSAJES.get(primero(parametros.mensaje));
 
   const vehiculos = await listarVehiculos({ patente, estado, incluirInactivos });
   const sinRegistros =
@@ -36,6 +46,9 @@ export default async function PaginaVehiculos({ searchParams }: PageProps<"/vehi
   return (
     <>
       <Encabezado titulo="Vehículos" descripcion="Registra y controla los vehículos de tu empresa.">
+        <Link href="/vehiculos/importar" className={BOTON_SECUNDARIO}>
+          Cargar desde Excel
+        </Link>
         <Link href="/vehiculos/nuevo" className={BOTON_PRINCIPAL}>
           <IconoMas className="size-4" />
           Registrar vehículo
@@ -50,10 +63,15 @@ export default async function PaginaVehiculos({ searchParams }: PageProps<"/vehi
             <IconoBus className="size-6" />
           </span>
           <p className="mt-3 font-medium text-stone-800">Aún no tienes vehículos registrados</p>
-          <Link href="/vehiculos/nuevo" className={`mt-4 ${BOTON_PRINCIPAL}`}>
-            <IconoMas className="size-4" />
-            Registrar vehículo
-          </Link>
+          <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
+            <Link href="/vehiculos/nuevo" className={BOTON_PRINCIPAL}>
+              <IconoMas className="size-4" />
+              Registrar vehículo
+            </Link>
+            <Link href="/vehiculos/importar" className={BOTON_SECUNDARIO}>
+              Cargar varios desde Excel
+            </Link>
+          </div>
         </div>
       ) : (
         <>

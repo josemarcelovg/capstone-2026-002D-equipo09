@@ -9,6 +9,8 @@ import { formatearPatente } from "@/lib/vehiculos";
 import { obtenerVehiculo } from "@/lib/vehiculos-datos";
 import { opcionesDeDueno } from "../../documentos/opciones";
 import { mensajeDeDocumento, SeccionDocumentos } from "../../documentos/seccion-documentos";
+import { BOTON_SECUNDARIO } from "../../estilos";
+import { IconoImprimir } from "../../iconos";
 import { BotonActivacion } from "../boton-activacion";
 import { InsigniaEstado } from "../insignia-estado";
 import { SeccionConductor } from "../seccion-conductor";
@@ -44,6 +46,10 @@ export default async function PaginaVehiculo({ params, searchParams }: PageProps
       <div className="mt-2 mb-4 flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">Vehículo {patente}</h1>
         <InsigniaEstado estado={vehiculo.estado} />
+        <Link href={`/vehiculos/${vehiculo.id}/reporte`} className={`${BOTON_SECUNDARIO} sm:ml-auto`}>
+          <IconoImprimir className="size-4" />
+          Reporte para clientes
+        </Link>
       </div>
 
       {mensaje && (

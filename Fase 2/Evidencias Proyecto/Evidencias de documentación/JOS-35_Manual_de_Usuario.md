@@ -116,6 +116,10 @@ Bajo los vehículos, **¿Qué significa cada estado?** lo explica: **Activo** es
 
 Si falta un dato o está mal escrito, el campo se marca en rojo con un mensaje que explica qué corregir. Lo que ya escribiste no se pierde.
 
+### 5.1.1 Cargar varios vehículos desde Excel
+
+En Vehículos, aprieta **Cargar desde Excel**. Puedes descargar la plantilla o usar tu propia planilla, siempre que la primera fila tenga los títulos Patente, Tipo, Marca, Modelo, Año y Capacidad de pasajeros (Número interno, Color y Observaciones son opcionales). Selecciona las filas en Excel con sus títulos, cópialas y pégalas en el cuadro, o elige el archivo CSV. La aplicación revisa cada fila y te dice cuáles tienen errores y por qué. Cuando todas están bien, aprieta **Registrar** y se guardan todas juntas. Si alguna tiene un error, no se guarda ninguna hasta que la corrijas. Después asigna el conductor y los documentos desde la ficha de cada vehículo.
+
 ### 5.2 Buscar y filtrar
 
 En la lista puedes **buscar por patente**, filtrar por **estado** y marcar **Incluir inactivos** para ver también los vehículos desactivados. La tabla muestra patente, tipo, marca y modelo, año, número interno y estado.
@@ -127,6 +131,10 @@ Aprieta la patente en la lista. La ficha del vehículo muestra sus datos, sus **
 ![Ficha de un vehículo con sus documentos y su conductor](<../Evidencias de sistema/Aplicación/Capturas/15-ficha-vehiculo-con-conductor.png>)
 
 *Esta captura es de antes del menú actual: los campos y botones de la ficha son los mismos.*
+
+### 5.3.1 Reporte para clientes
+
+En la ficha del vehículo, **Reporte para clientes** muestra sus documentos y los de su conductor, con el estado de cada uno a la fecha. Arriba dice si la documentación está al día. Para enviarlo, aprieta **Imprimir** y elige «Guardar como PDF».
 
 ### 5.4 Desactivar y reactivar
 
