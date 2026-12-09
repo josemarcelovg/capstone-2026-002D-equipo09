@@ -10,7 +10,7 @@ import { formatearPatente } from "@/lib/vehiculos";
 import { listarVehiculos } from "@/lib/vehiculos-datos";
 import { Encabezado, MensajeExito } from "../../encabezado";
 import { BOTON_PRINCIPAL, BOTON_SECUNDARIO, CONTROL, TARJETA } from "../../estilos";
-import { IconoMas, IconoTurno } from "../../iconos";
+import { IconoImprimir, IconoMas, IconoTurno } from "../../iconos";
 import { TarjetaTurno } from "../tarjeta-turno";
 
 export const metadata: Metadata = { title: "Turnos" };
@@ -157,6 +157,10 @@ export default async function PaginaTurnos({ searchParams }: PageProps<"/turnos"
                 Día siguiente
               </Link>
             </nav>
+            <Link href={`/turnos/planilla?fecha=${fecha}`} className={`${BOTON_SECUNDARIO} lg:order-last`}>
+              <IconoImprimir className="size-4" />
+              Planilla para imprimir
+            </Link>
             <Form key={fecha} action="/turnos" className="flex items-end gap-2">
               <div className="min-w-0 flex-1">
                 <label htmlFor="fecha" className="text-sm font-medium text-stone-800">

@@ -139,13 +139,31 @@ export function avisosDelTurno(turno: {
   anulado: boolean;
   estadoVehiculo: EstadoVehiculo;
   conductorActivo: boolean;
+  vehiculoConDocumentosVencidos?: boolean;
+  conductorConDocumentosVencidos?: boolean;
 }) {
   const avisos: string[] = [];
   if (turno.anulado) avisos.push("Anulado");
   if (turno.estadoVehiculo === "en_mantencion") avisos.push("Vehículo en mantención");
   if (turno.estadoVehiculo === "inactivo") avisos.push("Vehículo inactivo");
   if (!turno.conductorActivo) avisos.push("Conductor inactivo");
+  // Un turno anulado no sale, así que no importa que tenga documentos vencidos.
+  if (!turno.anulado && turno.vehiculoConDocumentosVencidos) avisos.push(AVISO_DOCUMENTOS.vehiculo);
+  if (!turno.anulado && turno.conductorConDocumentosVencidos) avisos.push(AVISO_DOCUMENTOS.conductor);
   return avisos;
+}
+
+// Avisos de documentos vencidos en la fecha del turno (prueba con usuarios, SIM-16). No bloquean
+// la asignación: avisan para que se revise antes de que el vehículo salga.
+export const AVISO_DOCUMENTOS = {
+  vehiculo: "Vehículo con documentos vencidos",
+  conductor: "Conductor con documentos vencidos",
+};
+
+// Texto bajo la lista del formulario cuando lo elegido tiene documentos vencidos en esa fecha.
+export function advertenciaDocumentos(dueno: "vehiculo" | "conductor", fecha: string) {
+  const quien = dueno === "vehiculo" ? "Este vehículo" : "Este conductor";
+  return `${quien} tiene documentos vencidos el ${formatearFecha(fecha)}. Puedes asignarlo, pero revisa sus documentos antes de que salga.`;
 }
 
 // Texto para la confirmación al desactivar un vehículo o conductor con turnos desde hoy

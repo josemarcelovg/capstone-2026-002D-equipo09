@@ -27,6 +27,13 @@ const ANIO_MINIMO = 1980;
 const PATENTE = /^([A-Z]{4}\d{2}|[A-Z]{2}\d{4})$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Qué significa cada estado, para que se entienda sin preguntar (prueba con usuarios, SIM-16).
+export const DESCRIPCION_ESTADO: Record<Estado, string> = {
+  activo: "En operación: se puede asignar a turnos.",
+  en_mantencion: "En el taller o en panne: no se puede asignar a turnos hasta que vuelva a estar activo.",
+  inactivo: "Ya no opera (vendido o dado de baja): no se asigna ni recibe avisos, pero se guarda su historial.",
+};
+
 export const MENSAJE_CONDUCTOR_NO_VALIDO = "Selecciona un conductor activo de la lista.";
 
 // Deja la patente en un solo formato (BBCD12) para validarla y guardarla.

@@ -23,6 +23,8 @@ export function TarjetaTurno({
     anulado: turno.anulado,
     estadoVehiculo: turno.vehiculo.estado,
     conductorActivo: turno.conductor.activo,
+    vehiculoConDocumentosVencidos: turno.vehiculo.documentosVencidos,
+    conductorConDocumentosVencidos: turno.conductor.documentosVencidos,
   });
   const barra = turno.anulado ? "gris" : avisos.length > 0 ? tonoDelAviso(avisos[0]) : "verde";
   const tachado = turno.anulado ? "line-through" : "";

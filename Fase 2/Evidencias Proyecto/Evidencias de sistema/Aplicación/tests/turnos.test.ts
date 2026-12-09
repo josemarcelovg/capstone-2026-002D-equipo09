@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  advertenciaDocumentos,
   avisosDelTurno,
   DIAS_PARA_PLANIFICAR,
   ETIQUETA_JORNADA,
@@ -150,6 +151,25 @@ test("muestra los avisos de cada turno en texto (criterio 8)", () => {
     "Vehículo inactivo",
     "Conductor inactivo",
   ]);
+});
+
+test("avisa los documentos vencidos del vehículo y del conductor, salvo en un turno anulado (SIM-16)", () => {
+  const base = { anulado: false, estadoVehiculo: "activo" as const, conductorActivo: true };
+  assert.deepEqual(avisosDelTurno({ ...base, vehiculoConDocumentosVencidos: true }), [
+    "Vehículo con documentos vencidos",
+  ]);
+  assert.deepEqual(
+    avisosDelTurno({ ...base, vehiculoConDocumentosVencidos: true, conductorConDocumentosVencidos: true }),
+    ["Vehículo con documentos vencidos", "Conductor con documentos vencidos"],
+  );
+  assert.deepEqual(
+    avisosDelTurno({ ...base, anulado: true, vehiculoConDocumentosVencidos: true, conductorConDocumentosVencidos: true }),
+    ["Anulado"],
+  );
+  assert.equal(
+    advertenciaDocumentos("conductor", "2026-10-28"),
+    "Este conductor tiene documentos vencidos el 28-10-2026. Puedes asignarlo, pero revisa sus documentos antes de que salga.",
+  );
 });
 
 test("indica cuántos turnos tiene al desactivar un vehículo o conductor (criterio 11)", () => {
