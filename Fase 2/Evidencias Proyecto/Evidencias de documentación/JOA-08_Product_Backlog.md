@@ -77,7 +77,8 @@ Estado al 06-12-2026.
 - **Turnos (PB-17 a PB-19): terminado.** Están las reglas ([JOA-14](JOA-14_Reglas_Modulo_Turnos.md)), la validación con sus pruebas (JOA-51, PR #118), la tabla con su migración (JOS-19, PR #119), aplicada en desarrollo y en producción el 22-11-2026, el acceso a datos con sus pruebas de integración (JOS-20, PR #121) y las pantallas (JOA-52, PR #123). El 03-12-2026 aprobaron los 14 criterios de JOA-14 con las dos empresas (SIM-15, PR #129).
 - **Resumen de la flota (PB-20): terminado.** Están las reglas ([JOA-50](JOA-50_Reglas_Resumen_Flota.md), PR #117) y la pantalla de Inicio (JOS-21, PR #122). El 03-12-2026 aprobó los 11 criterios de JOA-50 (SIM-15).
 - **Ingresos (PB-21 a PB-23): retirado el 09-12-2026.** El equipo decidió quitarlo de la aplicación porque se complicaba mantenerlo para la defensa; la tabla queda en la base sin uso. Antes estaba terminado como módulo opcional. Están las reglas y el módulo ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md), PR #142), que viene desactivado y cada empresa activa desde "Mi empresa". El 06-12-2026 aprobó los 8 criterios de JOA-56 con la Empresa A, la B y una empresa nueva (JOS-29, PR #145); los dos errores que aparecieron (ERR-05 y ERR-06) quedaron cerrados, y sus dos observaciones se corrigieron en JOS-31 (PR #147).
-- **Sigue:** la prueba con usuarios (SIM-16, CP-USA-01 y CP-USA-02), que está preparada y todavía no tiene sus sesiones registradas, y la defensa de título (apartado "Para la defensa de título").
+- **Prueba con usuarios (SIM-16):** hecha en cuatro rondas. CP-USA-01 se aprobó el 07-12-2026 y CP-USA-02 el 09-12-2026, cuando los 4 dijeron que sí con todas las mejoras publicadas (JOA-57 a JOA-59).
+- **Sigue:** la defensa de título (apartado "Para la defensa de título").
 
 ### Alcance de la entrega final (semana 15)
 

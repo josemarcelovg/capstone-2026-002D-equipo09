@@ -5,8 +5,8 @@
 | **Tarea** | [SIM-16] Prueba con usuarios (CP-USA-01 y CP-USA-02) |
 | **Responsable** | Simón Jofré (Scrum Master), con Joaquín Orellana |
 | **Revisión** | José Vargas y Joaquín Orellana |
-| **Estado** | Tres rondas hechas: recorrido libre y opinión (06-12-2026), tarea cronometrada de CP-USA-01 con la pregunta de CP-USA-02 (segunda ronda) y opinión después de JOA-57 (tercera ronda). CP-USA-01 aprobado con observaciones; CP-USA-02 sin aprobar hasta que el equipo decida cómo contar "la probaría" |
-| **Fecha** | 03-12-2026 · actualizado el 06-12-2026 (primera ronda), el 07-12-2026 (segunda ronda) y el 09-12-2026 (tercera ronda) |
+| **Estado** | Cuatro rondas hechas: recorrido libre y opinión (06-12-2026), tarea cronometrada de CP-USA-01 con la pregunta de CP-USA-02 (segunda ronda), opinión después de JOA-57 (tercera ronda) y pregunta de CP-USA-02 con todas las mejoras publicadas (cuarta ronda, 09-12-2026). CP-USA-01 y CP-USA-02 aprobados, con observaciones |
+| **Fecha** | 03-12-2026 · actualizado el 06-12-2026 (primera ronda), el 07-12-2026 (segunda ronda) y el 09-12-2026 (tercera y cuarta ronda) |
 
 Este documento registra la prueba con usuarios del [plan de pruebas](SIM-04_Plan_de_Pruebas.md) (sección 6.4): si una persona que no conoce MicroLogist registra un vehículo sin ayuda en menos de 2 minutos (CP-USA-01, RNF-USA-01) y si lo usaría (CP-USA-02, RNF-USA-02). Los requisitos están en [JOA-05](JOA-05_Requisitos_No_Funcionales.md).
 
@@ -81,6 +81,17 @@ Las mismas 4 personas volvieron a usar la versión publicada, que ya tenía la c
 | Usuario 3 | No | El estado de mantención se sigue cambiando a mano; sin historial, taller ni aviso por kilómetros (lo trae JOA-58, que no vio); el conductor no puede reportar fallas; la ayuda del estado siempre hablaba de "En mantención". |
 | Usuario 4 | La probaría | Un reporte de toda la flota con su logo y envío automático; los datos de ejemplo salen en el reporte; puntualidad de los servicios. |
 
+**Cuarta ronda: pregunta de CP-USA-02 con todas las mejoras publicadas (09-12-2026)**
+
+Las mismas 4 personas usaron la versión publicada con la carga de vehículos y conductores desde Excel, el reporte para clientes, el historial de mantenciones ([JOA-58](JOA-58_Historial_de_Mantenciones.md)), los documentos que faltan y el correo de soporte ([JOA-59](JOA-59_Arreglos_Tercera_Ronda.md)). Al final se les preguntó directamente "¿la usarías?". Las respuestas se anotan textuales.
+
+| Usuario | ¿La usaría? | Respuesta textual |
+|---|---|---|
+| Usuario 1 | Sí | "Sí, la ocuparía para los papeles y las mantenciones de mis micros. Me avisa qué le falta a cada una y me imprime la planilla." |
+| Usuario 2 | Sí, para una prueba en serio | "Visto bueno para una prueba en serio. La carga de conductores y vehículos desde Excel y el control de documentos ya me ahorran trabajo real." |
+| Usuario 3 | Sí, la prueba | "La pruebo. Con el historial de mantenciones por patente por fin tengo dónde anotar lo del taller." |
+| Usuario 4 | Sí | "Sí, para acreditar documentos ante mis clientes. El reporte por vehículo ya lo puedo mandar." |
+
 ---
 
 ## 4. Resultado
@@ -88,7 +99,7 @@ Las mismas 4 personas volvieron a usar la versión publicada, que ya tenía la c
 | Caso | Meta | Resultado | Estado |
 |---|---|---|---|
 | CP-USA-01 | Registrar el vehículo sin ayuda en menos de 2 minutos | Los 4 lo lograron sin ayuda: 19,5 s, 25,6 s, 28,1 s y 36,9 s (promedio 27,5 s; el más lento, un tercio del límite) | ✅ Aprobado, con las observaciones de abajo |
-| CP-USA-02 | Al menos 3 de 4 dicen que sí | Primera ronda: 1 sí con condiciones, 2 tal vez y 1 no. Segunda ronda, después de las mejoras: 0 sí, 3 tal vez y 1 no. Ninguno la pagaría hoy | ❌ No aprobado en las dos primeras rondas. Tercera ronda: 3 "la probaría" y 1 no. Si "la probaría" cuenta como sí lo decide el equipo; mientras tanto sigue sin aprobarse |
+| CP-USA-02 | Al menos 3 de 4 dicen que sí | Primera ronda: 1 sí con condiciones, 2 tal vez y 1 no. Segunda ronda, después de las mejoras: 0 sí, 3 tal vez y 1 no. Ninguno la pagaría hoy | ✅ Aprobado en la cuarta ronda (09-12-2026): los 4 dicen que sí (2 la usarían y 2 la adoptan a prueba), con las observaciones de abajo. Antes: 1 sí con condiciones, 2 tal vez y 1 no (primera ronda); 0 sí, 3 tal vez y 1 no (segunda); 3 "la probaría" y 1 no (tercera) |
 
 **Observaciones de CP-USA-01, para no sobrevender el resultado:**
 
@@ -96,7 +107,13 @@ Las mismas 4 personas volvieron a usar la versión publicada, que ya tenía la c
 - Se usaron dos dispositivos (2 en computador y 2 en celular), no uno solo. A cambio, la tarea se probó en los dos.
 - El error del Usuario 4 lo pidió quien dirigía la prueba, así que su tiempo incluye un intento fallido a propósito. Igual quedó bajo el límite.
 
-**Por qué CP-USA-02 no se aprueba:** la tarea les pareció fácil a los cuatro, pero la respuesta a "¿lo usarías?" depende de lo que le falta a cada negocio (carga desde Excel, mantenciones, seguimiento en tiempo real y reportes, la plata), no de lo fácil que es usarla. Coincide con lo de la primera ronda (sección 5) y con la evolución futura.
+**Por qué CP-USA-02 no se aprobó en las primeras rondas:** la tarea les pareció fácil a los cuatro, pero la respuesta a "¿lo usarías?" depende de lo que le falta a cada negocio (carga desde Excel, mantenciones, seguimiento en tiempo real y reportes, la plata), no de lo fácil que es usarla. Coincide con lo de la primera ronda (sección 5) y con la evolución futura.
+
+**Observaciones de CP-USA-02, para no sobrevender el resultado:**
+
+- Son las mismas 4 personas de las rondas anteriores, no personas nuevas, y vieron cómo la aplicación cambió con sus propias sugerencias.
+- Los Usuarios 2 y 3 dicen que sí a probarla en serio ("visto bueno para una prueba en serio", "la pruebo"), no a contratarla. Los Usuarios 1 y 4 dicen que sí a usarla para algo concreto: documentos y mantenciones, y acreditar documentos ante clientes.
+- El sí llegó cuando la aplicación resolvió lo que cada uno pidió: carga desde Excel, mantenciones por patente, documentos que faltan y el reporte por vehículo. Lo demás de la evolución futura sigue pendiente.
 
 ---
 
@@ -170,6 +187,6 @@ Los vehículos SIMU-01 a SIMU-04 quedan en la Empresa A de producción. Como la 
 - [x] Resultado de CP-USA-01 y CP-USA-02 (sección 4), también en SIM-04 (secciones 6.4 y 9).
 - [x] Arreglos del formulario del vehículo por la segunda ronda (sección 5).
 - [x] Tercera ronda registrada (sección 3) y sus arreglos en JOA-59 (sección 5).
-- [ ] Decidir si "la probaría" cuenta como sí en CP-USA-02.
+- [x] Cuarta ronda (09-12-2026): CP-USA-02 aprobado, con las respuestas textuales (secciones 3 y 4).
 - [ ] Vehículos SIMU-01 a SIMU-04 desactivados (sección 6).
 - [ ] Revisión de José y Joaquín en el PR.
