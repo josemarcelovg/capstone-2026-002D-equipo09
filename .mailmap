@@ -1,0 +1,6 @@
+# Un solo nombre de autor por integrante en el historial de Git (git log, git shortlog).
+# Cada línea une un nombre o correo antiguo con el nombre y el correo de cada uno.
+Joaquin Ignacio Orellana Canales <164227643+joaquinIOR@users.noreply.github.com>
+Joaquin Ignacio Orellana Canales <164227643+joaquinIOR@users.noreply.github.com> <joaq.orellanac@duocuc.cl>
+Simón Vicente Jofré Sepúlveda <si.jofre@duocuc.cl>
+Simón Vicente Jofré Sepúlveda <si.jofre@duocuc.cl> <133899721+XxsimonxX12@users.noreply.github.com>

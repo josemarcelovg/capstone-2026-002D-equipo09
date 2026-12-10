@@ -6,7 +6,7 @@
 | **Responsable** | Joaquín Orellana (Product Owner) |
 | **Revisión** | José Vargas y Simón Jofré |
 | **Estado** | Aprobado por el equipo |
-| **Fecha** | 12-10-2026 · actualizado el 16-11-2026 (multas de la revisión técnica y el permiso de circulación, y respaldo del diagnóstico) |
+| **Fecha** | 12-10-2026 · actualizado el 16-11-2026 (multas de la revisión técnica y el permiso de circulación, y respaldo del diagnóstico) y el 10-12-2026 (historial de mantenciones de JOA-58) |
 
 Este documento explica qué tiene de nuevo MicroLogist: qué problema existe hoy, cómo lo resuelven las empresas, qué alternativas hay en el mercado y qué aporta nuestro producto frente a ellas. Se apoya en la [Product Vision](JOA-04_Product_Vision.md) y en el alcance definido en [JOA-01](JOA-01_Reglas_Modulo_Vehiculos.md).
 
@@ -112,7 +112,7 @@ Controlar vencimientos con alertas no es una función nueva: ya existe en los pr
 
 En concreto, MicroLogist aporta:
 
-1. **Solo lo necesario.** Vehículos, conductores, documentos con vencimiento, avisos y turnos. No incluye mantenimiento, neumáticos, combustible ni inventario, que son los módulos que hacen más complejas a las alternativas.
+1. **Solo lo necesario.** Vehículos, conductores, documentos con vencimiento, avisos, turnos y un historial simple de mantenciones por vehículo ([JOA-58](JOA-58_Historial_de_Mantenciones.md)). No incluye repuestos, neumáticos, combustible ni inventario, que son los módulos que hacen más complejas a las alternativas.
 2. **Sin equipos.** No necesita GPS ni nada instalado en los vehículos. La empresa puede empezar a usarlo sin comprar ni instalar equipos.
 3. **Hecho para Chile.** Valida la patente chilena en sus dos formatos y trabaja con los documentos que una empresa local debe tener al día: revisión técnica, SOAP, permiso de circulación y licencia de conducir.
 4. **Hecho para transporte de pasajeros**, en sus distintos rubros: urbano, escolar, de trabajadores, de estudiantes, viajes particulares y turismo.
@@ -125,7 +125,7 @@ En concreto, MicroLogist aporta:
 |---|---|---|
 | **Planillas, papel y WhatsApp** | Avisos automáticos, validación de los datos, un solo lugar para toda la información y un control que no depende de una persona. | Nada: busca reemplazarlas en estas tareas. |
 | **Telemática y GPS** | Control de documentos y turnos sin instalar equipos. | El seguimiento de la ubicación. Una empresa que lo necesite seguirá usando su GPS. |
-| **Software de mantenimiento de flotas** | Una herramienta más simple, en español, con formatos chilenos y pensada para pasajeros. | La gestión de mantenimiento, repuestos y combustible. |
+| **Software de mantenimiento de flotas** | Una herramienta más simple, en español, con formatos chilenos y pensada para pasajeros. | La gestión completa de mantenimiento, repuestos y combustible: MicroLogist solo guarda el historial de mantenciones de cada vehículo y avisa en Inicio de la próxima. |
 | **Sistemas de gestión empresarial** | Empezar a usarlo sin implementar un sistema completo. | La contabilidad y los demás procesos de la empresa. |
 
 ---
@@ -136,7 +136,7 @@ Para no prometer más de lo que el producto hará:
 
 - **No usa GPS** ni hace seguimiento de rutas en tiempo real.
 - **No usa inteligencia artificial ni analítica avanzada.** Son una posible evolución futura, fuera del plazo del capstone (JOA-01, sección 1.4).
-- **No gestiona mantenimiento, combustible ni inventario.**
+- **No gestiona repuestos, combustible ni inventario.** De las mantenciones solo guarda el historial de cada vehículo y la próxima por fecha o kilometraje ([JOA-58](JOA-58_Historial_de_Mantenciones.md)).
 - **Avisa solo por correo.** No envía avisos por WhatsApp, SMS ni notificaciones push.
 - **La innovación no está en la tecnología.** Usa tecnologías conocidas. Lo nuevo es a quién está dirigido y qué tan simple es de usar.
 

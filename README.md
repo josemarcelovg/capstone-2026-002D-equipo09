@@ -20,6 +20,19 @@ MicroLogist busca solucionar la dificultad de gestionar información operativa y
 
 La plataforma centraliza esta información en un solo lugar, facilitando el seguimiento de vehículos, conductores y vencimientos, y ayudando a mejorar la organización y gestión del servicio.
 
+## Innovación: qué diferencia a MicroLogist
+
+Avisar vencimientos no es una función nueva: ya existe en los software de gestión de flotas. **La innovación de MicroLogist está en el enfoque**: resolver esa necesidad de forma simple para las empresas chicas y medianas de transporte de pasajeros, que hoy quedan entre las planillas que no avisan y los sistemas pensados para operaciones más grandes. El análisis completo, con sus fuentes, está en [JOA-07](<Fase 2/Evidencias Proyecto/Evidencias de documentación/JOA-07_Innovacion.md>).
+
+| Frente a | Qué aporta MicroLogist |
+|---|---|
+| **Planillas, papel y WhatsApp** | Avisa solo, por correo, antes de cada vencimiento; valida los datos y reúne la información en un solo lugar, sin depender de que alguien se acuerde de revisar. |
+| **Telemática y GPS** (Geotab, Black GPS) | Controla documentos y turnos sin instalar equipos en los vehículos. |
+| **Software de flotas** (Fleetio, cloudFleet) | Solo lo necesario, en español y con lo chileno: la patente en sus dos formatos, la revisión técnica, el SOAP, el permiso de circulación y la licencia de conducir. |
+| **Sistemas de gestión empresarial** (Odoo) | Se empieza a usar registrando vehículos y documentos, sin implementar un sistema completo. |
+
+La innovación no está en la tecnología, que es conocida, sino en a quién está dirigido y en lo simple que es de usar.
+
 ## Tecnologías utilizadas
 
 | Tecnología | Uso |
@@ -39,7 +52,7 @@ La plataforma centraliza esta información en un solo lugar, facilitando el segu
 
 ## Arquitectura
 
-MicroLogist es una aplicación web en Next.js, desplegada en Vercel, que usa Supabase para la base de datos (PostgreSQL) y para el inicio de sesión (Supabase Auth). No necesita GPS ni equipos instalados en los vehículos.
+MicroLogist es un **monolito en capas**: una sola aplicación Next.js que se despliega entera en Vercel y se organiza en las capas de la tabla de más abajo (interfaz, servidor, validación, acceso a datos y avisos). Es cliente-servidor y multiempresa: todas las empresas comparten la base de datos, con los datos de cada una separados. Usa Supabase para la base de datos (PostgreSQL) y para el inicio de sesión (Supabase Auth). No necesita GPS ni equipos instalados en los vehículos. El detalle de cada capa está en [JOS-06](<Fase 2/Evidencias Proyecto/Evidencias de documentación/JOS-06_Manual_Tecnico.md>), sección 2.
 
 Está publicada en **https://micrologist-equipo09.vercel.app**. La publica una GitHub Action en cada cambio a `main`, y cada pull request recibe una vista previa ([SIM-10](<Fase 2/Evidencias Proyecto/Evidencias de documentación/SIM-10_Despliegue_Vercel.md>), sección 4.5).
 
