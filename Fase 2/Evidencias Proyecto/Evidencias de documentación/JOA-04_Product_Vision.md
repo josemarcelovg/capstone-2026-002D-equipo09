@@ -5,8 +5,8 @@
 | **Tarea** | [JOA-04] Redactar Product Vision |
 | **Responsable** | Joaquín Orellana (Product Owner) |
 | **Validación** | José Vargas y Simón Jofré |
-| **Estado** | Aprobado por el equipo. Al 06-12-2026 todos los módulos están terminados; falta la prueba con usuarios |
-| **Fecha** | 24-09-2026 · actualizado el 16-11-2026 (objetivo ajustado, resultado de los indicadores, fecha de la entrega final y lo que se entrega para la defensa de título) el 21-11-2026 (resumen de la flota en el plan de la defensa) y el 06-12-2026 (turnos, resumen de la flota e ingresos terminados) |
+| **Estado** | Aprobado por el equipo. Al 10-12-2026 los módulos están terminados, la prueba con usuarios está hecha y los 5 indicadores se cumplen; los ingresos se retiraron el 09-12-2026 |
+| **Fecha** | 24-09-2026 · actualizado el 16-11-2026 (objetivo ajustado, resultado de los indicadores, fecha de la entrega final y lo que se entrega para la defensa de título) el 21-11-2026 (resumen de la flota en el plan de la defensa) el 06-12-2026 (turnos, resumen de la flota e ingresos terminados) y el 10-12-2026 (prueba con usuarios, indicadores 1 y 5, y ingresos retirados) |
 
 Este documento explica qué queremos lograr con MicroLogist, para quién es y por qué vale la pena. Sirve de base para el Product Backlog (JOA-08), los requisitos no funcionales (JOA-05) y la sección de innovación (JOA-07). Las reglas detalladas del primer módulo están en [JOA-01_Reglas_Modulo_Vehiculos.md](JOA-01_Reglas_Modulo_Vehiculos.md).
 
@@ -117,19 +117,24 @@ Desarrollar y validar una plataforma web simple que centralice la gestión de ve
 - **El conductor asignado al vehículo** (PB-24) se agrega, a pedido de la profesora.
 - **La validación con usuarios** queda pendiente: el sistema se probó con dos empresas ficticias, pero todavía no con responsables de empresas reales (indicadores 1 y 5 de la sección 6.2). Se hará para la defensa de título.
 
-**Cómo quedó al 06-12-2026:** turnos y el resumen de la flota están en producción desde el 22-11-2026 y el 03-12-2026 aprobaron sus 25 criterios ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)). Los ingresos también se terminaron, como módulo opcional: están en producción desde el 06-12-2026 y aprobaron sus 8 criterios ([JOS-29](JOS-29_Pruebas_Modulo_Ingresos.md)). Con eso está completa la parte de *desarrollar* del objetivo general. La parte de *validar* depende de la prueba con usuarios ([SIM-16](SIM-16_Prueba_con_Usuarios.md)), que está preparada pero todavía no tiene sesiones.
+**Cómo quedó al 10-12-2026:**
+
+- **Desarrollar:** turnos y el resumen de la flota están en producción desde el 22-11-2026 y el 03-12-2026 aprobaron sus 25 criterios ([SIM-15](SIM-15_Pruebas_Turnos_y_Resumen.md)).
+- **Validar:** la prueba con usuarios se hizo en cuatro rondas, del 06-12 al 09-12-2026, con las mismas 4 personas ([SIM-16](SIM-16_Prueba_con_Usuarios.md)). Los 4 registraron un vehículo sin ayuda en menos de 2 minutos y, en la cuarta ronda, los 4 dijeron que sí la usarían, 2 de ellos a prueba (indicadores 1 y 5 de la sección 6.2).
+- **Lo que se agregó por la prueba con usuarios:** la carga de vehículos desde Excel y el reporte para clientes ([JOA-57](JOA-57_Carga_Masiva_y_Reporte_para_Clientes.md)), y el historial de mantenciones ([JOA-58](JOA-58_Historial_de_Mantenciones.md)).
+- **Ingresos:** se terminaron como módulo opcional y estuvieron en producción desde el 06-12-2026 ([JOS-29](JOS-29_Pruebas_Modulo_Ingresos.md)), pero el 09-12-2026 el equipo decidió quitarlos de la aplicación porque se complicaba mantenerlos para la defensa ([JOA-56](JOA-56_Reglas_Modulo_Ingresos.md), JOA-60). Es la única parte del objetivo general que no queda en la aplicación.
 
 ### 6.2 Indicadores propuestos
 
-Las metas las acordó el equipo; las que dependen de personas se miden en la prueba con usuarios (SIM-04, CP-USA-01 y 02). La última columna dice cómo está cada una al 06-12-2026: 3 de 5 cumplidas y 2 sin medir, igual que el 16-11-2026.
+Las metas las acordó el equipo; las que dependen de personas se miden en la prueba con usuarios (SIM-04, CP-USA-01 y 02). La última columna dice cómo está cada una al 10-12-2026: las 5 cumplidas. Al 16-11-2026 y al 06-12-2026 eran 3 de 5, porque faltaba la prueba con usuarios.
 
-| Indicador | Meta propuesta | Resultado al 06-12-2026 |
+| Indicador | Meta propuesta | Resultado al 10-12-2026 |
 |---|---|---|
-| Tiempo para registrar un vehículo | Menos de 2 minutos para un usuario nuevo. | ⏳ Sin medir: necesita a alguien que no conozca la aplicación (CP-USA-01, [SIM-04](SIM-04_Plan_de_Pruebas.md)). Se mide en la prueba con usuarios ([SIM-16](SIM-16_Prueba_con_Usuarios.md)), que está preparada. |
+| Tiempo para registrar un vehículo | Menos de 2 minutos para un usuario nuevo. | ✅ Los 4 usuarios lo registraron sin ayuda, entre 19,5 s y 36,9 s (CP-USA-01, [SIM-04](SIM-04_Plan_de_Pruebas.md); segunda ronda de [SIM-16](SIM-16_Prueba_con_Usuarios.md)). Observación: eran las mismas personas de la primera ronda. |
 | Documentos que vencen sin aviso previo | Cero, en las pruebas del módulo de avisos. | ✅ Cero: CP-INT-24 a CP-INT-34 con la base de datos, y CP-FUN-27 y CP-FUN-28 con un envío real ([SIM-11](SIM-11_Alertas_por_Correo.md)). |
 | Separación de datos entre empresas | Ningún acceso cruzado en las pruebas (SIM-03). | ✅ Ninguno, con dos empresas y también con solicitudes alteradas ([SIM-03](SIM-03_Pruebas_Primera_Entrega.md) y [SIM-12](SIM-12_Pruebas_Documentos_Empresa_y_Conductor.md)). |
 | Uso en celular | Los flujos principales funcionan en una pantalla de 360 px de ancho. | ✅ Sin desplazamiento horizontal a 360 px (SIM-03 y SIM-12, criterio 15 de JOA-10). |
-| Opinión de usuarios en la validación | Al menos 3 de 4 usuarios de prueba dicen que lo usarían. | ⏳ Sin medir: falta la prueba con usuarios (CP-USA-02). Se mide en la prueba con usuarios ([SIM-16](SIM-16_Prueba_con_Usuarios.md)), que está preparada. |
+| Opinión de usuarios en la validación | Al menos 3 de 4 usuarios de prueba dicen que lo usarían. | ✅ 4 de 4 en la cuarta ronda (09-12-2026), con las mejoras publicadas: 2 la usarían y 2 la adoptan a prueba (CP-USA-02, [SIM-16](SIM-16_Prueba_con_Usuarios.md)). En las rondas anteriores no se había cumplido. |
 
 ---
 
