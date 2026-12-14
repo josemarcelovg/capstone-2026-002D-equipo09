@@ -82,7 +82,7 @@ Estado al 06-12-2026.
 
 ### Alcance de la entrega final (semana 15)
 
-En la revisión del 28-10-2026 la profesora adelantó la entrega final a la semana 15 (SIM-06, sección 6) y pidió dos cosas: vincular el conductor al vehículo y ver los documentos dentro de la ficha del vehículo. Con unas dos semanas de trabajo, no alcanza para todo el MVP completo. El Product Owner propuso este alcance y el equipo lo aprobó en el PR #50 (03-11-2026).
+En la revisión del 28-10-2026 (SIM-06, sección 6) la profesora pidió dos cosas: vincular el conductor al vehículo y ver los documentos dentro de la ficha del vehículo. Con unas dos semanas de trabajo hasta la entrega de la semana 15, no alcanza para todo el MVP completo. El Product Owner propuso este alcance y el equipo lo aprobó en el PR #50 (03-11-2026).
 
 | Entra en la entrega final | Ítems | Por qué |
 |---|---|---|

@@ -316,7 +316,7 @@ Si falta el `.env` o la aplicación no está corriendo, los casos que lo necesit
 | **Al cierre de cada iteración** (cada 2 semanas, acordado el 27-10-2026) | Casos funcionales y de seguridad de lo terminado en la iteración, registrados en su documento de pruebas. |
 | **Primera entrega** (Iteración 3, 19-10 al 01-11) | Lo ejecutado en SIM-03 y los casos de primera entrega que siguen pendientes (sección 9). |
 | **Al desplegar en Vercel** | CP-SEG-11, CP-REN-01 a CP-REN-03 y la parte de CP-FUN-13 que requiere volver a desplegar. |
-| **Entrega final** (semana 15, según la profesora el 28-10-2026) | Todos los casos de la primera entrega otra vez (regresión), los casos del MVP ya detallados y la prueba con usuarios (CP-USA-01 y CP-USA-02). Antes se planificaban un MVP integrado en la semana 14 y la entrega final en la 18. |
+| **Entrega final** (semana 15) | Todos los casos de la primera entrega otra vez (regresión), los casos del MVP ya detallados y la prueba con usuarios (CP-USA-01 y CP-USA-02). |
 
 ---
 

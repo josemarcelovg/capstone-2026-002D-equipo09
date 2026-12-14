@@ -279,7 +279,7 @@ Las reglas de los módulos de conductores (JOA-09, PR #33) y documentos (JOA-10,
 
 El módulo de conductores, que era el objetivo principal de la iteración, quedó terminado y probado. Además se adelantaron tareas que no estaban en el plan: las reglas de alertas (JOA-13, PR #39) y de turnos (JOA-14, PR #40), la pantalla Mi empresa (JOA-15, PR #44) y SIM-09 (PR #45, abierto).
 
-**Cambio de fecha de la entrega final:** en la revisión del 28-10-2026 (semana 12), la profesora indicó que la última entrega es en la **semana 15**, no en la 18. Con eso no alcanza todo lo que quedaba para las iteraciones 5 y 6 (documentos, alertas y turnos). Además, pidió vincular el conductor al vehículo y ver sus documentos dentro de la ficha del vehículo. Qué entra en la entrega final lo decide el Product Owner con el equipo: se aprobó el 03-11-2026 (ver el avance al 09-11). La fecha exacta de la semana 15 sigue **[POR CONFIRMAR]**.
+**Alcance de la entrega final:** la entrega final de la Fase 2 es en la **semana 15**, y no alcanza todo lo que quedaba para las iteraciones 5 y 6 (documentos, alertas y turnos). Además, en la revisión del 28-10-2026 (semana 12) la profesora pidió vincular el conductor al vehículo y ver sus documentos dentro de la ficha del vehículo. Qué entra en la entrega final lo decide el Product Owner con el equipo: se aprobó el 03-11-2026 (ver el avance al 09-11). La fecha exacta de la semana 15 sigue **[POR CONFIRMAR]**.
 
 ### Avance al 09-11-2026
 

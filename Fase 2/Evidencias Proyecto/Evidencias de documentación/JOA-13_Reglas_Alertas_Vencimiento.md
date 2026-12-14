@@ -49,7 +49,7 @@ Fuera de este módulo:
 | Plazos saltados | Si un plazo no se avisó a tiempo, **solo se manda el plazo que corresponde hoy**; los anteriores no se envían atrasados. | Nunca llega "vence en 7 días" cuando faltan 5. El correo siempre dice los días reales. |
 | Dueños inactivos (PB-16) | Los documentos de vehículos y conductores **inactivos no generan avisos**. | Igual que en el listado de documentos (JOA-10, sección 2). |
 | Renovación | Un documento renovado (fecha nueva) empieza de cero sus 4 avisos. | Los avisos se registran con la fecha de vencimiento que tenía el documento (JOS-04, sección 3.7). |
-| Fecha | Iteración 4 (02-11 al 15-11), porque la entrega final se adelantó a la semana 15 (JOA-08, PR #50). Requiere el módulo de documentos y la aplicación desplegada en Vercel. | Sin documentos no hay qué avisar, y el envío diario necesita la aplicación publicada. |
+| Fecha | Iteración 4 (02-11 al 15-11), porque entra en la entrega final de la semana 15 (JOA-08, PR #50). Requiere el módulo de documentos y la aplicación desplegada en Vercel. | Sin documentos no hay qué avisar, y el envío diario necesita la aplicación publicada. |
 
 ---
 
