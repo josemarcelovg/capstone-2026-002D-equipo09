@@ -210,7 +210,7 @@ Usamos Scrum, adaptado a un equipo de tres personas y a un plazo fijo, con sprin
 
 - **Los requisitos no están cerrados desde el inicio.** Varias reglas de los módulos (plazos de los avisos, campos de conductores y documentos, jornadas de los turnos) se irán definiendo y validando durante el proyecto. Un método por etapas permite ajustarlas sin rehacer todo, cosa que una metodología en cascada no facilita.
 - **Hay que entregar valor por partes.** El producto se construye en etapas que ya se pueden usar y mostrar: primero inicio de sesión y vehículos, luego conductores, documentos, avisos y turnos, y al final el módulo opcional de ingresos.
-- **El plazo es fijo y puede cambiar.** En la revisión del 28-10-2026 la entrega final pasó de la semana 18 a la 15 y se pidió vincular el conductor al vehículo. Como el backlog está priorizado, solo hubo que reordenarlo: se agregó el conductor asignado (PB-24) y los turnos quedaron como trabajo futuro.
+- **El plazo es fijo y el alcance puede cambiar.** En la revisión del 28-10-2026 se pidió vincular el conductor al vehículo. Como el backlog está priorizado, solo hubo que reordenarlo: se agregó el conductor asignado (PB-24) y los turnos quedaron como trabajo futuro.
 - **Los roles calzan con el equipo.** Un Product Owner que prioriza, un Scrum Master que organiza el trabajo y un Developer, con los tres participando en todas las etapas.
 
 **Por qué no otra metodología:** cascada exige cerrar los requisitos antes de diseñar y programar, y aquí se definieron durante el proyecto; Kanban trabaja en flujo continuo, sin iteraciones con fecha, y necesitábamos entregas fijas y revisiones cada 2 semanas. De Kanban sí tomamos el tablero de tareas.

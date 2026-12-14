@@ -108,7 +108,7 @@ El producto partió pensando en micros y colectivos, pero el problema administra
 
 Desarrollar y validar una plataforma web simple que centralice la gestión de vehículos, conductores, turnos, documentación e ingresos opcionales de pequeñas y medianas empresas de transporte de pasajeros, sin requerir GPS ni equipamiento adicional.
 
-**Objetivo ajustado para la entrega final (03-11-2026).** En la revisión del 28-10-2026 la entrega final se adelantó de la semana 18 a la 15, y la profesora pidió vincular el conductor al vehículo. Con ese plazo no alcanzaba todo, así que el equipo aprobó un alcance menor ([JOA-08](JOA-08_Product_Backlog.md), sección 2, PR #50). El objetivo de la entrega final queda así:
+**Objetivo ajustado para la entrega final (03-11-2026).** En la revisión del 28-10-2026 la profesora pidió vincular el conductor al vehículo. Con el plazo de la entrega final (semana 15) no alcanzaba todo, así que el equipo aprobó un alcance menor ([JOA-08](JOA-08_Product_Backlog.md), sección 2, PR #50). El objetivo de la entrega final queda así:
 
 > Desarrollar una plataforma web simple que centralice los vehículos, los conductores y la documentación obligatoria de pequeñas y medianas empresas de transporte de pasajeros, y que avise por correo antes de que venza cada documento, con los datos de cada empresa separados y sin requerir GPS ni equipamiento adicional.
 
@@ -161,7 +161,7 @@ Las metas las acordó el equipo; las que dependen de personas se miden en la pru
 
 Las fechas de cada iteración están en [SIM-06](SIM-06_Sprint_Backlog_y_Retrospectivas.md), sección 3.
 
-**Cambio de fecha:** en la revisión del 28-10-2026 la entrega final se adelantó de la semana 18 a la **semana 15**. La presentación ante la comisión es el martes 17-11-2026 ([JOA-19](JOA-19_Guion_Entrega_Final.md)).
+**Entrega final de la Fase 2:** en la **semana 15**. La presentación ante la comisión es el martes 17-11-2026 ([JOA-19](JOA-19_Guion_Entrega_Final.md)).
 
 ### 7.3 Fuera de alcance
 
